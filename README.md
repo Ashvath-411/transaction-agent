@@ -3,17 +3,18 @@
 An agentic RAG system for credit card transactions: natural-language
 queries, decline analysis, and dispute triage over HDFC Bank's card data.
 No dashboards, no digging through statements — ask "why was my Amazon
-payment declined" and get an answer grounded in the real transaction
-record.
+payment declined" and get an answer grounded in the underlying transaction
+data.
 
 ## Architecture (high level)
 
-An agentic pipeline: incoming queries go through intent classification,
-parameter extraction, and conversational reference resolution, then a
-RAG-grounded model call selects and invokes the right tool against real
-transaction data; responses are rendered deterministically wherever
-possible. For the full internal design, see
-[architecture.md](architecture.md).
+An agentic pipeline combines RAG-based intent classification with
+deterministic parameter extraction and conversational reference resolution.
+The resolved request is then passed to a model-driven tool-selection step,
+which selects the appropriate transaction, decline, or dispute tool and its
+arguments. The selected tool queries the underlying transaction data, and
+responses are rendered deterministically wherever possible. For the full
+internal design, see [architecture.md](architecture.md).
 
 ## Supported backends
 
