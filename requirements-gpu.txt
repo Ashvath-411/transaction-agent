@@ -1,0 +1,19 @@
+# Optional, CUDA-only. Install ON TOP OF requirements.txt, and only when
+# BOTH are true:
+#   - MODEL_BACKEND=qwen
+#   - QWEN_MODE=local and USE_CUDA=true (4-bit-quantized local inference
+#     on an NVIDIA GPU)
+#
+# Not needed for sarvam/gemini, for QWEN_MODE=remote (calls a hosted
+# server instead), or for QWEN_MODE=local with USE_CUDA=false (plain CPU
+# inference -- works with just requirements.txt, on any machine including
+# Mac). See README.md's backend table and agents/backends/qwen_llm.py's
+# module docstring (Decision 1).
+#
+#   pip install -r requirements.txt -r requirements-gpu.txt
+#
+# Also requires a CUDA-enabled torch build -- the plain `torch==2.12.1` in
+# requirements.txt installs a CPU-only wheel from PyPI; install the
+# matching CUDA build explicitly first, e.g.:
+#   pip install torch==2.12.1 --index-url https://download.pytorch.org/whl/cu126
+bitsandbytes==0.50.0

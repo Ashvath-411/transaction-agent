@@ -1,0 +1,36 @@
+{
+  "id2label": {
+    "0": "O",
+    "1": "B-MERCHANT",
+    "2": "I-MERCHANT",
+    "3": "B-EXCLUDE_MERCHANT",
+    "4": "I-EXCLUDE_MERCHANT",
+    "5": "B-CATEGORY",
+    "6": "I-CATEGORY",
+    "7": "B-EXCLUDE_CATEGORY",
+    "8": "I-EXCLUDE_CATEGORY",
+    "9": "B-DATE",
+    "10": "I-DATE",
+    "11": "B-AMOUNT",
+    "12": "I-AMOUNT",
+    "13": "B-DECLINE_TYPE",
+    "14": "I-DECLINE_TYPE"
+  },
+  "label2id": {
+    "O": 0,
+    "B-MERCHANT": 1,
+    "I-MERCHANT": 2,
+    "B-EXCLUDE_MERCHANT": 3,
+    "I-EXCLUDE_MERCHANT": 4,
+    "B-CATEGORY": 5,
+    "I-CATEGORY": 6,
+    "B-EXCLUDE_CATEGORY": 7,
+    "I-EXCLUDE_CATEGORY": 8,
+    "B-DATE": 9,
+    "I-DATE": 10,
+    "B-AMOUNT": 11,
+    "I-AMOUNT": 12,
+    "B-DECLINE_TYPE": 13,
+    "I-DECLINE_TYPE": 14
+  }
+}

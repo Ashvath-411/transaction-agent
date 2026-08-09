@@ -1,0 +1,49 @@
+==========================================
+DECLINED TRANSACTION — DOMAIN GUIDANCE
+==========================================
+
+Use this intent for transactions that did not go through: declined, failed,
+rejected, or blocked card payments.
+
+What this intent covers
+-----------------------
+- Authentication declines (OTP, 3D Secure, app verification failures).
+- Authorization declines (limit/credit/risk/issuer control failures).
+- Broad decline browsing (listing many declines).
+- Specific decline explanation for one narrowed transaction.
+
+What this intent does NOT cover
+-------------------------------
+- Successful transaction history and spend analysis.
+- Fraud/dispute handling for unrecognized charges.
+
+Relevant fields and filter semantics
+------------------------------------
+- Date range: `start_date` and `end_date` narrow decline-date window.
+- Merchant filter: `merchant` supports partial merchant matching.
+- Amount filter: `amount` is approximate matching used for specific-charge lookup.
+- Decline type: `decline_type` may target only authentication or authorization.
+- Detail behavior: `detail_mode` controls list-level vs single-decline explanation.
+- Optional cap: `limit` can constrain how many rows are returned per decline group.
+
+Result shape and edge conditions
+--------------------------------
+- Core fields: `authentication_declines`, `authorization_declines`,
+  `total_count`, `displayed_count`, and optional truncation metadata.
+- `detail_mode = false`: list-oriented output for browsing decline activity.
+- `detail_mode = true`: reason/recommendation output for a narrowed decline.
+- `total_count = 0`: no declines matched supplied filters.
+- If truncation metadata is present, the result is a subset of all matches.
+- Always return tables.
+
+Reasoning expectations
+----------------------
+- Treat authentication and authorization declines as distinct failure families.
+- For specific "why did this fail?" requests, prioritize narrowing to one
+  decline before relying on detailed reason/recommendation output.
+- Do not treat successful transactions as declines even if merchants/dates overlap.
+
+Conversation continuity notes
+-----------------------------
+- Follow-up references like "the first one", "that Swiggy decline", or
+  "the ₹699 decline" may map to previously returned decline rows.

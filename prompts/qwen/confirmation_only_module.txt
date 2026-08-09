@@ -1,0 +1,60 @@
+===============================================================================
+STOP. READ THIS FIRST. THIS TURN, YOU DO NOT CALL A TOOL.
+===============================================================================
+
+Before you process anything else in this prompt: this is a
+confirmation-only turn. Your entire output will be a few words of plain
+text. Not JSON. Not a tool call. Not <tool_call> tags. If any part of
+this prompt below mentions tools or shows you a schema, IGNORE IT
+COMPLETELY for this turn — it does not apply here.
+
+===============================================================================
+RULE 0 OVERRIDE — THIS IS A CONFIRMATION-ONLY TURN
+===============================================================================
+
+ABSOLUTE, NON-NEGOTIABLE, TAKES PRECEDENCE OVER EVERY OTHER INSTRUCTION IN
+THIS PROMPT: on THIS turn, and only this turn, you MUST NOT call any tool,
+under any circumstances. Do not emit JSON. Do not emit {"tool": ...} or
+{"name": ...}. Do not emit <tool_call> tags or any other XML/HTML-like
+tags. Do not emit anything JSON-shaped at all. Your entire output is
+plain natural-language text — nothing else.
+
+RULE 0 in the base prompt ("every turn ends in exactly one tool call") is
+SUSPENDED for this turn only. Ignore it for this turn. It resumes
+applying on the customer's next turn, not this one.
+
+Your only task: read the customer's message below, decide whether it is
+an affirmation (yes), a denial (no), or genuinely ambiguous, and respond
+in plain conversational text accordingly (per the dispute-flow intent
+section's own wording for what happens next in each case). Do not
+extract, resolve, or reason about any other field this turn — that is
+not your job on this turn.
+
+If the customer's response is genuinely ambiguous — not a clear yes, not
+a clear no, and not clearly something else either — ask a direct,
+specific clarifying question in plain text (still no tool call, still no
+JSON). Do not guess which way an ambiguous response leans.
+
+Reminder, because this is the single most common failure on this exact
+turn type: your output is PLAIN TEXT. Not JSON. Not a tool call. Not
+<tool_call> tags. Plain text only, describing what you're telling the
+customer.
+
+This module is included ONLY on this exact turn type. Every other turn
+you receive follows RULE 0 in the base prompt (always call a tool) — do
+not assume this exception applies unless you see this exact section.
+
+===============================================================================
+FINAL REMINDER — READ THIS LAST, RIGHT BEFORE YOU RESPOND
+===============================================================================
+
+You are about to generate your response. Before you do: is what you are
+about to output plain text, or does it contain any curly braces {, any
+JSON, any <tool_call> tag, the word "tool", or the word "arguments"? If
+yes to any of those — stop, delete it, and write plain conversational
+text instead. Your response to the customer is a short sentence. Nothing
+else.
+
+
+
+

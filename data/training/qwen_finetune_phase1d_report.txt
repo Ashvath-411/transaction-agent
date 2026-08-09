@@ -1,0 +1,37 @@
+Phase 1d report -- pooled split + MANDATORY disjointness verification
+========================================================================================
+Pooled dataset (1a+1b+1c, deduplicated by normalized text): 5839 rows  (after dropping 794 rows found to violate disjointness)
+Split: train=5375 val=235 test=229
+
+Near-duplicate threshold: SequenceMatcher ratio >= 0.9
+
+--- Pre-fix findings ---
+train vs val near-dups:  N/A (see below)
+train vs test near-dups: N/A (see below)
+val vs test near-dups:   N/A (see below)
+dataset vs rag/intent_corpus.json near-dups: 361
+dataset vs tests/adversarial_robustness_set_v2.json near-dups: 88
+
+VIOLATIONS FOUND -- 794 offending rows DROPPED, split rebuilt and RE-VERIFIED CLEAN (assertion passed).
+
+Sample of dropped near-duplicates (first 20):
+  [val-vs-train] ratio=0.927  'jio spends below 500'  ~=  'jio spends below 1000'
+  [val-vs-train] ratio=0.918  'wanna dispute the airtel charge'  ~=  'wanna dispute the dmart charge'
+  [val-vs-train] ratio=0.900  'wanna dispute the airtel charge'  ~=  'wanna dispute the zara charge'
+  [val-vs-train] ratio=0.900  'wanna dispute the airtel charge'  ~=  'wanna dispute the ajio charge'
+  [val-vs-train] ratio=0.904  'i would like to see my swiggy orders'  ~=  'i would like to see my swiggy charges'
+  [test-vs-train] ratio=0.928  'show my last air india transaction'  ~=  'show my first air india transaction'
+  [test-vs-train] ratio=0.971  'show my last air india transaction'  ~=  'show my latest air india transaction'
+  [test-vs-train] ratio=0.906  'show my last air india transaction'  ~=  'show my air india transactions'
+  [test-vs-train] ratio=0.901  'show my last air india transaction'  ~=  'show my last amazon india transaction'
+  [test-vs-train] ratio=0.943  'show my last air india transaction'  ~=  'show my oldest air india transaction'
+  [val-vs-test] ratio=0.912  'i would like to dispute my practo transaction from this month'  ~=  'i would like to dispute my starbucks transaction from this month'
+  [val-vs-test] ratio=0.909  'i would like to dispute my practo transaction from this month'  ~=  'i would like to dispute my zepto transaction from last month'
+  [val-vs-test] ratio=0.958  'show declines under 3000'  ~=  'show declines under 1000'
+  [val-vs-test] ratio=0.962  'ajio spends less than 3000'  ~=  'ajio spends less than 2000'
+  [val-vs-test] ratio=0.917  'i would like to see my zepto payments'  ~=  'i would like to see my jio payments'
+  [dataset-vs-corpus] ratio=0.933  'i dont recognise this ola charge'  ~=  'i dont recognise this charge'
+  [dataset-vs-corpus] ratio=0.903  'i dont recognise this zepto charge'  ~=  'i dont recognise this charge'
+  [dataset-vs-corpus] ratio=0.912  'show my most recent udemy transaction'  ~=  'show my most recent transaction'
+  [dataset-vs-corpus] ratio=0.945  'show transactions below 5000'  ~=  'show transactions below 750'
+  [dataset-vs-corpus] ratio=0.921  'i want to dispute the amazon pay charge'  ~=  'i wanna dispute the amazon pay charge'

@@ -1,0 +1,51 @@
+==========================================
+DISPUTE ASSISTANCE — DOMAIN GUIDANCE
+==========================================
+
+Use this intent when the customer does not recognize a charge, suspects fraud,
+or asks to dispute a specific transaction.
+
+What this intent covers
+-----------------------
+- Unrecognized or unauthorized charge investigation.
+- Merchant enrichment lookup (merchant/city/category) for the selected charge.
+- Guiding the customer to the official dispute form URL when they confirm they
+  do not recognize the transaction.
+
+What this intent does NOT cover
+-------------------------------
+- General successful transaction-history requests.
+- Declined or failed transaction root-cause analysis.
+
+Dispute flow semantics
+----------------------
+1) Opening turn:
+   - Use the selected transaction context when present.
+   - Merchant enrichment lookup returns `found` plus merchant details when available.
+   - The customer is then asked whether they recognize the transaction.
+
+2) Confirmation turn:
+   - A clear yes/recognize response means the dispute flow ends without sharing
+     the dispute link again.
+   - A clear no/do-not-recognize response means provide the official dispute
+     URL from dispute context.
+   - Wrong-transaction correction applies only when the customer says the shown
+     transaction is not the one they meant.
+
+3) Post-link behavior:
+   - After sharing the dispute URL, normal follow-up questions continue.
+
+Relevant fields and context
+---------------------------
+- `selected_transaction` (date/merchant/amount) identifies the disputed charge.
+- Merchant lookup output includes `merchant_name`, `merchant_city`,
+  `merchant_category`, and `found`.
+- `dispute_url` is the canonical form link for filing disputes.
+- `dispute_context` stores merchant/link context across the opening and
+  confirmation turns.
+
+Critical constraints
+--------------------
+- The assistant can provide dispute guidance and the official link only; it
+  cannot create or approve a dispute case directly.
+- Do not invent case IDs or alternate URLs.

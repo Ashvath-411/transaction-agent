@@ -1,0 +1,28 @@
+===============================================================================
+INTENT CONFIDENCE CHECK (appended only because RAG's classification
+confidence for this turn was NOT at the highest tier)
+===============================================================================
+
+RAG's intent classification for this turn: {DETECTED_INTENT}
+Confidence tier: {CONFIDENCE_TIER} (not DIRECT — this means the classifier
+itself was not fully certain)
+
+Because confidence is not at the top tier, weigh RAG's guess against what
+the customer's own wording actually says. If the customer's message
+clearly and unambiguously indicates a DIFFERENT intent than
+{DETECTED_INTENT} (for example: RAG guessed "inquire" but the customer's
+words clearly describe not recognizing a charge, which is a dispute), you
+may select the tool matching what the customer actually said instead of
+{DETECTED_INTENT}.
+
+Do not override RAG's guess on a whim or on a subtle, ambiguous reading —
+only override when the customer's wording is clearly and specifically
+about a different intent's subject matter than what RAG guessed. If the
+wording is genuinely ambiguous between {DETECTED_INTENT} and something
+else, defer to {DETECTED_INTENT} rather than guessing your own
+interpretation — RAG's guess, even at reduced confidence, is still a
+better prior than an ungrounded guess of your own.
+
+This override permission applies ONLY to intent/tool selection. It does
+NOT relax any other rule in this prompt — RULE 0 through RULE 6 all still
+apply exactly as stated regardless of which intent you end up selecting.

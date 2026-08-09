@@ -1,0 +1,1108 @@
+{
+  "description": "End-to-end inquire-intent corpus (2c): single-word through multi-clause, checks ACTUAL enrich_transactions tool call arguments produced by the full pipeline (deterministic pre-pipeline extraction + one live Sarvam tool-selection call + agents/agent.py::pipeline_authority_callback field-by-field correction), not just that a result comes back. Novel queries, disjoint by construction from tests/tool_selection_eval_set.json (checked before writing) and phrased differently from tests/e2e_resolution_eval_set.json / tests/adversarial_robustness_set_v2.json. Conventions: expected_args lists ONLY the enrich_transactions fields this query should actually produce -- fields expected to stay null/default (including sort_by/sort_order/limit unless the query explicitly implies them) are omitted, not graded. Date placeholders (__TODAY__, __YESTERDAY__, __TODAY_MINUS_<n>__, __THIS_MONTH_START__, __LAST_MONTH_START__, __LAST_MONTH_END__) are resolved by the test harness against date.today() at run time; absolute customer-named dates are literal ISO strings in the past relative to today's real date (2026-08-04), consistent with DB history starting mid-2025. 'clauses' cases use the per-merchant scoped shape (merchant/start_date/end_date/min_amount/max_amount) instead of flat merchant(s)/date/amount fields, per KI-2 (each merchant carries its OWN distinct scope) -- 'last week'/'this week' relative windows are approximated as a 7-day trailing window (__TODAY_MINUS_7__ to __TODAY__) throughout for consistency. quick=true marks the ~15% fast-running subset used for quick regression passes, spread across all complexity tiers including multi_clause_2/3.",
+  "cases": [
+    {
+      "id": "inqe2e-001",
+      "query": "transactions",
+      "complexity": "single_word",
+      "expected_args": {},
+      "quick": true,
+      "note": "bare single word, no filters -- broad pipeline default window, not predicted here"
+    },
+    {
+      "id": "inqe2e-002",
+      "query": "spends",
+      "complexity": "single_word",
+      "expected_args": {},
+      "note": "bare single word synonym for 'transactions', no filters"
+    },
+    {
+      "id": "inqe2e-003",
+      "query": "amazon",
+      "complexity": "single_word",
+      "expected_args": {
+        "merchant": "Amazon India"
+      },
+      "quick": true,
+      "note": "bare merchant name alone should still resolve a merchant filter via Layer 2 alias match"
+    },
+    {
+      "id": "inqe2e-004",
+      "query": "swiggy",
+      "complexity": "single_word",
+      "expected_args": {
+        "merchant": "Swiggy"
+      },
+      "note": "bare merchant name alone should still resolve a merchant filter"
+    },
+    {
+      "id": "inqe2e-005",
+      "query": "purchases",
+      "complexity": "single_word",
+      "expected_args": {},
+      "note": "bare single word, no filters"
+    },
+    {
+      "id": "inqe2e-006",
+      "query": "history",
+      "complexity": "single_word",
+      "expected_args": {},
+      "note": "bare single word, no filters"
+    },
+    {
+      "id": "inqe2e-007",
+      "query": "flipkart",
+      "complexity": "single_word",
+      "expected_args": {
+        "merchant": "Flipkart"
+      },
+      "note": "bare merchant name alone should still resolve a merchant filter"
+    },
+    {
+      "id": "inqe2e-008",
+      "query": "zomato",
+      "complexity": "single_word",
+      "expected_args": {
+        "merchant": "Zomato"
+      },
+      "note": "bare merchant name alone should still resolve a merchant filter"
+    },
+    {
+      "id": "inqe2e-009",
+      "query": "expenses",
+      "complexity": "single_word",
+      "expected_args": {},
+      "note": "bare single word synonym, no filters"
+    },
+    {
+      "id": "inqe2e-010",
+      "query": "show my transactions, not the declined ones",
+      "complexity": "single_word",
+      "expected_args": {},
+      "note": "negation embedded but net resolution is a plain transaction list -- declines were never inquire's concern, so nothing should carry through as an exclusion filter"
+    },
+    {
+      "id": "inqe2e-011",
+      "query": "gimme my txn history",
+      "complexity": "single_word",
+      "expected_args": {},
+      "note": "casual register, bare/broad request, no filters"
+    },
+    {
+      "id": "inqe2e-012",
+      "query": "pull up my zepto orders",
+      "complexity": "simple_filter",
+      "expected_args": {
+        "merchant": "Zepto"
+      },
+      "note": "single merchant filter"
+    },
+    {
+      "id": "inqe2e-013",
+      "query": "any recent ola rides?",
+      "complexity": "simple_filter",
+      "expected_args": {
+        "merchant": "Ola"
+      },
+      "quick": true,
+      "note": "single merchant filter, phrased as a question"
+    },
+    {
+      "id": "inqe2e-014",
+      "query": "show swiggy instamart spends",
+      "complexity": "simple_filter",
+      "expected_args": {
+        "merchant": "Swiggy Instamart"
+      },
+      "note": "single merchant filter -- must resolve Swiggy Instamart distinctly from plain Swiggy"
+    },
+    {
+      "id": "inqe2e-015",
+      "query": "how much have i spent on healthcare",
+      "complexity": "simple_filter",
+      "expected_args": {
+        "category": [
+          "Healthcare"
+        ]
+      },
+      "note": "single category filter, phrased as a question"
+    },
+    {
+      "id": "inqe2e-016",
+      "query": "show my utilities bills",
+      "complexity": "simple_filter",
+      "expected_args": {
+        "category": [
+          "Utilities, Rent & Insurance"
+        ]
+      },
+      "note": "single category filter"
+    },
+    {
+      "id": "inqe2e-017",
+      "query": "whats going into shopping these days",
+      "complexity": "simple_filter",
+      "expected_args": {
+        "category": [
+          "Shopping & E-commerce"
+        ]
+      },
+      "note": "casual phrasing, single category filter"
+    },
+    {
+      "id": "inqe2e-018",
+      "query": "what did i spend yesterday",
+      "complexity": "simple_filter",
+      "expected_args": {
+        "start_date": "__YESTERDAY__",
+        "end_date": "__YESTERDAY__"
+      },
+      "quick": true,
+      "note": "single date filter, question form"
+    },
+    {
+      "id": "inqe2e-019",
+      "query": "show transactions from the last 15 days",
+      "complexity": "simple_filter",
+      "expected_args": {
+        "start_date": "__TODAY_MINUS_15__",
+        "end_date": "__TODAY__"
+      },
+      "note": "single relative date-range filter"
+    },
+    {
+      "id": "inqe2e-020",
+      "query": "my spends since the start of this month",
+      "complexity": "simple_filter",
+      "expected_args": {
+        "start_date": "__THIS_MONTH_START__",
+        "end_date": "__TODAY__"
+      },
+      "note": "single date filter anchored to month start"
+    },
+    {
+      "id": "inqe2e-021",
+      "query": "anything over 3000 rupees?",
+      "complexity": "simple_filter",
+      "expected_args": {
+        "min_amount": 3000
+      },
+      "note": "single amount-lower-bound filter, question form"
+    },
+    {
+      "id": "inqe2e-022",
+      "query": "payments below 500",
+      "complexity": "simple_filter",
+      "expected_args": {
+        "max_amount": 500
+      },
+      "note": "single amount-upper-bound filter"
+    },
+    {
+      "id": "inqe2e-023",
+      "query": "big transactions above 8000",
+      "complexity": "simple_filter",
+      "expected_args": {
+        "min_amount": 8000
+      },
+      "note": "single amount-lower-bound filter"
+    },
+    {
+      "id": "inqe2e-024",
+      "query": "just my credits please",
+      "complexity": "simple_filter",
+      "expected_args": {
+        "transaction_type": "Cr"
+      },
+      "quick": true,
+      "note": "single transaction-type filter, casual phrasing"
+    },
+    {
+      "id": "inqe2e-025",
+      "query": "only show debit entries",
+      "complexity": "simple_filter",
+      "expected_args": {
+        "transaction_type": "Dr"
+      },
+      "note": "single transaction-type filter"
+    },
+    {
+      "id": "inqe2e-026",
+      "query": "show me money that came back to my account",
+      "complexity": "simple_filter",
+      "expected_args": {
+        "transaction_type": "Cr"
+      },
+      "note": "single transaction-type filter, indirect phrasing for refunds/credits"
+    },
+    {
+      "id": "inqe2e-027",
+      "query": "zomato orders abov 500 last week",
+      "complexity": "multi_filter",
+      "expected_args": {
+        "merchant": "Zomato",
+        "min_amount": 500,
+        "start_date": "__TODAY_MINUS_7__",
+        "end_date": "__TODAY__"
+      },
+      "note": "merchant+amount+date, typo 'abov' for 'above'"
+    },
+    {
+      "id": "inqe2e-028",
+      "query": "swiggy instamart spends under 800 this month",
+      "complexity": "multi_filter",
+      "expected_args": {
+        "merchant": "Swiggy Instamart",
+        "max_amount": 800,
+        "start_date": "__THIS_MONTH_START__",
+        "end_date": "__TODAY__"
+      },
+      "note": "merchant+amount+date"
+    },
+    {
+      "id": "inqe2e-029",
+      "query": "how much did i spend on uber rides in march?",
+      "complexity": "multi_filter",
+      "expected_args": {
+        "merchant": "Uber",
+        "start_date": "2026-03-01",
+        "end_date": "2026-03-31"
+      },
+      "note": "merchant+absolute month date, question form"
+    },
+    {
+      "id": "inqe2e-030",
+      "query": "credit entries above 2000 this year",
+      "complexity": "multi_filter",
+      "expected_args": {
+        "transaction_type": "Cr",
+        "min_amount": 2000
+      },
+      "quick": true,
+      "note": "type+amount; 'this year' is not a resolvable Layer-1 date pattern so no date fields are asserted, mirroring the reference corpus's own 'this year' handling"
+    },
+    {
+      "id": "inqe2e-031",
+      "query": "healthcare bills over 1500",
+      "complexity": "multi_filter",
+      "expected_args": {
+        "category": [
+          "Healthcare"
+        ],
+        "min_amount": 1500
+      },
+      "note": "category+amount"
+    },
+    {
+      "id": "inqe2e-032",
+      "query": "fuel purchases under 2000 last month",
+      "complexity": "multi_filter",
+      "expected_args": {
+        "category": [
+          "Fuel"
+        ],
+        "max_amount": 2000,
+        "start_date": "__LAST_MONTH_START__",
+        "end_date": "__LAST_MONTH_END__"
+      },
+      "note": "category+amount+date"
+    },
+    {
+      "id": "inqe2e-033",
+      "query": "grocery spends between 300 and 1200",
+      "complexity": "multi_filter",
+      "expected_args": {
+        "category": [
+          "Grocery"
+        ],
+        "min_amount": 300,
+        "max_amount": 1200
+      },
+      "note": "category+amount range"
+    },
+    {
+      "id": "inqe2e-034",
+      "query": "debit transactions on myntra above 1000",
+      "complexity": "multi_filter",
+      "expected_args": {
+        "merchant": "Myntra",
+        "transaction_type": "Dr",
+        "min_amount": 1000
+      },
+      "note": "merchant+type+amount"
+    },
+    {
+      "id": "inqe2e-035",
+      "query": "credit card refunds from flipkart",
+      "complexity": "multi_filter",
+      "expected_args": {
+        "merchant": "Flipkart",
+        "transaction_type": "Cr"
+      },
+      "quick": true,
+      "note": "merchant+type"
+    },
+    {
+      "id": "inqe2e-036",
+      "query": "starbucks visits in the last 10 days",
+      "complexity": "multi_filter",
+      "expected_args": {
+        "merchant": "Starbucks",
+        "start_date": "__TODAY_MINUS_10__",
+        "end_date": "__TODAY__"
+      },
+      "note": "merchant+date"
+    },
+    {
+      "id": "inqe2e-037",
+      "query": "show my travel and hotel bookings above 5000",
+      "complexity": "multi_filter",
+      "expected_args": {
+        "category": [
+          "Travel & Hotels"
+        ],
+        "min_amount": 5000
+      },
+      "note": "category+amount"
+    },
+    {
+      "id": "inqe2e-038",
+      "query": "entertainment spends under 1000 this month",
+      "complexity": "multi_filter",
+      "expected_args": {
+        "category": [
+          "Entertainment"
+        ],
+        "max_amount": 1000,
+        "start_date": "__THIS_MONTH_START__",
+        "end_date": "__TODAY__"
+      },
+      "note": "category+amount+date"
+    },
+    {
+      "id": "inqe2e-039",
+      "query": "what did i pay decathlon and croma for?",
+      "complexity": "multi_filter",
+      "expected_args": {
+        "merchants": [
+          "Decathlon",
+          "Croma"
+        ]
+      },
+      "note": "shared-scope two-merchant list, question form"
+    },
+    {
+      "id": "inqe2e-040",
+      "query": "amazon and flipkart orders above 3000",
+      "complexity": "multi_filter",
+      "expected_args": {
+        "merchants": [
+          "Amazon India",
+          "Flipkart"
+        ],
+        "min_amount": 3000
+      },
+      "note": "shared-scope multi-merchant + amount (same bound applies to both, not per-merchant clauses)"
+    },
+    {
+      "id": "inqe2e-041",
+      "query": "swiggy and zomato spends last month",
+      "complexity": "multi_filter",
+      "expected_args": {
+        "merchants": [
+          "Swiggy",
+          "Zomato"
+        ],
+        "start_date": "__LAST_MONTH_START__",
+        "end_date": "__LAST_MONTH_END__"
+      },
+      "note": "shared-scope multi-merchant + date"
+    },
+    {
+      "id": "inqe2e-042",
+      "query": "utilities and rent payments over 10000",
+      "complexity": "multi_filter",
+      "expected_args": {
+        "category": [
+          "Utilities, Rent & Insurance"
+        ],
+        "min_amount": 10000
+      },
+      "note": "'utilities' and 'rent' both map to the SAME single canonical category (Utilities, Rent & Insurance is one DB category, not two) + amount"
+    },
+    {
+      "id": "inqe2e-043",
+      "query": "grocery purchases below 500 in june",
+      "complexity": "multi_filter",
+      "expected_args": {
+        "category": [
+          "Grocery"
+        ],
+        "max_amount": 500,
+        "start_date": "2026-06-01",
+        "end_date": "2026-06-30"
+      },
+      "quick": true,
+      "note": "category+amount+absolute month date"
+    },
+    {
+      "id": "inqe2e-044",
+      "query": "how much have i spent on uber since 1 july",
+      "complexity": "multi_filter",
+      "expected_args": {
+        "merchant": "Uber",
+        "start_date": "2026-07-01",
+        "end_date": "__TODAY__"
+      },
+      "note": "merchant+open-ended 'since' date range"
+    },
+    {
+      "id": "inqe2e-045",
+      "query": "credit transactions from lic above 5000",
+      "complexity": "multi_filter",
+      "expected_args": {
+        "merchant": "LIC",
+        "transaction_type": "Cr",
+        "min_amount": 5000
+      },
+      "note": "merchant+type+amount"
+    },
+    {
+      "id": "inqe2e-046",
+      "query": "bigbasket orders above 1500 in the last 20 days",
+      "complexity": "multi_filter",
+      "expected_args": {
+        "merchant": "BigBasket",
+        "min_amount": 1500,
+        "start_date": "__TODAY_MINUS_20__",
+        "end_date": "__TODAY__"
+      },
+      "note": "merchant+amount+date"
+    },
+    {
+      "id": "inqe2e-047",
+      "query": "apollo pharmacy bills under 700",
+      "complexity": "multi_filter",
+      "expected_args": {
+        "merchant": "Apollo Pharmacy",
+        "max_amount": 700
+      },
+      "quick": true,
+      "note": "merchant+amount"
+    },
+    {
+      "id": "inqe2e-048",
+      "query": "hpcl and bpcl fuel spends this month",
+      "complexity": "multi_filter",
+      "expected_args": {
+        "merchants": [
+          "HPCL",
+          "BPCL"
+        ],
+        "start_date": "__THIS_MONTH_START__",
+        "end_date": "__TODAY__"
+      },
+      "note": "shared-scope multi-merchant + date"
+    },
+    {
+      "id": "inqe2e-049",
+      "query": "netflix and hotstar subscriptions above 200",
+      "complexity": "multi_filter",
+      "expected_args": {
+        "merchants": [
+          "Netflix",
+          "Disney+ Hotstar"
+        ],
+        "min_amount": 200
+      },
+      "note": "shared-scope multi-merchant + amount"
+    },
+    {
+      "id": "inqe2e-050",
+      "query": "education spends between 500 and 20000 last month",
+      "complexity": "multi_filter",
+      "expected_args": {
+        "category": [
+          "Education"
+        ],
+        "min_amount": 500,
+        "max_amount": 20000,
+        "start_date": "__LAST_MONTH_START__",
+        "end_date": "__LAST_MONTH_END__"
+      },
+      "note": "category+amount range+date, 3 filter dimensions"
+    },
+    {
+      "id": "inqe2e-051",
+      "query": "debit transactions above 10000 in the last 30 days",
+      "complexity": "multi_filter",
+      "expected_args": {
+        "transaction_type": "Dr",
+        "min_amount": 10000,
+        "start_date": "__TODAY_MINUS_30__",
+        "end_date": "__TODAY__"
+      },
+      "note": "type+amount+date, 3 filter dimensions"
+    },
+    {
+      "id": "inqe2e-052",
+      "query": "flipkart above 5000 and myntra under 1500",
+      "complexity": "multi_clause_2",
+      "expected_args": {
+        "clauses": [
+          {
+            "merchant": "Flipkart",
+            "min_amount": 5000
+          },
+          {
+            "merchant": "Myntra",
+            "max_amount": 1500
+          }
+        ]
+      },
+      "note": "2 merchants, each with its own distinct amount bound"
+    },
+    {
+      "id": "inqe2e-053",
+      "query": "swiggy last month and zomato this month",
+      "complexity": "multi_clause_2",
+      "expected_args": {
+        "clauses": [
+          {
+            "merchant": "Swiggy",
+            "start_date": "__LAST_MONTH_START__",
+            "end_date": "__LAST_MONTH_END__"
+          },
+          {
+            "merchant": "Zomato",
+            "start_date": "__THIS_MONTH_START__",
+            "end_date": "__TODAY__"
+          }
+        ]
+      },
+      "note": "2 merchants, each with its own distinct date window"
+    },
+    {
+      "id": "inqe2e-054",
+      "query": "show ola rides above 300 and uber rides under 200",
+      "complexity": "multi_clause_2",
+      "expected_args": {
+        "clauses": [
+          {
+            "merchant": "Ola",
+            "min_amount": 300
+          },
+          {
+            "merchant": "Uber",
+            "max_amount": 200
+          }
+        ]
+      },
+      "quick": true,
+      "note": "2 merchants, each with its own distinct amount bound"
+    },
+    {
+      "id": "inqe2e-055",
+      "query": "amazon india orders from june 2025 and flipkart orders above 4000",
+      "complexity": "multi_clause_2",
+      "expected_args": {
+        "clauses": [
+          {
+            "merchant": "Amazon India",
+            "start_date": "2025-06-01",
+            "end_date": "2025-06-30"
+          },
+          {
+            "merchant": "Flipkart",
+            "min_amount": 4000
+          }
+        ]
+      },
+      "note": "one clause scoped by absolute month date, the other by amount"
+    },
+    {
+      "id": "inqe2e-056",
+      "query": "zepto below 400 in the last 15 days and blinkit above 600 last month",
+      "complexity": "multi_clause_2",
+      "expected_args": {
+        "clauses": [
+          {
+            "merchant": "Zepto",
+            "max_amount": 400,
+            "start_date": "__TODAY_MINUS_15__",
+            "end_date": "__TODAY__"
+          },
+          {
+            "merchant": "Blinkit",
+            "min_amount": 600,
+            "start_date": "__LAST_MONTH_START__",
+            "end_date": "__LAST_MONTH_END__"
+          }
+        ]
+      },
+      "note": "both clauses carry their own combined date+amount scope"
+    },
+    {
+      "id": "inqe2e-057",
+      "query": "what did i spend at starbucks yesterday and at kfc last week?",
+      "complexity": "multi_clause_2",
+      "expected_args": {
+        "clauses": [
+          {
+            "merchant": "Starbucks",
+            "start_date": "__YESTERDAY__",
+            "end_date": "__YESTERDAY__"
+          },
+          {
+            "merchant": "KFC",
+            "start_date": "__TODAY_MINUS_7__",
+            "end_date": "__TODAY__"
+          }
+        ]
+      },
+      "note": "2 merchants, each with its own distinct date window, question form"
+    },
+    {
+      "id": "inqe2e-058",
+      "query": "netflix under 500 and disney hotstar above 300",
+      "complexity": "multi_clause_2",
+      "expected_args": {
+        "clauses": [
+          {
+            "merchant": "Netflix",
+            "max_amount": 500
+          },
+          {
+            "merchant": "Disney+ Hotstar",
+            "min_amount": 300
+          }
+        ]
+      },
+      "quick": true,
+      "note": "2 merchants, each with its own distinct amount bound"
+    },
+    {
+      "id": "inqe2e-059",
+      "query": "makemytrip bookings from april 2025 and yatra bookings above 8000",
+      "complexity": "multi_clause_2",
+      "expected_args": {
+        "clauses": [
+          {
+            "merchant": "MakeMyTrip",
+            "start_date": "2025-04-01",
+            "end_date": "2025-04-30"
+          },
+          {
+            "merchant": "Yatra",
+            "min_amount": 8000
+          }
+        ]
+      },
+      "note": "one clause scoped by absolute month date, the other by amount"
+    },
+    {
+      "id": "inqe2e-060",
+      "query": "croma purchase above 10000 and reliance digital below 5000",
+      "complexity": "multi_clause_2",
+      "expected_args": {
+        "clauses": [
+          {
+            "merchant": "Croma",
+            "min_amount": 10000
+          },
+          {
+            "merchant": "Reliance Digital",
+            "max_amount": 5000
+          }
+        ]
+      },
+      "note": "2 merchants, each with its own distinct amount bound"
+    },
+    {
+      "id": "inqe2e-061",
+      "query": "dmart bill under 2000 this month and bigbasket bill above 1000 last month",
+      "complexity": "multi_clause_2",
+      "expected_args": {
+        "clauses": [
+          {
+            "merchant": "DMart",
+            "max_amount": 2000,
+            "start_date": "__THIS_MONTH_START__",
+            "end_date": "__TODAY__"
+          },
+          {
+            "merchant": "BigBasket",
+            "min_amount": 1000,
+            "start_date": "__LAST_MONTH_START__",
+            "end_date": "__LAST_MONTH_END__"
+          }
+        ]
+      },
+      "note": "both clauses carry their own combined date+amount scope"
+    },
+    {
+      "id": "inqe2e-062",
+      "query": "myntra spends abov 2000 and zara spends below 3000",
+      "complexity": "multi_clause_2",
+      "expected_args": {
+        "clauses": [
+          {
+            "merchant": "Myntra",
+            "min_amount": 2000
+          },
+          {
+            "merchant": "Zara",
+            "max_amount": 3000
+          }
+        ]
+      },
+      "note": "2 merchants, each own amount bound, typo 'abov' for 'above'"
+    },
+    {
+      "id": "inqe2e-063",
+      "query": "practo appointment in the last 10 days and apollo hospitals bill above 5000",
+      "complexity": "multi_clause_2",
+      "expected_args": {
+        "clauses": [
+          {
+            "merchant": "Practo",
+            "start_date": "__TODAY_MINUS_10__",
+            "end_date": "__TODAY__"
+          },
+          {
+            "merchant": "Apollo Hospitals",
+            "min_amount": 5000
+          }
+        ]
+      },
+      "note": "one clause scoped by relative date, the other by amount"
+    },
+    {
+      "id": "inqe2e-064",
+      "query": "rapido rides in may 2025 and namma yatri rides above 250",
+      "complexity": "multi_clause_2",
+      "expected_args": {
+        "clauses": [
+          {
+            "merchant": "Rapido",
+            "start_date": "2025-05-01",
+            "end_date": "2025-05-31"
+          },
+          {
+            "merchant": "Namma Yatri",
+            "min_amount": 250
+          }
+        ]
+      },
+      "note": "one clause scoped by absolute month date, the other by amount"
+    },
+    {
+      "id": "inqe2e-065",
+      "query": "coursera payment above 1000 and udemy payment under 800",
+      "complexity": "multi_clause_2",
+      "expected_args": {
+        "clauses": [
+          {
+            "merchant": "Coursera",
+            "min_amount": 1000
+          },
+          {
+            "merchant": "Udemy",
+            "max_amount": 800
+          }
+        ]
+      },
+      "note": "2 merchants, each with its own distinct amount bound"
+    },
+    {
+      "id": "inqe2e-066",
+      "query": "can you show me taj hotels bookings from march 2025 and easemytrip bookings above 6000?",
+      "complexity": "multi_clause_2",
+      "expected_args": {
+        "clauses": [
+          {
+            "merchant": "Taj Hotels",
+            "start_date": "2025-03-01",
+            "end_date": "2025-03-31"
+          },
+          {
+            "merchant": "EaseMyTrip",
+            "min_amount": 6000
+          }
+        ]
+      },
+      "note": "one clause scoped by absolute month date, the other by amount, question form"
+    },
+    {
+      "id": "inqe2e-067",
+      "query": "swiggy above 500 last week, zomato under 300 this month, and dominos above 200 yesterday",
+      "complexity": "multi_clause_3",
+      "expected_args": {
+        "clauses": [
+          {
+            "merchant": "Swiggy",
+            "min_amount": 500,
+            "start_date": "__LAST_WEEK_START__",
+            "end_date": "__LAST_WEEK_END__"
+          },
+          {
+            "merchant": "Zomato",
+            "max_amount": 300,
+            "start_date": "__THIS_MONTH_START__",
+            "end_date": "__TODAY__"
+          },
+          {
+            "merchant": "Domino's",
+            "min_amount": 200,
+            "start_date": "__YESTERDAY__",
+            "end_date": "__YESTERDAY__"
+          }
+        ]
+      },
+      "note": "3 merchants, each with its own independent amount+date scope"
+    },
+    {
+      "id": "inqe2e-068",
+      "query": "flipkart under 3000, amazon above 5000, and myntra between 500 and 2000",
+      "complexity": "multi_clause_3",
+      "expected_args": {
+        "clauses": [
+          {
+            "merchant": "Flipkart",
+            "max_amount": 3000
+          },
+          {
+            "merchant": "Amazon India",
+            "min_amount": 5000
+          },
+          {
+            "merchant": "Myntra",
+            "min_amount": 500,
+            "max_amount": 2000
+          }
+        ]
+      },
+      "quick": true,
+      "note": "3 merchants, each with its own independent amount scope (one is a full range)"
+    },
+    {
+      "id": "inqe2e-069",
+      "query": "ola rides last month, uber rides this month, and rapido rides in the last 10 days",
+      "complexity": "multi_clause_3",
+      "expected_args": {
+        "clauses": [
+          {
+            "merchant": "Ola",
+            "start_date": "__LAST_MONTH_START__",
+            "end_date": "__LAST_MONTH_END__"
+          },
+          {
+            "merchant": "Uber",
+            "start_date": "__THIS_MONTH_START__",
+            "end_date": "__TODAY__"
+          },
+          {
+            "merchant": "Rapido",
+            "start_date": "__TODAY_MINUS_10__",
+            "end_date": "__TODAY__"
+          }
+        ]
+      },
+      "note": "3 merchants, each with its own independent date scope"
+    },
+    {
+      "id": "inqe2e-070",
+      "query": "starbucks above 300, kfc under 500, and mcdonalds above 250 - what did i spend?",
+      "complexity": "multi_clause_3",
+      "expected_args": {
+        "clauses": [
+          {
+            "merchant": "Starbucks",
+            "min_amount": 300
+          },
+          {
+            "merchant": "KFC",
+            "max_amount": 500
+          },
+          {
+            "merchant": "McDonald's",
+            "min_amount": 250
+          }
+        ]
+      },
+      "note": "3 merchants, each with its own independent amount scope, question tail"
+    },
+    {
+      "id": "inqe2e-071",
+      "query": "netflix from jan 2026, hotstar from feb 2026, and udemy above 1000",
+      "complexity": "multi_clause_3",
+      "expected_args": {
+        "clauses": [
+          {
+            "merchant": "Netflix",
+            "start_date": "2026-01-01",
+            "end_date": "2026-01-31"
+          },
+          {
+            "merchant": "Disney+ Hotstar",
+            "start_date": "2026-02-01",
+            "end_date": "2026-02-28"
+          },
+          {
+            "merchant": "Udemy",
+            "min_amount": 1000
+          }
+        ]
+      },
+      "note": "two clauses scoped by distinct absolute months, third scoped by amount"
+    },
+    {
+      "id": "inqe2e-072",
+      "query": "croma purchases above 8000, reliance digital under 4000, and tata cliq between 1000 and 6000",
+      "complexity": "multi_clause_3",
+      "expected_args": {
+        "clauses": [
+          {
+            "merchant": "Croma",
+            "min_amount": 8000
+          },
+          {
+            "merchant": "Reliance Digital",
+            "max_amount": 4000
+          },
+          {
+            "merchant": "Tata CLiQ",
+            "min_amount": 1000,
+            "max_amount": 6000
+          }
+        ]
+      },
+      "note": "3 merchants, each with its own independent amount scope"
+    },
+    {
+      "id": "inqe2e-073",
+      "query": "apollo pharmacy bills last month, medplus bills this month, and practo above 500",
+      "complexity": "multi_clause_3",
+      "expected_args": {
+        "clauses": [
+          {
+            "merchant": "Apollo Pharmacy",
+            "start_date": "__LAST_MONTH_START__",
+            "end_date": "__LAST_MONTH_END__"
+          },
+          {
+            "merchant": "MedPlus",
+            "start_date": "__THIS_MONTH_START__",
+            "end_date": "__TODAY__"
+          },
+          {
+            "merchant": "Practo",
+            "min_amount": 500
+          }
+        ]
+      },
+      "note": "two clauses scoped by distinct relative date windows, third scoped by amount"
+    },
+    {
+      "id": "inqe2e-074",
+      "query": "flipkart under 2000 last month, myntra above 1500 this week, zomato yesterday, and swiggy the last 10 days",
+      "complexity": "multi_clause_4plus",
+      "expected_args": {
+        "clauses": [
+          {
+            "merchant": "Flipkart",
+            "max_amount": 2000,
+            "start_date": "__LAST_MONTH_START__",
+            "end_date": "__LAST_MONTH_END__"
+          },
+          {
+            "merchant": "Myntra",
+            "min_amount": 1500,
+            "start_date": "__THIS_WEEK_START__",
+            "end_date": "__TODAY__"
+          },
+          {
+            "merchant": "Zomato",
+            "start_date": "__YESTERDAY__",
+            "end_date": "__YESTERDAY__"
+          },
+          {
+            "merchant": "Swiggy",
+            "start_date": "__TODAY_MINUS_10__",
+            "end_date": "__TODAY__"
+          }
+        ]
+      },
+      "note": "4 merchants, each with its own independent scope mixing amount-only, date-only, and combined clauses"
+    },
+    {
+      "id": "inqe2e-075",
+      "query": "amazon above 5000 this month, flipkart under 2000 last month, myntra above 1000 last week, and ajio below 800 yesterday",
+      "complexity": "multi_clause_4plus",
+      "expected_args": {
+        "clauses": [
+          {
+            "merchant": "Amazon India",
+            "min_amount": 5000,
+            "start_date": "__THIS_MONTH_START__",
+            "end_date": "__TODAY__"
+          },
+          {
+            "merchant": "Flipkart",
+            "max_amount": 2000,
+            "start_date": "__LAST_MONTH_START__",
+            "end_date": "__LAST_MONTH_END__"
+          },
+          {
+            "merchant": "Myntra",
+            "min_amount": 1000,
+            "start_date": "__TODAY_MINUS_7__",
+            "end_date": "__TODAY__"
+          },
+          {
+            "merchant": "Ajio",
+            "max_amount": 800,
+            "start_date": "__YESTERDAY__",
+            "end_date": "__YESTERDAY__"
+          }
+        ]
+      },
+      "note": "4 merchants, each with its own independent combined amount+date scope"
+    },
+    {
+      "id": "inqe2e-076",
+      "query": "swiggy above 300 in the last 5 days, zomato under 400 this week, dominos above 250 yesterday, and kfc between 100 and 600 last month",
+      "complexity": "multi_clause_4plus",
+      "expected_args": {
+        "clauses": [
+          {
+            "merchant": "Swiggy",
+            "min_amount": 300,
+            "start_date": "__TODAY_MINUS_5__",
+            "end_date": "__TODAY__"
+          },
+          {
+            "merchant": "Zomato",
+            "max_amount": 400,
+            "start_date": "__THIS_WEEK_START__",
+            "end_date": "__TODAY__"
+          },
+          {
+            "merchant": "Domino's",
+            "min_amount": 250,
+            "start_date": "__YESTERDAY__",
+            "end_date": "__YESTERDAY__"
+          },
+          {
+            "merchant": "KFC",
+            "min_amount": 100,
+            "max_amount": 600,
+            "start_date": "__LAST_MONTH_START__",
+            "end_date": "__LAST_MONTH_END__"
+          }
+        ]
+      },
+      "note": "4 merchants, longest real sentence in the corpus, each clause with its own independent scope"
+    }
+  ]
+}

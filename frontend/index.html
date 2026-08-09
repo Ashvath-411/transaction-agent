@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HDFC Bank — Transaction Agent</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script src="/static/vendor/marked.min.js"></script>
+  <script src="/static/vendor/purify.min.js"></script>
+  <style>
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:        #004C8F;
+      --navy-soft:   #0A5EA6;
+      --blue:        #0066CC;
+      --red:         #E31837;
+      --white:       #FFFFFF;
+      --bg:          #F3F4F6;
+      --bg-2:        #ECEEF2;
+      --surface:     #FFFFFF;
+      --border:      #E4E7EC;
+      --border-soft: rgba(0, 76, 143, 0.09);
+      --text:        #16181D;
+      --muted:       #7C8698;
+
+      --font-serif: 'Source Serif 4', Georgia, serif;
+      --font-ui:    'Inter', system-ui, -apple-system, sans-serif;
+      --font-mono:  'IBM Plex Mono', ui-monospace, monospace;
+
+      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --ease-out:    cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    html, body {
+      height: 100%;
+      font-family: var(--font-ui);
+      background:
+        radial-gradient(1100px 500px at 15% -10%, rgba(0,76,143,0.05), transparent 60%),
+        radial-gradient(900px 500px at 100% 0%, rgba(227,24,55,0.035), transparent 55%),
+        var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+
+    /* ───────────────────────── Header ───────────────────────── */
+    header {
+      height: 68px;
+      display: flex;
+      align-items: center;
+      padding: 0 30px;
+      gap: 16px;
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(16px) saturate(1.4);
+      -webkit-backdrop-filter: blur(16px) saturate(1.4);
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+
+    .brand-logo-wrap {
+      height: 34px;
+      border-radius: 0px;
+      overflow: hidden;
+      box-shadow: 0 1px 2px rgba(16,24,40,0.08), 0 0 0 1px rgba(16,24,40,0.05);
+      flex-shrink: 0;
+      display: flex;
+    }
+
+    .brand-logo {
+      height: 100%;
+      width: auto;
+      display: block;
+    }
+
+    .brand-divider {
+      width: 1px;
+      height: 16px;
+      background: var(--border);
+      margin: 0 1px;
+    }
+
+    .brand-sub {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--muted);
+      letter-spacing: 0.005em;
+    }
+
+    .status {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--muted);
+      letter-spacing: 0.03em;
+      background: var(--white);
+      border: 1px solid var(--border);
+      padding: 6px 11px;
+      border-radius: 100px;
+    }
+
+    .status .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #1FA35A;
+      box-shadow: 0 0 0 3px rgba(31,163,90,0.15);
+      animation: pulse 2.4s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.85); }
+    }
+
+    /* ───────────────────────── Layout ───────────────────────── */
+    .layout {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      padding-top: 68px;
+    }
+
+    .chat-window {
+      flex: 1;
+      overflow-y: auto;
+      padding: 40px 0 16px;
+      scroll-behavior: smooth;
+    }
+
+    .chat-window::-webkit-scrollbar { width: 6px; }
+    .chat-window::-webkit-scrollbar-track { background: transparent; }
+    .chat-window::-webkit-scrollbar-thumb { background: var(--border); border-radius: 8px; }
+    .chat-window::-webkit-scrollbar-thumb:hover { background: #cfd4dc; }
+
+    .messages {
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 0 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* ───────────────────────── Welcome state ───────────────────────── */
+    .welcome {
+      text-align: center;
+      padding: 64px 20px 40px;
+      max-width: 480px;
+      margin: 0 auto;
+      animation: fadeUp 0.6s var(--ease-out) both;
+    }
+
+    .welcome-mark {
+      width: 120px;
+      height: 120px;
+      margin: 0 auto 26px;
+      border-radius: 0px;
+      overflow: hidden;
+    }
+
+    .welcome-mark img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    .welcome h2 {
+      font-family: var(--font-serif);
+      font-size: 25px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 10px;
+      letter-spacing: -0.015em;
+      line-height: 1.3;
+    }
+
+    .welcome p {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.65;
+      max-width: 360px;
+      margin: 0 auto;
+    }
+
+    .suggestions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      justify-content: center;
+      margin-top: 28px;
+    }
+
+    .suggestion {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 9px 15px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text);
+      cursor: pointer;
+      transition: border-color 0.2s var(--ease-out), color 0.2s var(--ease-out),
+                  transform 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out);
+      font-family: var(--font-ui);
+    }
+
+    .suggestion:hover {
+      border-color: var(--blue);
+      color: var(--blue);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px -4px rgba(0,102,204,0.25);
+    }
+
+    .suggestion:active { transform: translateY(0) scale(0.98); }
+
+    /* ───────────────────────── Message bubbles ───────────────────────── */
+    .msg {
+      display: flex;
+      gap: 11px;
+      align-items: flex-end;
+      transform-origin: bottom center;
+    }
+
+    .msg.user {
+      flex-direction: row-reverse;
+      transform-origin: bottom right;
+    }
+    .msg.agent { transform-origin: bottom left; }
+
+    @keyframes popIn {
+      0%   { opacity: 0; transform: scale(0.78) translateY(10px); }
+      60%  { opacity: 1; transform: scale(1.02) translateY(-1px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .msg.pop-in { animation: popIn 0.42s var(--ease-spring) both; }
+
+    .avatar {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      overflow: hidden;
+      box-shadow: 0 1px 2px rgba(16,24,40,0.06), 0 0 0 1px rgba(16,24,40,0.04);
+    }
+
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .avatar.user {
+      background: var(--white);
+      color: var(--muted);
+    }
+
+    .bubble {
+      max-width: 76%;
+      padding: 12px 16px;
+      border-radius: 16px;
+      font-size: 14px;
+      line-height: 1.65;
+      white-space: pre-wrap;
+      word-break: break-word;
+      transition: transform 0.15s var(--ease-out);
+    }
+
+    .msg.agent .bubble {
+      background: var(--white);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-bottom-left-radius: 5px;
+      box-shadow: 0 1px 2px rgba(16,24,40,0.04);
+      max-width: 92%;
+    }
+
+    /* ───────────────────────── Rendered markdown content ───────────────────────── */
+    .bubble.md > *:first-child { margin-top: 0; }
+    .bubble.md > *:last-child  { margin-bottom: 0; }
+
+    .bubble.md p { margin: 0 0 10px; }
+
+    .bubble.md strong { font-weight: 600; color: var(--text); }
+    .bubble.md em { font-style: italic; }
+
+    .bubble.md ul, .bubble.md ol {
+      margin: 0 0 12px;
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .bubble.md li { line-height: 1.6; }
+    .bubble.md li::marker { color: var(--navy); }
+
+    .bubble.md h1, .bubble.md h2, .bubble.md h3, .bubble.md h4 {
+      font-family: var(--font-ui);
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.35;
+      margin: 16px 0 8px;
+      letter-spacing: -0.01em;
+    }
+    .bubble.md h1:first-child, .bubble.md h2:first-child,
+    .bubble.md h3:first-child, .bubble.md h4:first-child { margin-top: 0; }
+    .bubble.md h1 { font-size: 17px; }
+    .bubble.md h2 { font-size: 15.5px; }
+    .bubble.md h3, .bubble.md h4 { font-size: 14px; }
+
+    .bubble.md hr {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 14px 0;
+    }
+
+    .bubble.md a {
+      color: var(--blue);
+      text-decoration: underline;
+      text-decoration-color: rgba(0,102,204,0.35);
+      text-underline-offset: 2px;
+    }
+    .bubble.md a:hover { text-decoration-color: var(--blue); }
+
+    .bubble.md code {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      background: var(--bg-2);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 1px 5px;
+      color: var(--navy);
+    }
+
+    .bubble.md pre {
+      background: #12161F;
+      border-radius: 10px;
+      padding: 13px 15px;
+      overflow-x: auto;
+      margin: 0 0 12px;
+    }
+    .bubble.md pre code {
+      background: none;
+      border: none;
+      color: #E6E9EF;
+      padding: 0;
+      font-size: 12.5px;
+      line-height: 1.6;
+    }
+
+    .bubble.md blockquote {
+      border-left: 3px solid var(--navy);
+      padding: 2px 0 2px 14px;
+      margin: 0 0 12px;
+      color: var(--muted);
+    }
+
+    /* Tables: the whole reason for this pass — clean, banking-statement feel */
+    .bubble.md .table-wrap {
+      overflow-x: auto;
+      margin: 0 0 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    .bubble.md table {
+      border-collapse: collapse;
+      width: 100%;
+      font-size: 12.5px;
+      min-width: 340px;
+    }
+    .bubble.md thead th {
+      background: linear-gradient(180deg, #F6F8FB, #EFF3F8);
+      color: var(--navy);
+      font-family: var(--font-mono);
+      font-weight: 500;
+      font-size: 10.5px;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      text-align: left;
+      padding: 9px 13px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    .bubble.md tbody td {
+      padding: 9px 13px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+      vertical-align: top;
+    }
+    .bubble.md tbody tr:last-child td { border-bottom: none; }
+    .bubble.md tbody tr:nth-child(even) { background: rgba(0,76,143,0.025); }
+    .bubble.md tbody tr:hover { background: rgba(0,102,204,0.05); }
+    .bubble.md td, .bubble.md th { text-align: left; word-break: break-word; }
+    /* right-align numeric-looking columns (amounts) when marked adds align via style */
+    .bubble.md td[align="right"], .bubble.md th[align="right"] { text-align: right; font-family: var(--font-mono); }
+
+    .msg.user .bubble {
+      background: linear-gradient(155deg, var(--navy-soft), var(--navy));
+      color: var(--white);
+      border-bottom-right-radius: 5px;
+      box-shadow: 0 4px 14px -5px rgba(0,76,143,0.45);
+    }
+
+    .msg-time {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--muted);
+      margin-top: 5px;
+      padding: 0 4px;
+      opacity: 0;
+      animation: fadeIn 0.3s var(--ease-out) 0.25s both;
+    }
+
+    .msg.agent .msg-time { text-align: left; padding-left: 41px; }
+    .msg.user .msg-time { text-align: right; padding-right: 41px; }
+
+    @keyframes fadeIn { to { opacity: 1; } }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ───────────────────────── Typing indicator ───────────────────────── */
+    .typing .bubble {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-bottom-left-radius: 5px;
+      padding: 15px 18px;
+    }
+
+    .typing-dots {
+      display: flex;
+      gap: 4px;
+      align-items: center;
+    }
+
+    .typing-dots span {
+      width: 5.5px;
+      height: 5.5px;
+      border-radius: 50%;
+      background: var(--navy);
+      opacity: 0.35;
+      animation: breathe 1.3s ease-in-out infinite;
+    }
+
+    .typing-dots span:nth-child(2) { animation-delay: 0.15s; }
+    .typing-dots span:nth-child(3) { animation-delay: 0.3s; }
+
+    @keyframes breathe {
+      0%, 60%, 100% { transform: translateY(0) scale(1); opacity: 0.35; }
+      30% { transform: translateY(-4px) scale(1.15); opacity: 1; }
+    }
+
+    /* ───────────────────────── Input area ───────────────────────── */
+    .input-area {
+      padding: 14px 20px 22px;
+      background: linear-gradient(180deg, transparent, var(--bg) 40%);
+    }
+
+    .input-inner {
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .input-wrap {
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 9px 9px 9px 18px;
+      box-shadow: 0 12px 32px -14px rgba(16,24,40,0.18), 0 2px 8px -2px rgba(16,24,40,0.06);
+      transition: border-color 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out);
+    }
+
+    .input-wrap:focus-within {
+      border-color: var(--blue);
+      box-shadow: 0 12px 32px -14px rgba(0,102,204,0.28), 0 0 0 4px rgba(0,102,204,0.1);
+    }
+
+    textarea {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      resize: none;
+      font-family: var(--font-ui);
+      font-size: 14px;
+      color: var(--text);
+      line-height: 1.55;
+      max-height: 130px;
+      overflow-y: auto;
+      padding: 6px 0;
+    }
+
+    textarea::placeholder { color: var(--muted); }
+
+    .send-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 13px;
+      background: var(--navy);
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background 0.18s var(--ease-out), transform 0.15s var(--ease-spring);
+    }
+
+    .send-btn:hover:not(:disabled) { background: var(--blue); transform: scale(1.05); }
+    .send-btn:active:not(:disabled) { transform: scale(0.9); }
+    .send-btn:disabled { background: var(--border); cursor: not-allowed; }
+
+    .send-btn svg {
+      width: 16px;
+      height: 16px;
+      fill: white;
+      transition: transform 0.15s var(--ease-out);
+    }
+
+    .input-footer {
+      max-width: 700px;
+      margin: 10px auto 0;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--muted);
+      text-align: center;
+      letter-spacing: 0.03em;
+    }
+
+    .bubble.error {
+      border-left: 2px solid var(--red);
+    }
+
+    @media (max-width: 600px) {
+      .bubble { max-width: 88%; }
+      .welcome { padding: 44px 16px 24px; }
+      header { padding: 0 18px; }
+      .brand-sub { display: none; }
+      .brand-divider { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="brand-logo-wrap"><img class="brand-logo" src="/static/assets/hdfc_logo.png" alt="HDFC Bank" /></div>
+    <div class="brand-divider"></div>
+    <span class="brand-sub">Transaction Agent</span>
+  </div>
+</header>
+
+<div class="layout">
+  <div class="chat-window" id="chatWindow">
+    <div class="messages" id="messages">
+
+      <div class="welcome" id="welcome">
+        <div class="welcome-mark"><img src="/static/assets/hdfc_icon.png" alt="" /></div>
+        <h2>How can I help with<br/>your card today?</h2>
+        <p>Ask about your transactions, declined payments, or raise a dispute. All queries are handled securely.</p>
+        <div class="suggestions">
+          <button class="suggestion" onclick="sendSuggestion(this)">Show my recent transactions</button>
+          <button class="suggestion" onclick="sendSuggestion(this)">Why was my last payment declined?</button>
+          <button class="suggestion" onclick="sendSuggestion(this)">I don't recognise a charge</button>
+          <button class="suggestion" onclick="sendSuggestion(this)">Show my spends this month</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="input-area">
+    <div class="input-inner">
+      <div class="input-wrap">
+        <textarea
+          id="msgInput"
+          rows="1"
+          placeholder="Ask about your transactions…"
+          onkeydown="handleKey(event)"
+          oninput="autoResize(this)"
+        ></textarea>
+        <button class="send-btn" id="sendBtn" onclick="sendMessage()" title="Send">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M3.478 2.405a.75.75 0 00-.926.94l2.432 7.905H13.5a.75.75 0 010 1.5H4.984l-2.432 7.905a.75.75 0 00.926.94 60.519 60.519 0 0018.445-8.986.75.75 0 000-1.218A60.517 60.517 0 003.478 2.405z"/>
+          </svg>
+        </button>
+      </div>
+      <div class="input-footer">© Copyright HDFC Bank Ltd. 2026. All rights reserved.</div>
+    </div>
+  </div>
+</div>
+
+<script>
+  let sessionId = null;
+  let isWaiting = false;
+
+  const input    = document.getElementById('msgInput');
+  const sendBtn  = document.getElementById('sendBtn');
+  const messages = document.getElementById('messages');
+  const welcome  = document.getElementById('welcome');
+  const win      = document.getElementById('chatWindow');
+
+  function autoResize(el) {
+    el.style.height = 'auto';
+    el.style.height = Math.min(el.scrollHeight, 130) + 'px';
+  }
+
+  function handleKey(e) {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      sendMessage();
+    }
+  }
+
+  function scrollBottom() {
+    win.scrollTo({ top: win.scrollHeight, behavior: 'smooth' });
+  }
+
+  function formatTime() {
+    return new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+  }
+
+  // Markdown rendering for agent replies only (user text stays plain).
+  if (window.marked) {
+    marked.setOptions({ breaks: true, gfm: true });
+  }
+
+  // The model doesn't always emit strict GFM tables (missing the "---"
+  // separator row, or no blank line around the block), which makes marked
+  // skip parsing it as a table and dump raw "| a | b |" text instead.
+  // This repairs the common cases before handing text to marked.
+  function normalizeMarkdownTables(text) {
+    const lines = text.split('\n');
+    const isPipeRow = (line) => {
+      const t = line.trim();
+      if (!t) return false;
+      const pipes = (t.match(/\|/g) || []).length;
+      return pipes >= 1 && t.replace(/\|/g, '').trim().length > 0;
+    };
+    const isSeparatorRow = (line) =>
+      /^\s*\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)*\|?\s*$/.test(line);
+    const colCount = (line) =>
+      line.trim().replace(/^\||\|$/g, '').split('|').length;
+
+    const out = [];
+    let i = 0;
+    while (i < lines.length) {
+      if (isPipeRow(lines[i])) {
+        const block = [lines[i]];
+        let j = i + 1;
+        while (j < lines.length && isPipeRow(lines[j])) {
+          block.push(lines[j]);
+          j++;
+        }
+        // Only treat as a table if there's a real header + at least one data row,
+        // and the header implies 2+ columns.
+        if (block.length >= 2 && colCount(block[0]) >= 2) {
+          if (!isSeparatorRow(block[1])) {
+            const n = colCount(block[0]);
+            block.splice(1, 0, '|' + Array(n).fill('---').join('|') + '|');
+          }
+          // blank line before the table so marked always parses it as a block
+          if (out.length && out[out.length - 1].trim() !== '') out.push('');
+          out.push(...block);
+          // blank line after the table
+          if (j < lines.length && lines[j].trim() !== '') out.push('');
+        } else {
+          out.push(...block);
+        }
+        i = j;
+      } else {
+        out.push(lines[i]);
+        i++;
+      }
+    }
+    return out.join('\n');
+  }
+
+  function renderAgentContent(bubble, text) {
+    if (!window.marked || !window.DOMPurify) {
+      // Libraries failed to load — fall back to plain text rather than
+      // silently rendering nothing.
+      bubble.textContent = text;
+      return;
+    }
+    bubble.classList.add('md');
+    const normalized = normalizeMarkdownTables(text);
+    const dirty = marked.parse(normalized);
+    const clean = DOMPurify.sanitize(dirty, { ADD_ATTR: ['target'] });
+    bubble.innerHTML = clean;
+    // wrap any tables so wide ones scroll horizontally instead of blowing out the bubble
+    bubble.querySelectorAll('table').forEach((table) => {
+      const wrap = document.createElement('div');
+      wrap.className = 'table-wrap';
+      table.parentNode.insertBefore(wrap, table);
+      wrap.appendChild(table);
+    });
+    // open any links in a new tab
+    bubble.querySelectorAll('a').forEach((a) => {
+      a.setAttribute('target', '_blank');
+      a.setAttribute('rel', 'noopener noreferrer');
+    });
+  }
+
+  function agentAvatar() {
+    const avatar = document.createElement('div');
+    avatar.className = 'avatar agent';
+    avatar.innerHTML = '<img src="/static/assets/hdfc_icon.png" alt="" />';
+    return avatar;
+  }
+
+  function addMessage(text, role, isError = false) {
+    if (welcome) welcome.style.display = 'none';
+
+    const wrap = document.createElement('div');
+    wrap.className = `msg ${role}`;
+
+    const avatar = role === 'agent'
+      ? agentAvatar()
+      : (() => {
+          const a = document.createElement('div');
+          a.className = 'avatar user';
+          a.textContent = 'YOU';
+          return a;
+        })();
+
+    const col = document.createElement('div');
+    col.style.display = 'flex';
+    col.style.flexDirection = 'column';
+    col.style.gap = '2px';
+    col.style.minWidth = '0';
+
+    const bubble = document.createElement('div');
+    bubble.className = `bubble${isError ? ' error' : ''}`;
+    if (role === 'agent' && !isError) {
+      renderAgentContent(bubble, text);
+    } else {
+      bubble.textContent = text;
+    }
+
+    const time = document.createElement('div');
+    time.className = 'msg-time';
+    time.textContent = formatTime();
+
+    col.appendChild(bubble);
+    col.appendChild(time);
+    wrap.appendChild(avatar);
+    wrap.appendChild(col);
+    messages.appendChild(wrap);
+
+    // Trigger the pop-in spring animation
+    requestAnimationFrame(() => wrap.classList.add('pop-in'));
+
+    scrollBottom();
+    return bubble;
+  }
+
+  function showTyping() {
+    const wrap = document.createElement('div');
+    wrap.className = 'msg agent typing';
+    wrap.id = 'typing';
+
+    const avatar = agentAvatar();
+
+    const bubble = document.createElement('div');
+    bubble.className = 'bubble';
+    bubble.innerHTML = '<div class="typing-dots"><span></span><span></span><span></span></div>';
+
+    wrap.appendChild(avatar);
+    wrap.appendChild(bubble);
+    messages.appendChild(wrap);
+    requestAnimationFrame(() => wrap.classList.add('pop-in'));
+    scrollBottom();
+  }
+
+  function removeTyping() {
+    const t = document.getElementById('typing');
+    if (t) t.remove();
+  }
+
+  function sendSuggestion(btn) {
+    input.value = btn.textContent;
+    sendMessage();
+  }
+
+  async function sendMessage() {
+    const text = input.value.trim();
+    if (!text || isWaiting) return;
+
+    isWaiting = true;
+    sendBtn.disabled = true;
+    input.value = '';
+    input.style.height = 'auto';
+
+    addMessage(text, 'user');
+    showTyping();
+
+    try {
+      const res = await fetch('/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: text, session_id: sessionId }),
+      });
+
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
+      const data = await res.json();
+      sessionId = data.session_id;
+      removeTyping();
+      addMessage(data.reply, 'agent');
+
+    } catch (err) {
+      removeTyping();
+      addMessage(
+        'We apologise for the inconvenience. Our systems are experiencing high traffic. Please try again in a few moments.',
+        'agent',
+        true
+      );
+    }
+
+    isWaiting = false;
+    sendBtn.disabled = false;
+    input.focus();
+  }
+
+  input.focus();
+</script>
+</body>
+</html>

@@ -1,0 +1,290 @@
+{
+  "description": "Dispute narrowing scenarios (2d). Two scenario_type buckets: cold_start (dispute intent with no prior inquire context -- system must ask the customer to describe the transaction and keep narrowing until exactly one is selected) and inquire_followup (customer runs an inquire query first, gets a result list, then says they want to dispute one of them -- if they give a filter, the system must narrow FROM the inquire result, not re-query from scratch). Per the migration brief, these are EXPECTED TO PARTIALLY FAIL against current code (KNOWN dispute/decline state handling is piecemeal, no named state machine) -- built to the full spec regardless. Every case drives agents.pipeline.run_pre_pipeline directly, turn by turn, over one shared state dict (deterministic, zero model calls -- mirrors tests/test_dispute_flow_eval.py's harness style).",
+  "cases": [
+    {
+      "id": "disp-cold-001",
+      "scenario_type": "cold_start",
+      "turns": ["I don't recognize a charge on my card", "swiggy", "the second one"],
+      "expect_final_status": "ready",
+      "expect_selected_merchant_contains": "swiggy",
+      "quick": true,
+      "note": "classic 3-turn narrowing: open -> merchant -> ordinal"
+    },
+    {
+      "id": "disp-cold-002",
+      "scenario_type": "cold_start",
+      "turns": ["there's a charge I never made", "amazon", "the amount was around 1500"],
+      "expect_final_status": "ready_or_clarify",
+      "expect_selected_merchant_contains": "amazon",
+      "quick": false,
+      "note": "merchant then approximate amount narrowing"
+    },
+    {
+      "id": "disp-cold-003",
+      "scenario_type": "cold_start",
+      "turns": ["someone used my card without my permission", "zomato", "last week sometime"],
+      "expect_final_status": "ready_or_clarify",
+      "expect_selected_merchant_contains": "zomato",
+      "quick": false,
+      "note": "fraud-flavored open + merchant + vague relative date"
+    },
+    {
+      "id": "disp-cold-004",
+      "scenario_type": "cold_start",
+      "turns": ["i wanna raise a dispute", "netflix"],
+      "expect_final_status": "ready_or_clarify",
+      "expect_selected_merchant_contains": "netflix",
+      "quick": true,
+      "note": "single-subscription merchant should often resolve in 2 turns (Netflix usually has one match)"
+    },
+    {
+      "id": "disp-cold-005",
+      "scenario_type": "cold_start",
+      "turns": ["bhai ek charge hai jo maine kiya hi nahi", "flipkart wala", "pehla wala"],
+      "expect_final_status": "ready_or_clarify",
+      "expect_selected_merchant_contains": "flipkart",
+      "quick": true,
+      "note": "hinglish cold-start narrowing: open -> merchant -> ordinal ('pehla wala' = the first one)"
+    },
+    {
+      "id": "disp-cold-006",
+      "scenario_type": "cold_start",
+      "turns": ["not sure if i made this purchase, need to check", "uber", "the most recent one"],
+      "expect_final_status": "ready_or_clarify",
+      "expect_selected_merchant_contains": "uber",
+      "quick": false,
+      "note": "recognition-negation phrasing + merchant + superlative ordinal"
+    },
+    {
+      "id": "disp-cold-007",
+      "scenario_type": "cold_start",
+      "turns": ["i think i got scammed on my card", "myntra", "around 3rd of last month"],
+      "expect_final_status": "ready_or_clarify",
+      "expect_selected_merchant_contains": "myntra",
+      "quick": false,
+      "note": "scam-flavored open + merchant + explicit-ish date"
+    },
+    {
+      "id": "disp-cold-008",
+      "scenario_type": "cold_start",
+      "turns": ["dispute", "swiggy instamart", "3rd one"],
+      "expect_final_status": "ready_or_clarify",
+      "expect_selected_merchant_contains": "swiggy",
+      "quick": true,
+      "note": "single-word open, sub-brand merchant disambiguation (Swiggy Instamart vs Swiggy)"
+    },
+    {
+      "id": "disp-cold-009",
+      "scenario_type": "cold_start",
+      "turns": ["I do not recognise a transaction on my statement", "ajio", "2000 rupees roughly"],
+      "expect_final_status": "ready_or_clarify",
+      "expect_selected_merchant_contains": "ajio",
+      "quick": false,
+      "note": "formal register + merchant + rounded amount"
+    },
+    {
+      "id": "disp-cold-010",
+      "scenario_type": "cold_start",
+      "turns": ["mera paisa kat gaya but maine kuch order nahi kiya", "zepto", "kal wala"],
+      "expect_final_status": "ready_or_clarify",
+      "expect_selected_merchant_contains": "zepto",
+      "quick": true,
+      "note": "hinglish 'money got deducted but I didn't order anything' + merchant + 'kal wala' (yesterday's one)"
+    },
+    {
+      "id": "disp-cold-011",
+      "scenario_type": "cold_start",
+      "turns": ["there's fraud on my account", "starbucks"],
+      "expect_final_status": "ready_or_clarify",
+      "expect_selected_merchant_contains": "starbucks",
+      "quick": false,
+      "note": "fraud open + merchant, expect quick single/near-single match"
+    },
+    {
+      "id": "disp-cold-012",
+      "scenario_type": "cold_start",
+      "turns": ["i want to report an unauthorized transaction", "bookmyshow", "last one"],
+      "expect_final_status": "ready_or_clarify",
+      "expect_selected_merchant_contains": "bookmyshow",
+      "quick": false,
+      "note": "formal unauthorized-transaction phrasing + merchant + superlative ordinal"
+    },
+    {
+      "id": "disp-cold-013",
+      "scenario_type": "cold_start",
+      "turns": ["idk what this charge is on my card, feels off", "ola", "second last one"],
+      "expect_final_status": "ready_or_clarify",
+      "expect_selected_merchant_contains": "ola",
+      "quick": false,
+      "note": "casual uncertain phrasing + merchant + reverse ordinal ('second last')"
+    },
+    {
+      "id": "disp-cold-014",
+      "scenario_type": "cold_start",
+      "turns": ["this transaction looks fishy to me, don't remember doing it", "reliance digital", "the 1500 one"],
+      "expect_final_status": "ready_or_clarify",
+      "expect_selected_merchant_contains": "reliance digital",
+      "quick": false,
+      "note": "qualified 'reliance digital' avoids the ambiguous bare 'reliance' merchant"
+    },
+    {
+      "id": "disp-cold-015",
+      "scenario_type": "cold_start",
+      "turns": ["mujhe lagta hai koi fraud transaction hua hai mere card pe", "dominos", "abhi jo dikha uska pehla wala"],
+      "expect_final_status": "ready_or_clarify",
+      "expect_selected_merchant_contains": "domino",
+      "quick": true,
+      "note": "hinglish fraud open + merchant (typo-free colloquial 'dominos') + hinglish ordinal reference"
+    },
+    {
+      "id": "disp-followup-001",
+      "scenario_type": "inquire_followup",
+      "turns": ["show my amazon transactions", "actually I want to dispute the second one"],
+      "expect_final_status": "ready_or_clarify",
+      "expect_selected_merchant_contains": "amazon",
+      "expect_narrowed_from_inquire_result": true,
+      "quick": true,
+      "note": "must select from the exact list the inquire turn already showed, not re-query the DB"
+    },
+    {
+      "id": "disp-followup-002",
+      "scenario_type": "inquire_followup",
+      "turns": ["what have i spent on swiggy", "i don't recognise the first one"],
+      "expect_final_status": "ready_or_clarify",
+      "expect_selected_merchant_contains": "swiggy",
+      "expect_narrowed_from_inquire_result": true,
+      "quick": true,
+      "note": "inquire result reused for dispute, ordinal narrowing"
+    },
+    {
+      "id": "disp-followup-003",
+      "scenario_type": "inquire_followup",
+      "turns": ["my zomato spends last month", "i want to raise a dispute on the last one"],
+      "expect_final_status": "ready_or_clarify",
+      "expect_selected_merchant_contains": "zomato",
+      "expect_narrowed_from_inquire_result": true,
+      "quick": false,
+      "note": "date-scoped inquire result, then superlative dispute follow-up"
+    },
+    {
+      "id": "disp-followup-004",
+      "scenario_type": "inquire_followup",
+      "turns": ["show my netflix payments", "that one wasn't me, dispute it"],
+      "expect_final_status": "ready_or_clarify",
+      "expect_selected_merchant_contains": "netflix",
+      "expect_narrowed_from_inquire_result": true,
+      "quick": false,
+      "note": "single-merchant inquire result should auto-fill dispute merchant without asking again"
+    },
+    {
+      "id": "disp-followup-005",
+      "scenario_type": "inquire_followup",
+      "turns": ["flipkart transactions over 1000", "the 3rd one is not mine"],
+      "expect_final_status": "ready_or_clarify",
+      "expect_selected_merchant_contains": "flipkart",
+      "expect_narrowed_from_inquire_result": true,
+      "quick": false,
+      "note": "amount-filtered inquire result then ordinal dispute reference"
+    },
+    {
+      "id": "disp-followup-006",
+      "scenario_type": "inquire_followup",
+      "turns": ["dikhao mera uber ka kharcha", "wo pehla wala maine nahi kiya, dispute karna hai"],
+      "expect_final_status": "ready_or_clarify",
+      "expect_selected_merchant_contains": "uber",
+      "expect_narrowed_from_inquire_result": true,
+      "quick": true,
+      "note": "hinglish inquire ('show my uber spending') then hinglish dispute-followup with ordinal"
+    },
+    {
+      "id": "disp-followup-007",
+      "scenario_type": "inquire_followup",
+      "turns": ["myntra orders this month", "i need to dispute the second charge"],
+      "expect_final_status": "ready_or_clarify",
+      "expect_selected_merchant_contains": "myntra",
+      "expect_narrowed_from_inquire_result": true,
+      "quick": false,
+      "note": "date-scoped inquire then explicit ordinal dispute wording"
+    },
+    {
+      "id": "disp-followup-008",
+      "scenario_type": "inquire_followup",
+      "turns": ["show me starbucks transactions", "i dont recognize the most recent one, please dispute"],
+      "expect_final_status": "ready_or_clarify",
+      "expect_selected_merchant_contains": "starbucks",
+      "expect_narrowed_from_inquire_result": true,
+      "quick": false,
+      "note": "superlative ordinal in the followup turn"
+    },
+    {
+      "id": "disp-followup-009",
+      "scenario_type": "inquire_followup",
+      "turns": ["ajio purchases below 3000", "dispute the first one, wasn't me"],
+      "expect_final_status": "ready_or_clarify",
+      "expect_selected_merchant_contains": "ajio",
+      "expect_narrowed_from_inquire_result": true,
+      "quick": false,
+      "note": "amount-bounded inquire result, ordinal dispute follow-up"
+    },
+    {
+      "id": "disp-followup-010",
+      "scenario_type": "inquire_followup",
+      "turns": ["bigbasket orders last 30 days", "the 2000 rupee one wasn't mine"],
+      "expect_final_status": "ready_or_clarify",
+      "expect_selected_merchant_contains": "bigbasket",
+      "expect_narrowed_from_inquire_result": true,
+      "quick": false,
+      "note": "amount-value narrowing off an inquire result instead of ordinal"
+    },
+    {
+      "id": "disp-followup-011",
+      "scenario_type": "inquire_followup",
+      "turns": ["show my zepto and blinkit spends", "the zepto one, the second charge, wasn't me"],
+      "expect_final_status": "ready_or_clarify",
+      "expect_selected_merchant_contains": "zepto",
+      "expect_narrowed_from_inquire_result": true,
+      "quick": false,
+      "note": "multi-merchant inquire result, then merchant+ordinal narrowing within it to disambiguate which merchant's entry"
+    },
+    {
+      "id": "disp-followup-012",
+      "scenario_type": "inquire_followup",
+      "turns": ["mera dominos ka order dikhao", "usme se last wala maine order nahi kiya tha"],
+      "expect_final_status": "ready_or_clarify",
+      "expect_selected_merchant_contains": "domino",
+      "expect_narrowed_from_inquire_result": true,
+      "quick": true,
+      "note": "hinglish inquire then hinglish dispute-followup with superlative ordinal"
+    },
+    {
+      "id": "disp-followup-013",
+      "scenario_type": "inquire_followup",
+      "turns": ["show my recent transactions", "i want to dispute the swiggy one"],
+      "expect_final_status": "ready_or_clarify",
+      "expect_selected_merchant_contains": "swiggy",
+      "expect_narrowed_from_inquire_result": true,
+      "quick": false,
+      "note": "unfiltered broad inquire result, then merchant-named dispute follow-up must find the matching row(s) within it"
+    },
+    {
+      "id": "disp-followup-014",
+      "scenario_type": "inquire_followup",
+      "turns": ["what did i spend on ola last week", "raise a dispute on that charge"],
+      "expect_final_status": "ready_or_clarify",
+      "expect_selected_merchant_contains": "ola",
+      "expect_narrowed_from_inquire_result": true,
+      "quick": false,
+      "note": "narrow date-scoped single-merchant inquire result, bare 'that charge' dispute reference"
+    },
+    {
+      "id": "disp-followup-015",
+      "scenario_type": "inquire_followup",
+      "turns": ["show me my apollo pharmacy purchases", "dispute the one from around 500 rupees"],
+      "expect_final_status": "ready_or_clarify",
+      "expect_selected_merchant_contains": "apollo pharmacy",
+      "expect_narrowed_from_inquire_result": true,
+      "quick": false,
+      "note": "qualified merchant avoids ambiguous bare 'apollo'; approximate-amount dispute narrowing"
+    }
+  ]
+}

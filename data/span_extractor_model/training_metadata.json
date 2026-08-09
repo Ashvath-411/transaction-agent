@@ -1,0 +1,11 @@
+{
+  "base_model": "distilbert-base-uncased",
+  "batch_size": 16,
+  "learning_rate": 5e-05,
+  "epochs_run": 15,
+  "best_val_loss": 2.129131229482983e-06,
+  "train_examples": 22185,
+  "dev_examples": 3915,
+  "mixed_precision": true,
+  "device_used": "cuda"
+}

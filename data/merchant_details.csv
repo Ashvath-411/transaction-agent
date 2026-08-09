@@ -1,0 +1,54 @@
+merchant_name,merchant_city,merchant_category
+Swiggy,Bangalore,Food & Dining
+Zomato,Gurgaon,Food & Dining
+Starbucks,Mumbai,Food & Dining
+McDonald's,Mumbai,Food & Dining
+KFC,Bangalore,Food & Dining
+Domino's,Noida,Food & Dining
+Barbeque Nation,Bangalore,Food & Dining
+Amazon India,Bangalore,Shopping & E-commerce
+Flipkart,Bangalore,Shopping & E-commerce
+Myntra,Bangalore,Shopping & E-commerce
+Ajio,Mumbai,Shopping & E-commerce
+Tata CLiQ,Mumbai,Shopping & E-commerce
+Nykaa,Mumbai,Shopping & E-commerce
+Croma,Mumbai,Shopping & E-commerce
+Reliance Digital,Mumbai,Shopping & E-commerce
+Zara,Mumbai,Shopping & E-commerce
+Decathlon,Bangalore,Shopping & E-commerce
+MakeMyTrip,Gurgaon,Travel & Hotels
+EaseMyTrip,New Delhi,Travel & Hotels
+Yatra,Gurgaon,Travel & Hotels
+Air India,New Delhi,Travel & Hotels
+IndiGo,Gurgaon,Travel & Hotels
+Taj Hotels,Mumbai,Travel & Hotels
+Blinkit,Gurgaon,Grocery
+Zepto,Mumbai,Grocery
+Swiggy Instamart,Bangalore,Grocery
+BigBasket,Bangalore,Grocery
+DMart,Mumbai,Grocery
+Reliance Smart,Mumbai,Grocery
+Uber,Bangalore,Transportation
+Ola,Bangalore,Transportation
+Rapido,Bangalore,Transportation
+Namma Yatri,Bangalore,Transportation
+Amazon Pay,Bangalore,"Utilities, Rent & Insurance"
+Paytm,Noida,"Utilities, Rent & Insurance"
+Jio,Mumbai,"Utilities, Rent & Insurance"
+Airtel,New Delhi,"Utilities, Rent & Insurance"
+LIC,Mumbai,"Utilities, Rent & Insurance"
+HDFC ERGO,Mumbai,"Utilities, Rent & Insurance"
+BookMyShow,Mumbai,Entertainment
+Netflix,Los Gatos,Entertainment
+Disney+ Hotstar,Mumbai,Entertainment
+IndianOil,New Delhi,Fuel
+HPCL,Mumbai,Fuel
+BPCL,Mumbai,Fuel
+Apollo Pharmacy,Chennai,Healthcare
+Apollo Hospitals,Chennai,Healthcare
+MedPlus,Hyderabad,Healthcare
+Practo,Bangalore,Healthcare
+Udemy,San Francisco,Education
+Coursera,Mountain View,Education
+Unacademy,Bangalore,Education
+BYJU'S,Bangalore,Education

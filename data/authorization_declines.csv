@@ -1,0 +1,277 @@
+Date,Amount,Merchant,Decline Reason,ACS,Decline Code,Category,Recommendation
+2026-01-06,508.43,Swiggy,Do Not Honor,,05,Do Not Honor,Please contact the card issuer.
+2026-03-04,4820.97,Paytm,Do Not Honor,,05,Do Not Honor,Please contact the card issuer.
+2026-01-20,38870.85,MakeMyTrip,Issuer Unavailable,,91,Issuer Unavailable,Retry after some time.
+2026-02-01,24537.37,Amazon India,Insufficient Credit Limit,,51,Insufficient Credit Limit,Reduce amount or make a payment and retry.
+2025-12-22,649.0,Netflix,Transaction Not Permitted,,57,Transaction Not Permitted,Enable transaction type and retry.
+2025-10-06,2682.8,Blinkit,Do Not Honor,,05,Do Not Honor,Please contact the card issuer.
+2025-08-02,28020.07,Flipkart,Do Not Honor,,05,Do Not Honor,Please contact the card issuer.
+2026-03-24,17335.13,Myntra,Issuer Unavailable,,91,Issuer Unavailable,Retry after some time.
+2025-10-02,1458.73,Swiggy,Expired Card,,54,Expired Card,Use a valid card or renew the card.
+2026-01-20,1768.27,IndianOil,Restricted Card,,62,Restricted Card,Contact issuer for card restrictions.
+2025-10-03,29413.36,Amazon India,Issuer Unavailable,,91,Issuer Unavailable,Retry after some time.
+2025-11-20,3970.77,Zepto,Restricted Card,,62,Restricted Card,Contact issuer for card restrictions.
+2025-07-14,27661.53,Flipkart,Issuer Unavailable,,91,Issuer Unavailable,Retry after some time.
+2026-06-22,1142.91,Zomato,Transaction Not Permitted,,57,Transaction Not Permitted,Enable transaction type and retry.
+2025-09-28,3134.88,Amazon Pay,Issuer Unavailable,,91,Issuer Unavailable,Retry after some time.
+2025-09-30,546.42,Swiggy,Transaction Not Permitted,,57,Transaction Not Permitted,Enable transaction type and retry.
+2026-05-30,761.6,Swiggy,Insufficient Credit Limit,,51,Insufficient Credit Limit,Reduce amount or make a payment and retry.
+2026-02-18,1392.89,Swiggy,Transaction Not Permitted,,57,Transaction Not Permitted,Enable transaction type and retry.
+2025-12-21,2440.28,IndianOil,Insufficient Credit Limit,,51,Insufficient Credit Limit,Reduce amount or make a payment and retry.
+2025-07-31,36731.94,Amazon India,Transaction Not Permitted,,57,Transaction Not Permitted,Enable transaction type and retry.
+2026-05-27,30193.73,Yatra,Velocity Limit Exceeded,,65,Velocity Limit Exceeded,Retry later or contact issuer.
+2026-03-22,200.52,Swiggy,Do Not Honor,,05,Do Not Honor,Please contact the card issuer.
+2026-04-08,1536.73,Swiggy,Insufficient Credit Limit,,51,Insufficient Credit Limit,Reduce amount or make a payment and retry.
+2025-10-28,15950.33,Ajio,Do Not Honor,,05,Do Not Honor,Please contact the card issuer.
+2026-05-01,1078.59,Swiggy,Velocity Limit Exceeded,,65,Velocity Limit Exceeded,Retry later or contact issuer.
+2026-06-23,1434.46,Swiggy,Issuer Unavailable,,91,Issuer Unavailable,Retry after some time.
+2025-12-05,16763.99,Amazon India,Do Not Honor,,05,Do Not Honor,Please contact the card issuer.
+2025-07-20,10159.96,Myntra,Transaction Not Permitted,,57,Transaction Not Permitted,Enable transaction type and retry.
+2026-04-21,3077.94,Zepto,Issuer Unavailable,,91,Issuer Unavailable,Retry after some time.
+2025-10-26,299.0,Disney+ Hotstar,Transaction Not Permitted,,57,Transaction Not Permitted,Enable transaction type and retry.
+2025-12-27,17036.63,Amazon India,Do Not Honor,,05,Do Not Honor,Please contact the card issuer.
+2026-01-28,2714.4,Apollo Hospitals,Insufficient Credit Limit,,51,Insufficient Credit Limit,Reduce amount or make a payment and retry.
+2025-10-28,648.11,Zomato,Issuer Unavailable,,91,Issuer Unavailable,Retry after some time.
+2025-10-26,1301.47,Ola,Insufficient Credit Limit,,51,Insufficient Credit Limit,Reduce amount or make a payment and retry.
+2025-08-27,478.58,Ola,Do Not Honor,,05,Do Not Honor,Please contact the card issuer.
+2026-03-19,19217.32,Flipkart,Do Not Honor,,05,Do Not Honor,Please contact the card issuer.
+2025-11-29,2831.7,Blinkit,Do Not Honor,,05,Do Not Honor,Please contact the card issuer.
+2026-05-25,7800.89,Apollo Pharmacy,Insufficient Credit Limit,,51,Insufficient Credit Limit,Reduce amount or make a payment and retry.
+2025-12-28,630.61,Swiggy,Do Not Honor,,05,Do Not Honor,Please contact the card issuer.
+2025-07-22,199.0,Netflix,Do Not Honor,,05,Do Not Honor,Please contact the card issuer.
+2025-11-12,717.69,Swiggy,Issuer Unavailable,,91,Issuer Unavailable,Retry after some time.
+2026-04-20,29328.6,Myntra,Issuer Unavailable,,91,Issuer Unavailable,Retry after some time.
+2025-11-07,986.73,Starbucks,Insufficient Credit Limit,,51,Insufficient Credit Limit,Reduce amount or make a payment and retry.
+2025-12-21,32633.81,Amazon India,Issuer Unavailable,,91,Issuer Unavailable,Retry after some time.
+2025-09-19,16007.52,Flipkart,Do Not Honor,,05,Do Not Honor,Please contact the card issuer.
+2025-10-14,2345.15,BigBasket,Insufficient Credit Limit,,51,Insufficient Credit Limit,Reduce amount or make a payment and retry.
+2025-09-12,1490.52,Domino's,Restricted Card,,62,Restricted Card,Contact issuer for card restrictions.
+2026-05-22,915.42,Starbucks,Transaction Not Permitted,,57,Transaction Not Permitted,Enable transaction type and retry.
+2026-02-05,13471.23,EaseMyTrip,Do Not Honor,,05,Do Not Honor,Please contact the card issuer.
+2025-11-16,27179.19,Flipkart,Velocity Limit Exceeded,,65,Velocity Limit Exceeded,Retry later or contact issuer.
+2025-10-08,800.0,BookMyShow,Do Not Honor,,05,Do Not Honor,Please contact the card issuer.
+2026-04-05,996.27,Swiggy,Do Not Honor,,05,Do Not Honor,Please contact the card issuer.
+2025-10-11,21992.23,Reliance Digital,Insufficient Credit Limit,,51,Insufficient Credit Limit,Reduce amount or make a payment and retry.
+2025-10-02,926.64,Swiggy,Issuer Unavailable,,91,Issuer Unavailable,Retry after some time.
+2026-02-03,655.24,Zomato,Transaction Not Permitted,,57,Transaction Not Permitted,Enable transaction type and retry.
+2026-03-10,199.0,Jio,Do Not Honor,,05,Do Not Honor,Please contact the card issuer.
+2025-12-18,621.04,Ola,Expired Card,,54,Expired Card,Use a valid card or renew the card.
+2026-05-27,3218.56,Croma,Do Not Honor,,05,Do Not Honor,Please contact the card issuer.
+2026-02-14,931.05,Starbucks,Do Not Honor,,05,Do Not Honor,Please contact the card issuer.
+2026-05-02,8262.9,Apollo Hospitals,Velocity Limit Exceeded,,65,Velocity Limit Exceeded,Retry later or contact issuer.
+2025-08-20,39427.67,MakeMyTrip,Issuer Unavailable,,91,Issuer Unavailable,Retry after some time.
+2025-10-24,28737.54,Amazon India,Insufficient Credit Limit,,51,Insufficient Credit Limit,Reduce amount or make a payment and retry.
+2026-03-25,1325.11,Domino's,Do Not Honor,,05,Do Not Honor,Please contact the card issuer.
+2026-03-25,4450.3,Flipkart,Transaction Not Permitted,,57,Transaction Not Permitted,Enable transaction type and retry.
+2025-10-03,19219.79,Amazon India,Insufficient Credit Limit,,51,Insufficient Credit Limit,Reduce amount or make a payment and retry.
+2025-10-20,437.18,Zomato,Insufficient Credit Limit,,51,Insufficient Credit Limit,Reduce amount or make a payment and retry.
+2025-07-31,488.18,Swiggy,Do Not Honor,,05,Do Not Honor,Please contact the card issuer.
+2025-10-26,4850.28,Paytm,Transaction Not Permitted,,57,Transaction Not Permitted,Enable transaction type and retry.
+2025-12-15,16283.96,Paytm,Issuer Unavailable,,91,Issuer Unavailable,Retry after some time.
+2025-09-20,1040.78,Zomato,Do Not Honor,,05,Do Not Honor,Please contact the card issuer.
+2025-11-05,1295.29,Nykaa,Do Not Honor,,05,Do Not Honor,Please contact the card issuer.
+2025-12-27,13896.41,Amazon India,Insufficient Credit Limit,,51,Insufficient Credit Limit,Reduce amount or make a payment and retry.
+2026-04-29,149.0,Netflix,Restricted Card,,62,Restricted Card,Contact issuer for card restrictions.
+2026-05-17,10141.63,Reliance Digital,Do Not Honor,,05,Do Not Honor,Please contact the card issuer.
+2025-11-17,20795.29,Taj Hotels,Restricted Card,,62,Restricted Card,Contact issuer for card restrictions.
+2025-07-09,32641.1,Flipkart,Restricted Card,,62,Restricted Card,Contact issuer for card restrictions.
+2025-07-22,650.05,Swiggy,Transaction Not Permitted,,57,Transaction Not Permitted,Enable transaction type and retry.
+2026-04-10,400.0,BookMyShow,Velocity Limit Exceeded,,65,Velocity Limit Exceeded,Retry later or contact issuer.
+2025-10-24,459.18,Swiggy,Issuer Unavailable,,91,Issuer Unavailable,Retry after some time.
+2026-01-11,555.34,Starbucks,Do Not Honor,,05,Do Not Honor,Please contact the card issuer.
+2025-07-05,1008.19,Swiggy,Insufficient Credit Limit,,51,Insufficient Credit Limit,Reduce amount or make a payment and retry.
+2026-02-20,924.33,Uber,Transaction Not Permitted,,57,Transaction Not Permitted,Enable transaction type and retry.
+2026-02-28,2436.7,Zepto,Insufficient Credit Limit,,51,Insufficient Credit Limit,Reduce amount or make a payment and retry.
+2026-03-05,617.8,Zomato,Issuer Unavailable,,91,Issuer Unavailable,Retry after some time.
+2025-09-13,10756.16,Zara,Do Not Honor,,05,Do Not Honor,Please contact the card issuer.
+2026-04-15,11161.1,Croma,Insufficient Credit Limit,,51,Insufficient Credit Limit,Reduce amount or make a payment and retry.
+2025-10-02,3039.18,BPCL,Transaction Not Permitted,,57,Transaction Not Permitted,Enable transaction type and retry.
+2026-06-12,19174.58,Myntra,Do Not Honor,,05,Do Not Honor,Please contact the card issuer.
+2025-10-24,35373.56,Amazon India,Insufficient Credit Limit,,51,Insufficient Credit Limit,Reduce amount or make a payment and retry.
+2025-11-05,30316.03,Flipkart,Do Not Honor,,05,Do Not Honor,Please contact the card issuer.
+2026-01-23,1172.18,Swiggy,Insufficient Credit Limit,,51,Insufficient Credit Limit,Reduce amount or make a payment and retry.
+2025-12-02,1011.22,Zomato,Do Not Honor,,05,Do Not Honor,Please contact the card issuer.
+2025-11-21,35687.45,Amazon India,Insufficient Credit Limit,,51,Insufficient Credit Limit,Reduce amount or make a payment and retry.
+2025-10-12,1493.46,BigBasket,Transaction Not Permitted,,57,Transaction Not Permitted,Enable transaction type and retry.
+2025-12-14,13293.46,MakeMyTrip,Do Not Honor,,05,Do Not Honor,Please contact the card issuer.
+2026-03-23,43702.26,Myntra,Do Not Honor,,05,Do Not Honor,Please contact the card issuer.
+2025-10-24,2630.37,Blinkit,Issuer Unavailable,,91,Issuer Unavailable,Retry after some time.
+2025-07-29,1664.05,IndianOil,Velocity Limit Exceeded,,65,Velocity Limit Exceeded,Retry later or contact issuer.
+2025-11-06,22482.9,Flipkart,Velocity Limit Exceeded,,65,Velocity Limit Exceeded,Retry later or contact issuer.
+2025-10-21,39186.26,Flipkart,Velocity Limit Exceeded,,65,Velocity Limit Exceeded,Retry later or contact issuer.
+2026-06-03,31385.93,Amazon India,Insufficient Credit Limit,,51,Insufficient Credit Limit,Reduce amount or make a payment and retry.
+2026-06-21,29747.83,Amazon India,Transaction Not Permitted,,57,Transaction Not Permitted,Enable transaction type and retry.
+2025-12-07,52226.69,IndiGo,Do Not Honor,,05,Do Not Honor,Please contact the card issuer.
+2025-10-01,970.47,Uber,Insufficient Credit Limit,,51,Insufficient Credit Limit,Reduce amount or make a payment and retry.
+2025-12-15,399.63,Zomato,Restricted Card,,62,Restricted Card,Contact issuer for card restrictions.
+2026-03-07,1057.77,Namma Yatri,Do Not Honor,,05,Do Not Honor,Please contact the card issuer.
+2025-10-04,12308.49,Amazon Pay,Expired Card,,54,Expired Card,Use a valid card or renew the card.
+2026-04-19,1832.94,BigBasket,Insufficient Credit Limit,,51,Insufficient Credit Limit,Reduce amount or make a payment and retry.
+2025-07-11,1499.78,HPCL,Restricted Card,,62,Restricted Card,Contact issuer for card restrictions.
+2025-08-08,1046.7,Blinkit,Do Not Honor,,05,Do Not Honor,Please contact the card issuer.
+2026-05-12,19991.8,Ajio,Do Not Honor,,05,Do Not Honor,Please contact the card issuer.
+2025-09-03,8845.44,Amazon India,Do Not Honor,,05,Do Not Honor,Please contact the card issuer.
+2025-10-26,30220.96,Ajio,Do Not Honor,,05,Do Not Honor,Please contact the card issuer.
+2025-09-07,746.12,KFC,Transaction Not Permitted,,57,Transaction Not Permitted,Enable transaction type and retry.
+2025-11-17,1380.92,Zomato,Issuer Unavailable,,91,Issuer Unavailable,Retry after some time.
+2025-10-09,43169.13,IndiGo,Issuer Unavailable,,91,Issuer Unavailable,Retry after some time.
+2026-05-27,799.0,Udemy,Expired Card,,54,Expired Card,Use a valid card or renew the card.
+2026-05-03,492.02,Ola,Do Not Honor,,05,Do Not Honor,Please contact the card issuer.
+2025-11-01,731.88,Swiggy,Insufficient Credit Limit,,51,Insufficient Credit Limit,Reduce amount or make a payment and retry.
+2025-12-04,1548.48,Zomato,Velocity Limit Exceeded,,65,Velocity Limit Exceeded,Retry later or contact issuer.
+2025-11-20,25546.5,EaseMyTrip,Do Not Honor,,05,Do Not Honor,Please contact the card issuer.
+2026-06-06,1636.49,Ola,Do Not Honor,,05,Do Not Honor,Please contact the card issuer.
+2025-08-22,7446.18,Amazon India,Insufficient Credit Limit,,51,Insufficient Credit Limit,Reduce amount or make a payment and retry.
+2025-10-25,2807.48,BPCL,Expired Card,,54,Expired Card,Use a valid card or renew the card.
+2026-05-21,405.2,Zomato,Do Not Honor,,05,Do Not Honor,Please contact the card issuer.
+2026-03-08,899.0,Disney+ Hotstar,Insufficient Credit Limit,,51,Insufficient Credit Limit,Reduce amount or make a payment and retry.
+2025-11-18,29808.96,Amazon India,Restricted Card,,62,Restricted Card,Contact issuer for card restrictions.
+2025-10-25,31105.5,Amazon India,Insufficient Credit Limit,,51,Insufficient Credit Limit,Reduce amount or make a payment and retry.
+2025-09-06,1137.12,MedPlus,Transaction Not Permitted,,57,Transaction Not Permitted,Enable transaction type and retry.
+2025-07-19,299.0,Jio,Do Not Honor,,05,Do Not Honor,Please contact the card issuer.
+2025-11-05,888.08,Barbeque Nation,Transaction Not Permitted,,57,Transaction Not Permitted,Enable transaction type and retry.
+2026-02-11,164.74,McDonald's,Issuer Unavailable,,91,Issuer Unavailable,Retry after some time.
+2025-11-07,979.51,McDonald's,Do Not Honor,,05,Do Not Honor,Please contact the card issuer.
+2025-07-04,11959.16,Ajio,Do Not Honor,,05,Do Not Honor,Please contact the card issuer.
+2025-07-13,228.0,Swiggy,Expired Card,,54,Expired Card,Use a valid card or renew the card.
+2025-10-11,1227.31,IndianOil,Restricted Card,,62,Restricted Card,Contact issuer for card restrictions.
+2025-12-27,2321.55,Reliance Smart,Insufficient Credit Limit,,51,Insufficient Credit Limit,Reduce amount or make a payment and retry.
+2026-03-27,1864.8,BigBasket,Do Not Honor,,05,Do Not Honor,Please contact the card issuer.
+2026-01-31,2790.13,Blinkit,Insufficient Credit Limit,,51,Insufficient Credit Limit,Reduce amount or make a payment and retry.
+2026-05-06,1307.66,Swiggy,Issuer Unavailable,,91,Issuer Unavailable,Retry after some time.
+2025-12-25,25073.59,Myntra,Issuer Unavailable,,91,Issuer Unavailable,Retry after some time.
+2026-06-09,3475.12,Swiggy Instamart,Insufficient Credit Limit,,51,Insufficient Credit Limit,Reduce amount or make a payment and retry.
+2025-11-04,17249.59,Ajio,Insufficient Credit Limit,,51,Insufficient Credit Limit,Reduce amount or make a payment and retry.
+2025-07-30,14677.11,Paytm,Transaction Not Permitted,,57,Transaction Not Permitted,Enable transaction type and retry.
+2026-01-31,26256.49,Flipkart,Do Not Honor,,05,Do Not Honor,Please contact the card issuer.
+2025-11-02,233.06,Domino's,Transaction Not Permitted,,57,Transaction Not Permitted,Enable transaction type and retry.
+2025-08-22,12109.45,Flipkart,Velocity Limit Exceeded,,65,Velocity Limit Exceeded,Retry later or contact issuer.
+2025-12-13,3360.38,Zepto,Insufficient Credit Limit,,51,Insufficient Credit Limit,Reduce amount or make a payment and retry.
+2025-08-04,2967.32,HPCL,Do Not Honor,,05,Do Not Honor,Please contact the card issuer.
+2025-10-17,467.35,Swiggy,Do Not Honor,,05,Do Not Honor,Please contact the card issuer.
+2026-02-12,1281.96,Zepto,Velocity Limit Exceeded,,65,Velocity Limit Exceeded,Retry later or contact issuer.
+2026-06-20,997.71,Swiggy,Do Not Honor,,05,Do Not Honor,Please contact the card issuer.
+2026-05-16,4849.4,Ajio,Transaction Not Permitted,,57,Transaction Not Permitted,Enable transaction type and retry.
+2025-12-08,7970.6,HDFC ERGO,Issuer Unavailable,,91,Issuer Unavailable,Retry after some time.
+2025-12-14,2688.54,Blinkit,Velocity Limit Exceeded,,65,Velocity Limit Exceeded,Retry later or contact issuer.
+2025-08-03,1426.71,KFC,Issuer Unavailable,,91,Issuer Unavailable,Retry after some time.
+2026-04-14,36806.03,Reliance Digital,Do Not Honor,,05,Do Not Honor,Please contact the card issuer.
+2026-03-11,21005.99,Flipkart,Insufficient Credit Limit,,51,Insufficient Credit Limit,Reduce amount or make a payment and retry.
+2025-11-13,36503.34,Amazon India,Expired Card,,54,Expired Card,Use a valid card or renew the card.
+2025-10-22,945.97,Ola,Do Not Honor,,05,Do Not Honor,Please contact the card issuer.
+2025-12-30,2539.84,Blinkit,Expired Card,,54,Expired Card,Use a valid card or renew the card.
+2025-10-18,611.78,Blinkit,Issuer Unavailable,,91,Issuer Unavailable,Retry after some time.
+2026-04-28,665.94,Blinkit,Restricted Card,,62,Restricted Card,Contact issuer for card restrictions.
+2026-04-22,20737.72,Amazon India,Issuer Unavailable,,91,Issuer Unavailable,Retry after some time.
+2026-01-26,38992.24,IndiGo,Insufficient Credit Limit,,51,Insufficient Credit Limit,Reduce amount or make a payment and retry.
+2025-12-28,1472.43,KFC,Transaction Not Permitted,,57,Transaction Not Permitted,Enable transaction type and retry.
+2025-08-29,1286.86,Swiggy,Insufficient Credit Limit,,51,Insufficient Credit Limit,Reduce amount or make a payment and retry.
+2025-11-21,18877.16,IndiGo,Restricted Card,,62,Restricted Card,Contact issuer for card restrictions.
+2026-03-15,756.49,Swiggy,Insufficient Credit Limit,,51,Insufficient Credit Limit,Reduce amount or make a payment and retry.
+2026-06-08,609.05,Uber,Do Not Honor,,05,Do Not Honor,Please contact the card issuer.
+2025-09-27,284.75,Zomato,Restricted Card,,62,Restricted Card,Contact issuer for card restrictions.
+2025-10-22,17784.68,Amazon India,Velocity Limit Exceeded,,65,Velocity Limit Exceeded,Retry later or contact issuer.
+2025-11-07,20284.08,Amazon India,Do Not Honor,,05,Do Not Honor,Please contact the card issuer.
+2025-12-10,6768.71,LIC,Insufficient Credit Limit,,51,Insufficient Credit Limit,Reduce amount or make a payment and retry.
+2025-12-14,27086.65,Flipkart,Issuer Unavailable,,91,Issuer Unavailable,Retry after some time.
+2026-05-31,887.2,McDonald's,Do Not Honor,,05,Do Not Honor,Please contact the card issuer.
+2026-03-30,6999.0,Coursera,Do Not Honor,,05,Do Not Honor,Please contact the card issuer.
+2025-07-31,976.34,Zomato,Do Not Honor,,05,Do Not Honor,Please contact the card issuer.
+2025-12-17,5958.25,Flipkart,Do Not Honor,,05,Do Not Honor,Please contact the card issuer.
+2025-11-25,632.43,Uber,Do Not Honor,,05,Do Not Honor,Please contact the card issuer.
+2026-01-16,3293.98,Paytm,Insufficient Credit Limit,,51,Insufficient Credit Limit,Reduce amount or make a payment and retry.
+2025-08-01,472.04,Barbeque Nation,Insufficient Credit Limit,,51,Insufficient Credit Limit,Reduce amount or make a payment and retry.
+2026-06-01,497.69,Zomato,Do Not Honor,,05,Do Not Honor,Please contact the card issuer.
+2025-10-24,18714.72,BYJU'S,Issuer Unavailable,,91,Issuer Unavailable,Retry after some time.
+2025-07-08,644.1,Domino's,Invalid Card Number,,14,Invalid Card Number,Verify card details and retry.
+2026-05-18,13665.26,Amazon Pay,Transaction Not Permitted,,57,Transaction Not Permitted,Enable transaction type and retry.
+2026-04-16,5137.93,Paytm,Issuer Unavailable,,91,Issuer Unavailable,Retry after some time.
+2025-11-26,1094.76,Swiggy,Insufficient Credit Limit,,51,Insufficient Credit Limit,Reduce amount or make a payment and retry.
+2025-10-18,1739.26,Blinkit,Insufficient Credit Limit,,51,Insufficient Credit Limit,Reduce amount or make a payment and retry.
+2026-01-25,8679.68,Amazon Pay,Do Not Honor,,05,Do Not Honor,Please contact the card issuer.
+2026-03-12,1019.72,IndianOil,Issuer Unavailable,,91,Issuer Unavailable,Retry after some time.
+2025-10-29,1376.04,Blinkit,Issuer Unavailable,,91,Issuer Unavailable,Retry after some time.
+2025-09-28,16314.09,Amazon India,Insufficient Credit Limit,,51,Insufficient Credit Limit,Reduce amount or make a payment and retry.
+2025-10-08,46125.86,EaseMyTrip,Issuer Unavailable,,91,Issuer Unavailable,Retry after some time.
+2026-03-14,562.89,Zomato,Issuer Unavailable,,91,Issuer Unavailable,Retry after some time.
+2025-09-03,509.77,Swiggy,Do Not Honor,,05,Do Not Honor,Please contact the card issuer.
+2025-10-16,1200.0,BookMyShow,Do Not Honor,,05,Do Not Honor,Please contact the card issuer.
+2026-05-13,591.69,Swiggy,Transaction Not Permitted,,57,Transaction Not Permitted,Enable transaction type and retry.
+2025-11-12,433.93,Zomato,Do Not Honor,,05,Do Not Honor,Please contact the card issuer.
+2025-10-20,633.75,Ola,Insufficient Credit Limit,,51,Insufficient Credit Limit,Reduce amount or make a payment and retry.
+2026-05-31,4197.93,Zepto,Do Not Honor,,05,Do Not Honor,Please contact the card issuer.
+2025-12-04,15314.47,Amazon India,Do Not Honor,,05,Do Not Honor,Please contact the card issuer.
+2025-12-27,899.0,Disney+ Hotstar,Insufficient Credit Limit,,51,Insufficient Credit Limit,Reduce amount or make a payment and retry.
+2025-08-03,2484.09,Blinkit,Do Not Honor,,05,Do Not Honor,Please contact the card issuer.
+2025-07-02,14636.07,Amazon Pay,Insufficient Credit Limit,,51,Insufficient Credit Limit,Reduce amount or make a payment and retry.
+2025-10-11,3766.45,HPCL,Do Not Honor,,05,Do Not Honor,Please contact the card issuer.
+2025-11-03,12120.33,Amazon India,Insufficient Credit Limit,,51,Insufficient Credit Limit,Reduce amount or make a payment and retry.
+2025-10-26,10486.09,Amazon Pay,Insufficient Credit Limit,,51,Insufficient Credit Limit,Reduce amount or make a payment and retry.
+2025-09-08,15723.13,Amazon India,Velocity Limit Exceeded,,65,Velocity Limit Exceeded,Retry later or contact issuer.
+2025-12-11,19931.55,Flipkart,Velocity Limit Exceeded,,65,Velocity Limit Exceeded,Retry later or contact issuer.
+2025-10-19,10072.79,HDFC ERGO,Do Not Honor,,05,Do Not Honor,Please contact the card issuer.
+2025-10-03,3525.62,IndianOil,Do Not Honor,,05,Do Not Honor,Please contact the card issuer.
+2025-07-09,299.0,Disney+ Hotstar,Do Not Honor,,05,Do Not Honor,Please contact the card issuer.
+2026-04-14,5329.13,Flipkart,Do Not Honor,,05,Do Not Honor,Please contact the card issuer.
+2026-03-12,1394.44,Swiggy Instamart,Insufficient Credit Limit,,51,Insufficient Credit Limit,Reduce amount or make a payment and retry.
+2025-08-09,44739.78,Air India,Expired Card,,54,Expired Card,Use a valid card or renew the card.
+2026-02-10,731.79,KFC,Insufficient Credit Limit,,51,Insufficient Credit Limit,Reduce amount or make a payment and retry.
+2026-02-04,316.46,Zomato,Transaction Not Permitted,,57,Transaction Not Permitted,Enable transaction type and retry.
+2025-11-16,2393.33,Zepto,Issuer Unavailable,,91,Issuer Unavailable,Retry after some time.
+2026-06-21,13621.85,Paytm,Do Not Honor,,05,Do Not Honor,Please contact the card issuer.
+2025-08-10,530.55,Swiggy,Expired Card,,54,Expired Card,Use a valid card or renew the card.
+2025-11-27,2474.01,Blinkit,Do Not Honor,,05,Do Not Honor,Please contact the card issuer.
+2025-07-22,6690.58,Amazon India,Insufficient Credit Limit,,51,Insufficient Credit Limit,Reduce amount or make a payment and retry.
+2025-10-11,30462.06,Tata CLiQ,Velocity Limit Exceeded,,65,Velocity Limit Exceeded,Retry later or contact issuer.
+2026-03-17,38380.62,Amazon India,Do Not Honor,,05,Do Not Honor,Please contact the card issuer.
+2026-02-18,1053.16,Swiggy,Transaction Not Permitted,,57,Transaction Not Permitted,Enable transaction type and retry.
+2026-02-12,1002.35,KFC,Do Not Honor,,05,Do Not Honor,Please contact the card issuer.
+2025-10-09,10837.95,Flipkart,Restricted Card,,62,Restricted Card,Contact issuer for card restrictions.
+2025-09-08,2093.27,Zepto,Do Not Honor,,05,Do Not Honor,Please contact the card issuer.
+2025-11-23,16311.57,Nykaa,Velocity Limit Exceeded,,65,Velocity Limit Exceeded,Retry later or contact issuer.
+2025-11-19,50561.43,EaseMyTrip,Insufficient Credit Limit,,51,Insufficient Credit Limit,Reduce amount or make a payment and retry.
+2025-10-20,1520.33,Domino's,Do Not Honor,,05,Do Not Honor,Please contact the card issuer.
+2025-08-12,999.0,Jio,Insufficient Credit Limit,,51,Insufficient Credit Limit,Reduce amount or make a payment and retry.
+2026-04-22,149.0,Netflix,Velocity Limit Exceeded,,65,Velocity Limit Exceeded,Retry later or contact issuer.
+2025-11-27,1815.2,Starbucks,Insufficient Credit Limit,,51,Insufficient Credit Limit,Reduce amount or make a payment and retry.
+2025-09-09,16766.33,Flipkart,Velocity Limit Exceeded,,65,Velocity Limit Exceeded,Retry later or contact issuer.
+2026-05-29,21733.68,Ajio,Issuer Unavailable,,91,Issuer Unavailable,Retry after some time.
+2025-07-15,1267.31,Reliance Smart,Do Not Honor,,05,Do Not Honor,Please contact the card issuer.
+2025-10-20,547.86,Ola,Transaction Not Permitted,,57,Transaction Not Permitted,Enable transaction type and retry.
+2025-10-04,20517.5,Amazon India,Restricted Card,,62,Restricted Card,Contact issuer for card restrictions.
+2026-04-24,2198.97,HPCL,Do Not Honor,,05,Do Not Honor,Please contact the card issuer.
+2026-02-12,27057.42,Amazon India,Velocity Limit Exceeded,,65,Velocity Limit Exceeded,Retry later or contact issuer.
+2025-10-27,3029.91,HPCL,Insufficient Credit Limit,,51,Insufficient Credit Limit,Reduce amount or make a payment and retry.
+2026-03-15,15706.61,Flipkart,Issuer Unavailable,,91,Issuer Unavailable,Retry after some time.
+2025-07-19,744.25,Namma Yatri,Insufficient Credit Limit,,51,Insufficient Credit Limit,Reduce amount or make a payment and retry.
+2025-11-04,11605.73,Paytm,Velocity Limit Exceeded,,65,Velocity Limit Exceeded,Retry later or contact issuer.
+2025-07-24,6206.74,Amazon India,Issuer Unavailable,,91,Issuer Unavailable,Retry after some time.
+2025-11-03,400.0,BookMyShow,Insufficient Credit Limit,,51,Insufficient Credit Limit,Reduce amount or make a payment and retry.
+2025-12-29,916.9,Domino's,Insufficient Credit Limit,,51,Insufficient Credit Limit,Reduce amount or make a payment and retry.
+2025-07-25,1781.32,Blinkit,Do Not Honor,,05,Do Not Honor,Please contact the card issuer.
+2026-07-16,33078.04,Amazon India,Do Not Honor,,05,Do Not Honor,Please contact the card issuer.
+2026-08-04,38590.97,Amazon India,Insufficient Credit Limit,,51,Insufficient Credit Limit,Reduce amount or make a payment and retry.
+2026-07-24,1623.72,Swiggy,Insufficient Credit Limit,,51,Insufficient Credit Limit,Reduce amount or make a payment and retry.
+2026-07-01,3683.24,Blinkit,Issuer Unavailable,,91,Issuer Unavailable,Retry after some time.
+2026-07-13,4227.19,Blinkit,Velocity Limit Exceeded,,65,Velocity Limit Exceeded,Retry later or contact issuer.
+2026-07-16,2422.32,Reliance Smart,Velocity Limit Exceeded,,65,Velocity Limit Exceeded,Retry later or contact issuer.
+2026-07-27,38226.2,Flipkart,Do Not Honor,,05,Do Not Honor,Please contact the card issuer.
+2026-07-30,4303.43,Swiggy Instamart,Insufficient Credit Limit,,51,Insufficient Credit Limit,Reduce amount or make a payment and retry.
+2026-07-05,1407.21,Swiggy,Do Not Honor,,05,Do Not Honor,Please contact the card issuer.
+2026-07-24,1308.14,Uber,Insufficient Credit Limit,,51,Insufficient Credit Limit,Reduce amount or make a payment and retry.
+2026-07-19,463.53,Swiggy,Velocity Limit Exceeded,,65,Velocity Limit Exceeded,Retry later or contact issuer.
+2026-06-29,2719.12,BPCL,Insufficient Credit Limit,,51,Insufficient Credit Limit,Reduce amount or make a payment and retry.
+2026-07-22,1034.55,Swiggy,Insufficient Credit Limit,,51,Insufficient Credit Limit,Reduce amount or make a payment and retry.
+2026-07-16,944.81,Swiggy,Transaction Not Permitted,,57,Transaction Not Permitted,Enable transaction type and retry.
+2026-07-06,281.41,Zomato,Issuer Unavailable,,91,Issuer Unavailable,Retry after some time.
+2026-07-18,999.0,Airtel,Do Not Honor,,05,Do Not Honor,Please contact the card issuer.
+2026-07-06,846.65,Swiggy,Do Not Honor,,05,Do Not Honor,Please contact the card issuer.
+2026-07-17,2268.06,HPCL,Do Not Honor,,05,Do Not Honor,Please contact the card issuer.
+2026-07-14,2126.84,BPCL,Do Not Honor,,05,Do Not Honor,Please contact the card issuer.
+2026-07-07,35013.8,Flipkart,Do Not Honor,,05,Do Not Honor,Please contact the card issuer.
+2026-07-31,7571.04,Paytm,Do Not Honor,,05,Do Not Honor,Please contact the card issuer.
+2026-08-05,24327.77,LIC,Insufficient Credit Limit,,51,Insufficient Credit Limit,Reduce amount or make a payment and retry.
+2026-07-21,16794.48,Flipkart,Velocity Limit Exceeded,,65,Velocity Limit Exceeded,Retry later or contact issuer.
+2026-07-11,1782.09,KFC,Do Not Honor,,05,Do Not Honor,Please contact the card issuer.
+2026-07-25,323.06,Domino's,Issuer Unavailable,,91,Issuer Unavailable,Retry after some time.
+2026-07-23,1827.53,Rapido,Velocity Limit Exceeded,,65,Velocity Limit Exceeded,Retry later or contact issuer.

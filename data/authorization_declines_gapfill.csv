@@ -1,0 +1,27 @@
+Date,Amount,Merchant,Decline Reason,ACS,Decline Code,Category,Recommendation
+2026-07-16,33078.04,Amazon India,Do Not Honor,,05,Do Not Honor,Please contact the card issuer.
+2026-08-04,38590.97,Amazon India,Insufficient Credit Limit,,51,Insufficient Credit Limit,Reduce amount or make a payment and retry.
+2026-07-24,1623.72,Swiggy,Insufficient Credit Limit,,51,Insufficient Credit Limit,Reduce amount or make a payment and retry.
+2026-07-01,3683.24,Blinkit,Issuer Unavailable,,91,Issuer Unavailable,Retry after some time.
+2026-07-13,4227.19,Blinkit,Velocity Limit Exceeded,,65,Velocity Limit Exceeded,Retry later or contact issuer.
+2026-07-16,2422.32,Reliance Smart,Velocity Limit Exceeded,,65,Velocity Limit Exceeded,Retry later or contact issuer.
+2026-07-27,38226.2,Flipkart,Do Not Honor,,05,Do Not Honor,Please contact the card issuer.
+2026-07-30,4303.43,Swiggy Instamart,Insufficient Credit Limit,,51,Insufficient Credit Limit,Reduce amount or make a payment and retry.
+2026-07-05,1407.21,Swiggy,Do Not Honor,,05,Do Not Honor,Please contact the card issuer.
+2026-07-24,1308.14,Uber,Insufficient Credit Limit,,51,Insufficient Credit Limit,Reduce amount or make a payment and retry.
+2026-07-19,463.53,Swiggy,Velocity Limit Exceeded,,65,Velocity Limit Exceeded,Retry later or contact issuer.
+2026-06-29,2719.12,BPCL,Insufficient Credit Limit,,51,Insufficient Credit Limit,Reduce amount or make a payment and retry.
+2026-07-22,1034.55,Swiggy,Insufficient Credit Limit,,51,Insufficient Credit Limit,Reduce amount or make a payment and retry.
+2026-07-16,944.81,Swiggy,Transaction Not Permitted,,57,Transaction Not Permitted,Enable transaction type and retry.
+2026-07-06,281.41,Zomato,Issuer Unavailable,,91,Issuer Unavailable,Retry after some time.
+2026-07-18,999.0,Airtel,Do Not Honor,,05,Do Not Honor,Please contact the card issuer.
+2026-07-06,846.65,Swiggy,Do Not Honor,,05,Do Not Honor,Please contact the card issuer.
+2026-07-17,2268.06,HPCL,Do Not Honor,,05,Do Not Honor,Please contact the card issuer.
+2026-07-14,2126.84,BPCL,Do Not Honor,,05,Do Not Honor,Please contact the card issuer.
+2026-07-07,35013.8,Flipkart,Do Not Honor,,05,Do Not Honor,Please contact the card issuer.
+2026-07-31,7571.04,Paytm,Do Not Honor,,05,Do Not Honor,Please contact the card issuer.
+2026-08-05,24327.77,LIC,Insufficient Credit Limit,,51,Insufficient Credit Limit,Reduce amount or make a payment and retry.
+2026-07-21,16794.48,Flipkart,Velocity Limit Exceeded,,65,Velocity Limit Exceeded,Retry later or contact issuer.
+2026-07-11,1782.09,KFC,Do Not Honor,,05,Do Not Honor,Please contact the card issuer.
+2026-07-25,323.06,Domino's,Issuer Unavailable,,91,Issuer Unavailable,Retry after some time.
+2026-07-23,1827.53,Rapido,Velocity Limit Exceeded,,65,Velocity Limit Exceeded,Retry later or contact issuer.

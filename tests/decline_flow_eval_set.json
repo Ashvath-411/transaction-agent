@@ -1,0 +1,39 @@
+{
+  "description": "Decline-flow redesign eval set. Deterministic (pre-model) — every case is graded on what run_pre_pipeline decides, never on a model/tool-selection call. Governing principle: if decline_type is specified (explicit or extracted) ONLY that type is ever shown; if unspecified, both types show as SEPARATE labeled groups, never merged into one undifferentiated candidate list. route: 'list' = status ready, list mode, no narrowing (model→decline_summary_tool renders separate groups); 'detail' = pipeline auto-selects exactly ONE decline, decline_detail_mode=True; 'narrow' = status clarify, pipeline asks the customer to choose from candidates it fetched. expected_type = the decline_type that must be LOCKED (null = both types). expected_recency_n = the per-type limit that must be LOCKED for recency list rows (null otherwise). expected_narrow_types = which type groups the narrow candidate set must contain.",
+  "cases": [
+    { "query": "show my declines", "spec_row": "generic", "given_type": false, "expected_route": "list", "expected_type": null, "expected_recency_n": null, "notes": "no signal -> list both types, separate groups (today: WRONGLY narrows to merged 9)" },
+    { "query": "list declined transactions", "spec_row": "generic", "given_type": false, "expected_route": "list", "expected_type": null, "expected_recency_n": null, "notes": "generic browse -> list both" },
+
+    { "query": "show my last decline", "spec_row": "1", "given_type": false, "expected_route": "list", "expected_type": null, "expected_recency_n": 1, "notes": "no type + recency -> two single-item groups (most recent auth + most recent authz)" },
+    { "query": "most recent decline", "spec_row": "1", "given_type": false, "expected_route": "list", "expected_type": null, "expected_recency_n": 1, "known_intent_gap": true, "notes": "KNOWN GAP: bare no-type recency ('most recent decline','latest decline') misclassifies as inquire in RAG — an upstream intent-classification limitation (analysis fix-plan item 6), NOT this pre-model redesign. The recency LOGIC is proven by 'show my last decline' (row 1), 'last N declines' (row 2), and 'last authentication decline' (row 3). Would be fixed by adding decline-recency corpus examples + reindex." },
+
+    { "query": "show my last 5 declines", "spec_row": "2", "given_type": false, "expected_route": "list", "expected_type": null, "expected_recency_n": 5, "notes": "no type + last N -> last 5 auth + last 5 authz (N of EACH)" },
+    { "query": "last 3 declines", "spec_row": "2", "given_type": false, "expected_route": "list", "expected_type": null, "expected_recency_n": 3, "notes": "no type + last N" },
+
+    { "query": "last authentication decline", "spec_row": "3", "given_type": true, "expected_route": "detail", "expected_type": "authentication", "expected_recency_n": 1, "notes": "type + recency -> single item, auto-selected, FULL DETAIL (no list step)" },
+    { "query": "most recent authorization decline", "spec_row": "3", "given_type": true, "expected_route": "detail", "expected_type": "authorization", "expected_recency_n": 1, "notes": "type + recency -> single detail" },
+
+    { "query": "my authorization declines", "spec_row": "4", "given_type": true, "expected_route": "list", "expected_type": "authorization", "expected_recency_n": null, "notes": "type, no recency -> list that type ONLY" },
+    { "query": "show my auth declines", "spec_row": "4", "given_type": true, "expected_route": "list", "expected_type": "authentication", "expected_recency_n": null, "notes": "'auth' -> authentication only" },
+    { "query": "show my authz declines", "spec_row": "4", "given_type": true, "expected_route": "list", "expected_type": "authorization", "expected_recency_n": null, "notes": "AUTHZ FIX: 'authz' must resolve to authorization, not authentication" },
+    { "query": "authentication declines from last week", "spec_row": "4", "given_type": true, "expected_route": "list", "expected_type": "authentication", "expected_recency_n": null, "notes": "type + date window ('last week' is a DATE, not recency) -> list that type" },
+    { "query": "last 5 authentication declines", "spec_row": "4", "given_type": true, "expected_route": "list", "expected_type": "authentication", "expected_recency_n": 5, "notes": "type + last N (>1) -> list that type, N items (not single detail)" },
+
+    { "query": "why did my swiggy txn decline", "spec_row": "5", "given_type": false, "expected_route": "narrow", "expected_type": null, "expected_narrow_types": ["authentication", "authorization"], "notes": "no type + merchant -> narrow across BOTH types (grouped, not merged)" },
+    { "query": "show my amazon declines", "spec_row": "5", "given_type": false, "expected_route": "narrow", "expected_type": null, "expected_narrow_types": ["authentication", "authorization"], "notes": "no type + merchant -> narrow both types" },
+
+    { "query": "why did my swiggy authentication decline fail", "spec_row": "6", "given_type": true, "expected_route": "narrow", "expected_type": "authentication", "expected_narrow_types": ["authentication"], "notes": "type + merchant, many matches -> narrow among THAT TYPE ONLY" },
+
+    { "query": "why did my 1434 payment fail", "spec_row": "8", "given_type": false, "expected_route": "narrow_or_detail", "expected_type": null, "notes": "amount lookup -> detail if unique, narrow if multiple; must NEVER detail-all" }
+  ],
+  "multi_turn": [
+    { "name": "narrow-then-select", "turns": ["why did my swiggy txn decline", "the 5th one"], "expect_final_route": "detail", "notes": "select from a narrow list -> exactly one record, detail mode" },
+    { "name": "list-then-select", "turns": ["show my declines", "the 2nd one"], "prime_tool_after_turn": 0, "expect_final_route": "detail", "notes": "select from a model-rendered list (tool primes last_transaction_results) -> one record detail" }
+  ],
+  "extraction_checks": [
+    { "query": "show my authz declines", "expected_decline_type": "authorization" },
+    { "query": "show my authn declines", "expected_decline_type": "authentication" },
+    { "query": "show my auth declines", "expected_decline_type": "authentication" },
+    { "query": "authorization declines", "expected_decline_type": "authorization" }
+  ]
+}

@@ -1,0 +1,6085 @@
+{
+  "generated": "2026-08-05",
+  "purpose": "Re-run of 2c/2d/2e against the gap-filled DB (successful_transactions 1328 rows/max 2026-08-05, authentication_declines 276/max 2026-08-03, authorization_declines 276/max 2026-08-05), run sequentially per the resource-contention lesson.",
+  "2c_inquire_e2e": {
+    "suite": "2c_inquire_e2e",
+    "passed": 57,
+    "total": 76,
+    "pass_rate_pct": 75,
+    "rows": [
+      {
+        "id": "inqe2e-001",
+        "query": "transactions",
+        "complexity": "single_word",
+        "quick": true,
+        "note": "bare single word, no filters -- broad pipeline default window, not predicted here",
+        "expected_args": {},
+        "tool": null,
+        "raw_args": {},
+        "arg_detail": {},
+        "resp_status": null,
+        "reached_model": true,
+        "model_ms": 26862.5,
+        "pipeline_ms": 145.6,
+        "error": null,
+        "tool_correct": false,
+        "arg_correct": false
+      },
+      {
+        "id": "inqe2e-002",
+        "query": "spends",
+        "complexity": "single_word",
+        "quick": false,
+        "note": "bare single word synonym for 'transactions', no filters",
+        "expected_args": {},
+        "tool": null,
+        "raw_args": {},
+        "arg_detail": {},
+        "resp_status": null,
+        "reached_model": true,
+        "model_ms": 1616,
+        "pipeline_ms": 76.4,
+        "error": null,
+        "tool_correct": false,
+        "arg_correct": false
+      },
+      {
+        "id": "inqe2e-003",
+        "query": "amazon",
+        "complexity": "single_word",
+        "quick": true,
+        "note": "bare merchant name alone should still resolve a merchant filter via Layer 2 alias match",
+        "expected_args": {
+          "merchant": "Amazon India"
+        },
+        "tool": "enrich_transactions",
+        "raw_args": {
+          "merchant": "Amazon India",
+          "is_specific_query": true
+        },
+        "arg_detail": {
+          "merchant": {
+            "exp": "Amazon India",
+            "act": "Amazon India",
+            "ok": true
+          }
+        },
+        "resp_status": "success",
+        "reached_model": true,
+        "model_ms": 2361.5,
+        "pipeline_ms": 157,
+        "error": null,
+        "tool_correct": true,
+        "arg_correct": true
+      },
+      {
+        "id": "inqe2e-004",
+        "query": "swiggy",
+        "complexity": "single_word",
+        "quick": false,
+        "note": "bare merchant name alone should still resolve a merchant filter",
+        "expected_args": {
+          "merchant": "Swiggy"
+        },
+        "tool": null,
+        "raw_args": {},
+        "arg_detail": {},
+        "resp_status": null,
+        "reached_model": false,
+        "model_ms": null,
+        "pipeline_ms": 71.4,
+        "error": null,
+        "short_circuit_message": "I wasn't able to understand your request clearly. Could you rephrase it? For example: 'Show my last 10 transactions', 'Why was my Swiggy payment declined?', or 'I want to dispute a charge from Amazon'",
+        "tool_correct": false,
+        "arg_correct": false
+      },
+      {
+        "id": "inqe2e-005",
+        "query": "purchases",
+        "complexity": "single_word",
+        "quick": false,
+        "note": "bare single word, no filters",
+        "expected_args": {},
+        "tool": "enrich_transactions",
+        "raw_args": {
+          "start_date": "None",
+          "end_date": "None",
+          "merchant": null,
+          "merchants": null,
+          "category": null,
+          "transaction_type": "Dr",
+          "min_amount": null,
+          "max_amount": null,
+          "sort_by": "transaction_date",
+          "sort_order": "DESC",
+          "limit": null,
+          "is_specific_query": false,
+          "clauses": null
+        },
+        "arg_detail": {},
+        "resp_status": "validation_error",
+        "reached_model": true,
+        "model_ms": 23790.6,
+        "pipeline_ms": 57.7,
+        "error": null,
+        "tool_correct": true,
+        "arg_correct": true
+      },
+      {
+        "id": "inqe2e-006",
+        "query": "history",
+        "complexity": "single_word",
+        "quick": false,
+        "note": "bare single word, no filters",
+        "expected_args": {},
+        "tool": null,
+        "raw_args": {},
+        "arg_detail": {},
+        "resp_status": null,
+        "reached_model": false,
+        "model_ms": null,
+        "pipeline_ms": 35.3,
+        "error": null,
+        "short_circuit_message": "I wasn't able to understand your request clearly. Could you rephrase it? For example: 'Show my last 10 transactions', 'Why was my Swiggy payment declined?', or 'I want to dispute a charge from Amazon'",
+        "tool_correct": true,
+        "arg_correct": true
+      },
+      {
+        "id": "inqe2e-007",
+        "query": "flipkart",
+        "complexity": "single_word",
+        "quick": false,
+        "note": "bare merchant name alone should still resolve a merchant filter",
+        "expected_args": {
+          "merchant": "Flipkart"
+        },
+        "tool": null,
+        "raw_args": {},
+        "arg_detail": {},
+        "resp_status": null,
+        "reached_model": false,
+        "model_ms": null,
+        "pipeline_ms": 17.8,
+        "error": null,
+        "short_circuit_message": "I wasn't able to understand your request clearly. Could you rephrase it? For example: 'Show my last 10 transactions', 'Why was my Swiggy payment declined?', or 'I want to dispute a charge from Amazon'",
+        "tool_correct": false,
+        "arg_correct": false
+      },
+      {
+        "id": "inqe2e-008",
+        "query": "zomato",
+        "complexity": "single_word",
+        "quick": false,
+        "note": "bare merchant name alone should still resolve a merchant filter",
+        "expected_args": {
+          "merchant": "Zomato"
+        },
+        "tool": "enrich_transactions",
+        "raw_args": {
+          "merchant": "Zomato",
+          "is_specific_query": true
+        },
+        "arg_detail": {
+          "merchant": {
+            "exp": "Zomato",
+            "act": "Zomato",
+            "ok": true
+          }
+        },
+        "resp_status": "success",
+        "reached_model": true,
+        "model_ms": 6938.3,
+        "pipeline_ms": 23.8,
+        "error": null,
+        "tool_correct": true,
+        "arg_correct": true
+      },
+      {
+        "id": "inqe2e-009",
+        "query": "expenses",
+        "complexity": "single_word",
+        "quick": false,
+        "note": "bare single word synonym, no filters",
+        "expected_args": {},
+        "tool": "enrich_transactions",
+        "raw_args": {
+          "transaction_type": "Dr"
+        },
+        "arg_detail": {},
+        "resp_status": "success",
+        "reached_model": true,
+        "model_ms": 1428.6,
+        "pipeline_ms": 41.6,
+        "error": null,
+        "tool_correct": true,
+        "arg_correct": true
+      },
+      {
+        "id": "inqe2e-010",
+        "query": "show my transactions, not the declined ones",
+        "complexity": "single_word",
+        "quick": false,
+        "note": "negation embedded but net resolution is a plain transaction list -- declines were never inquire's concern, so nothing should carry through as an exclusion filter",
+        "expected_args": {},
+        "tool": null,
+        "raw_args": {},
+        "arg_detail": {},
+        "resp_status": null,
+        "reached_model": false,
+        "model_ms": null,
+        "pipeline_ms": 22.3,
+        "error": null,
+        "short_circuit_message": "I wasn't able to understand your request clearly. Could you rephrase it? For example: 'Show my last 10 transactions', 'Why was my Swiggy payment declined?', or 'I want to dispute a charge from Amazon'",
+        "tool_correct": true,
+        "arg_correct": true
+      },
+      {
+        "id": "inqe2e-011",
+        "query": "gimme my txn history",
+        "complexity": "single_word",
+        "quick": false,
+        "note": "casual register, bare/broad request, no filters",
+        "expected_args": {},
+        "tool": "enrich_transactions",
+        "raw_args": {
+          "start_date": "2025-08-05",
+          "end_date": "2026-08-05"
+        },
+        "arg_detail": {},
+        "resp_status": "success",
+        "reached_model": true,
+        "model_ms": 13403.6,
+        "pipeline_ms": 16.5,
+        "error": null,
+        "tool_correct": true,
+        "arg_correct": true
+      },
+      {
+        "id": "inqe2e-012",
+        "query": "pull up my zepto orders",
+        "complexity": "simple_filter",
+        "quick": false,
+        "note": "single merchant filter",
+        "expected_args": {
+          "merchant": "Zepto"
+        },
+        "tool": "enrich_transactions",
+        "raw_args": {
+          "merchant": "Zepto",
+          "is_specific_query": true
+        },
+        "arg_detail": {
+          "merchant": {
+            "exp": "Zepto",
+            "act": "Zepto",
+            "ok": true
+          }
+        },
+        "resp_status": "success",
+        "reached_model": true,
+        "model_ms": 1466.3,
+        "pipeline_ms": 48.8,
+        "error": null,
+        "tool_correct": true,
+        "arg_correct": true
+      },
+      {
+        "id": "inqe2e-013",
+        "query": "any recent ola rides?",
+        "complexity": "simple_filter",
+        "quick": true,
+        "note": "single merchant filter, phrased as a question",
+        "expected_args": {
+          "merchant": "Ola"
+        },
+        "tool": "enrich_transactions",
+        "raw_args": {
+          "merchant": "Ola",
+          "limit": 10,
+          "sort_by": "transaction_date",
+          "sort_order": "DESC",
+          "is_specific_query": true
+        },
+        "arg_detail": {
+          "merchant": {
+            "exp": "Ola",
+            "act": "Ola",
+            "ok": true
+          }
+        },
+        "resp_status": "success",
+        "reached_model": true,
+        "model_ms": 2056.9,
+        "pipeline_ms": 47.8,
+        "error": null,
+        "tool_correct": true,
+        "arg_correct": true
+      },
+      {
+        "id": "inqe2e-014",
+        "query": "show swiggy instamart spends",
+        "complexity": "simple_filter",
+        "quick": false,
+        "note": "single merchant filter -- must resolve Swiggy Instamart distinctly from plain Swiggy",
+        "expected_args": {
+          "merchant": "Swiggy Instamart"
+        },
+        "tool": "enrich_transactions",
+        "raw_args": {
+          "merchant": "Swiggy Instamart",
+          "transaction_type": "Dr",
+          "is_specific_query": true,
+          "sort_by": "transaction_date",
+          "sort_order": "DESC"
+        },
+        "arg_detail": {
+          "merchant": {
+            "exp": "Swiggy Instamart",
+            "act": "Swiggy Instamart",
+            "ok": true
+          }
+        },
+        "resp_status": "success",
+        "reached_model": true,
+        "model_ms": 7875.8,
+        "pipeline_ms": 32.6,
+        "error": null,
+        "tool_correct": true,
+        "arg_correct": true
+      },
+      {
+        "id": "inqe2e-015",
+        "query": "how much have i spent on healthcare",
+        "complexity": "simple_filter",
+        "quick": false,
+        "note": "single category filter, phrased as a question",
+        "expected_args": {
+          "category": [
+            "Healthcare"
+          ]
+        },
+        "tool": "enrich_transactions",
+        "raw_args": {
+          "category": [
+            "Healthcare"
+          ],
+          "transaction_type": "Dr"
+        },
+        "arg_detail": {
+          "category": {
+            "exp": [
+              "Healthcare"
+            ],
+            "act": [
+              "Healthcare"
+            ],
+            "ok": true
+          }
+        },
+        "resp_status": "success",
+        "reached_model": true,
+        "model_ms": 2547.3,
+        "pipeline_ms": 28.2,
+        "error": null,
+        "tool_correct": true,
+        "arg_correct": true
+      },
+      {
+        "id": "inqe2e-016",
+        "query": "show my utilities bills",
+        "complexity": "simple_filter",
+        "quick": false,
+        "note": "single category filter",
+        "expected_args": {
+          "category": [
+            "Utilities, Rent & Insurance"
+          ]
+        },
+        "tool": "enrich_transactions",
+        "raw_args": {
+          "category": [
+            "Utilities, Rent & Insurance"
+          ],
+          "is_specific_query": true,
+          "sort_by": "transaction_date",
+          "sort_order": "DESC"
+        },
+        "arg_detail": {
+          "category": {
+            "exp": [
+              "Utilities, Rent & Insurance"
+            ],
+            "act": [
+              "Utilities, Rent & Insurance"
+            ],
+            "ok": true
+          }
+        },
+        "resp_status": "success",
+        "reached_model": true,
+        "model_ms": 4499.2,
+        "pipeline_ms": 45.9,
+        "error": null,
+        "tool_correct": true,
+        "arg_correct": true
+      },
+      {
+        "id": "inqe2e-017",
+        "query": "whats going into shopping these days",
+        "complexity": "simple_filter",
+        "quick": false,
+        "note": "casual phrasing, single category filter",
+        "expected_args": {
+          "category": [
+            "Shopping & E-commerce"
+          ]
+        },
+        "tool": null,
+        "raw_args": {},
+        "arg_detail": {},
+        "resp_status": null,
+        "reached_model": true,
+        "model_ms": 1929.2,
+        "pipeline_ms": 65,
+        "error": null,
+        "tool_correct": false,
+        "arg_correct": false
+      },
+      {
+        "id": "inqe2e-018",
+        "query": "what did i spend yesterday",
+        "complexity": "simple_filter",
+        "quick": true,
+        "note": "single date filter, question form",
+        "expected_args": {
+          "start_date": "2026-08-04",
+          "end_date": "2026-08-04"
+        },
+        "tool": "enrich_transactions",
+        "raw_args": {
+          "start_date": "2026-08-04",
+          "end_date": "2026-08-04",
+          "transaction_type": "Dr",
+          "is_specific_query": true
+        },
+        "arg_detail": {
+          "start_date": {
+            "exp": "2026-08-04",
+            "act": "2026-08-04",
+            "ok": true
+          },
+          "end_date": {
+            "exp": "2026-08-04",
+            "act": "2026-08-04",
+            "ok": true
+          }
+        },
+        "resp_status": "success",
+        "reached_model": true,
+        "model_ms": 2868.2,
+        "pipeline_ms": 34.6,
+        "error": null,
+        "tool_correct": true,
+        "arg_correct": true
+      },
+      {
+        "id": "inqe2e-019",
+        "query": "show transactions from the last 15 days",
+        "complexity": "simple_filter",
+        "quick": false,
+        "note": "single relative date-range filter",
+        "expected_args": {
+          "start_date": "2026-07-21",
+          "end_date": "2026-08-05"
+        },
+        "tool": "enrich_transactions",
+        "raw_args": {
+          "start_date": "2026-07-21",
+          "end_date": "2026-08-05",
+          "is_specific_query": true
+        },
+        "arg_detail": {
+          "start_date": {
+            "exp": "2026-07-21",
+            "act": "2026-07-21",
+            "ok": true
+          },
+          "end_date": {
+            "exp": "2026-08-05",
+            "act": "2026-08-05",
+            "ok": true
+          }
+        },
+        "resp_status": "success",
+        "reached_model": true,
+        "model_ms": 4502.5,
+        "pipeline_ms": 23,
+        "error": null,
+        "tool_correct": true,
+        "arg_correct": true
+      },
+      {
+        "id": "inqe2e-020",
+        "query": "my spends since the start of this month",
+        "complexity": "simple_filter",
+        "quick": false,
+        "note": "single date filter anchored to month start",
+        "expected_args": {
+          "start_date": "2026-08-01",
+          "end_date": "2026-08-05"
+        },
+        "tool": "enrich_transactions",
+        "raw_args": {
+          "start_date": "2026-08-01",
+          "end_date": "2026-08-05",
+          "is_specific_query": true,
+          "transaction_type": "Dr"
+        },
+        "arg_detail": {
+          "start_date": {
+            "exp": "2026-08-01",
+            "act": "2026-08-01",
+            "ok": true
+          },
+          "end_date": {
+            "exp": "2026-08-05",
+            "act": "2026-08-05",
+            "ok": true
+          }
+        },
+        "resp_status": "success",
+        "reached_model": true,
+        "model_ms": 5278.7,
+        "pipeline_ms": 1843.1,
+        "error": null,
+        "tool_correct": true,
+        "arg_correct": true
+      },
+      {
+        "id": "inqe2e-021",
+        "query": "anything over 3000 rupees?",
+        "complexity": "simple_filter",
+        "quick": false,
+        "note": "single amount-lower-bound filter, question form",
+        "expected_args": {
+          "min_amount": 3000
+        },
+        "tool": "enrich_transactions",
+        "raw_args": {
+          "min_amount": 3000,
+          "is_specific_query": true
+        },
+        "arg_detail": {
+          "min_amount": {
+            "exp": 3000,
+            "act": 3000,
+            "ok": true
+          }
+        },
+        "resp_status": "success",
+        "reached_model": true,
+        "model_ms": 1836,
+        "pipeline_ms": 22639.4,
+        "error": null,
+        "tool_correct": true,
+        "arg_correct": true
+      },
+      {
+        "id": "inqe2e-022",
+        "query": "payments below 500",
+        "complexity": "simple_filter",
+        "quick": false,
+        "note": "single amount-upper-bound filter",
+        "expected_args": {
+          "max_amount": 500
+        },
+        "tool": null,
+        "raw_args": {},
+        "arg_detail": {},
+        "resp_status": null,
+        "reached_model": false,
+        "model_ms": null,
+        "pipeline_ms": 21.4,
+        "error": null,
+        "short_circuit_message": "I wasn't able to understand your request clearly. Could you rephrase it? For example: 'Show my last 10 transactions', 'Why was my Swiggy payment declined?', or 'I want to dispute a charge from Amazon'",
+        "tool_correct": false,
+        "arg_correct": false
+      },
+      {
+        "id": "inqe2e-023",
+        "query": "big transactions above 8000",
+        "complexity": "simple_filter",
+        "quick": false,
+        "note": "single amount-lower-bound filter",
+        "expected_args": {
+          "min_amount": 8000
+        },
+        "tool": "enrich_transactions",
+        "raw_args": {
+          "merchant": "BigBasket",
+          "min_amount": 8000,
+          "is_specific_query": true
+        },
+        "arg_detail": {
+          "min_amount": {
+            "exp": 8000,
+            "act": 8000,
+            "ok": true
+          }
+        },
+        "resp_status": "success",
+        "reached_model": true,
+        "model_ms": 10705.6,
+        "pipeline_ms": 36.5,
+        "error": null,
+        "tool_correct": true,
+        "arg_correct": true
+      },
+      {
+        "id": "inqe2e-024",
+        "query": "just my credits please",
+        "complexity": "simple_filter",
+        "quick": true,
+        "note": "single transaction-type filter, casual phrasing",
+        "expected_args": {
+          "transaction_type": "Cr"
+        },
+        "tool": "enrich_transactions",
+        "raw_args": {
+          "transaction_type": "Cr"
+        },
+        "arg_detail": {
+          "transaction_type": {
+            "exp": "Cr",
+            "act": "Cr",
+            "ok": true
+          }
+        },
+        "resp_status": "success",
+        "reached_model": true,
+        "model_ms": 2936,
+        "pipeline_ms": 43107.4,
+        "error": null,
+        "tool_correct": true,
+        "arg_correct": true
+      },
+      {
+        "id": "inqe2e-025",
+        "query": "only show debit entries",
+        "complexity": "simple_filter",
+        "quick": false,
+        "note": "single transaction-type filter",
+        "expected_args": {
+          "transaction_type": "Dr"
+        },
+        "tool": "enrich_transactions",
+        "raw_args": {
+          "transaction_type": "Dr",
+          "is_specific_query": true
+        },
+        "arg_detail": {
+          "transaction_type": {
+            "exp": "Dr",
+            "act": "Dr",
+            "ok": true
+          }
+        },
+        "resp_status": "success",
+        "reached_model": true,
+        "model_ms": 5567.6,
+        "pipeline_ms": 60084.1,
+        "error": null,
+        "tool_correct": true,
+        "arg_correct": true
+      },
+      {
+        "id": "inqe2e-026",
+        "query": "show me money that came back to my account",
+        "complexity": "simple_filter",
+        "quick": false,
+        "note": "single transaction-type filter, indirect phrasing for refunds/credits",
+        "expected_args": {
+          "transaction_type": "Cr"
+        },
+        "tool": "enrich_transactions",
+        "raw_args": {
+          "transaction_type": "Dr",
+          "limit": null,
+          "is_specific_query": false
+        },
+        "arg_detail": {
+          "transaction_type": {
+            "exp": "Cr",
+            "act": "Dr",
+            "ok": false
+          }
+        },
+        "resp_status": "success",
+        "reached_model": true,
+        "model_ms": 1886.6,
+        "pipeline_ms": 25576,
+        "error": null,
+        "tool_correct": true,
+        "arg_correct": false
+      },
+      {
+        "id": "inqe2e-027",
+        "query": "zomato orders abov 500 last week",
+        "complexity": "multi_filter",
+        "quick": false,
+        "note": "merchant+amount+date, typo 'abov' for 'above'",
+        "expected_args": {
+          "merchant": "Zomato",
+          "min_amount": 500,
+          "start_date": "2026-07-29",
+          "end_date": "2026-08-05"
+        },
+        "tool": "enrich_transactions",
+        "raw_args": {
+          "start_date": "2026-07-29",
+          "end_date": "2026-08-04",
+          "merchant": "Zomato",
+          "min_amount": 500
+        },
+        "arg_detail": {
+          "merchant": {
+            "exp": "Zomato",
+            "act": "Zomato",
+            "ok": true
+          },
+          "min_amount": {
+            "exp": 500,
+            "act": 500,
+            "ok": true
+          },
+          "start_date": {
+            "exp": "2026-07-29",
+            "act": "2026-07-29",
+            "ok": true
+          },
+          "end_date": {
+            "exp": "2026-08-05",
+            "act": "2026-08-04",
+            "ok": false
+          }
+        },
+        "resp_status": "success",
+        "reached_model": true,
+        "model_ms": 5757.1,
+        "pipeline_ms": 84603.1,
+        "error": null,
+        "tool_correct": true,
+        "arg_correct": false
+      },
+      {
+        "id": "inqe2e-028",
+        "query": "swiggy instamart spends under 800 this month",
+        "complexity": "multi_filter",
+        "quick": false,
+        "note": "merchant+amount+date",
+        "expected_args": {
+          "merchant": "Swiggy Instamart",
+          "max_amount": 800,
+          "start_date": "2026-08-01",
+          "end_date": "2026-08-05"
+        },
+        "tool": "enrich_transactions",
+        "raw_args": {
+          "merchant": "Swiggy Instamart",
+          "start_date": "2026-08-01",
+          "end_date": "2026-08-05",
+          "max_amount": 800,
+          "is_specific_query": true,
+          "transaction_type": "Dr"
+        },
+        "arg_detail": {
+          "merchant": {
+            "exp": "Swiggy Instamart",
+            "act": "Swiggy Instamart",
+            "ok": true
+          },
+          "max_amount": {
+            "exp": 800,
+            "act": 800,
+            "ok": true
+          },
+          "start_date": {
+            "exp": "2026-08-01",
+            "act": "2026-08-01",
+            "ok": true
+          },
+          "end_date": {
+            "exp": "2026-08-05",
+            "act": "2026-08-05",
+            "ok": true
+          }
+        },
+        "resp_status": "success",
+        "reached_model": true,
+        "model_ms": 5368,
+        "pipeline_ms": 40.8,
+        "error": null,
+        "tool_correct": true,
+        "arg_correct": true
+      },
+      {
+        "id": "inqe2e-029",
+        "query": "how much did i spend on uber rides in march?",
+        "complexity": "multi_filter",
+        "quick": false,
+        "note": "merchant+absolute month date, question form",
+        "expected_args": {
+          "merchant": "Uber",
+          "start_date": "2026-03-01",
+          "end_date": "2026-03-31"
+        },
+        "tool": "enrich_transactions",
+        "raw_args": {
+          "start_date": "2026-03-01",
+          "end_date": "2026-03-31",
+          "merchant": "Uber",
+          "transaction_type": "Dr",
+          "is_specific_query": true
+        },
+        "arg_detail": {
+          "merchant": {
+            "exp": "Uber",
+            "act": "Uber",
+            "ok": true
+          },
+          "start_date": {
+            "exp": "2026-03-01",
+            "act": "2026-03-01",
+            "ok": true
+          },
+          "end_date": {
+            "exp": "2026-03-31",
+            "act": "2026-03-31",
+            "ok": true
+          }
+        },
+        "resp_status": "success",
+        "reached_model": true,
+        "model_ms": 2467.3,
+        "pipeline_ms": 51.5,
+        "error": null,
+        "tool_correct": true,
+        "arg_correct": true
+      },
+      {
+        "id": "inqe2e-030",
+        "query": "credit entries above 2000 this year",
+        "complexity": "multi_filter",
+        "quick": true,
+        "note": "type+amount; 'this year' is not a resolvable Layer-1 date pattern so no date fields are asserted, mirroring the reference corpus's own 'this year' handling",
+        "expected_args": {
+          "transaction_type": "Cr",
+          "min_amount": 2000
+        },
+        "tool": null,
+        "raw_args": {},
+        "arg_detail": {},
+        "resp_status": null,
+        "reached_model": false,
+        "model_ms": null,
+        "pipeline_ms": 19.2,
+        "error": null,
+        "short_circuit_message": "I wasn't able to understand your request clearly. Could you rephrase it? For example: 'Show my last 10 transactions', 'Why was my Swiggy payment declined?', or 'I want to dispute a charge from Amazon'",
+        "tool_correct": false,
+        "arg_correct": false
+      },
+      {
+        "id": "inqe2e-031",
+        "query": "healthcare bills over 1500",
+        "complexity": "multi_filter",
+        "quick": false,
+        "note": "category+amount",
+        "expected_args": {
+          "category": [
+            "Healthcare"
+          ],
+          "min_amount": 1500
+        },
+        "tool": "enrich_transactions",
+        "raw_args": {
+          "category": [
+            "Healthcare",
+            "Utilities, Rent & Insurance"
+          ],
+          "min_amount": 1500,
+          "is_specific_query": true
+        },
+        "arg_detail": {
+          "category": {
+            "exp": [
+              "Healthcare"
+            ],
+            "act": [
+              "Healthcare",
+              "Utilities, Rent & Insurance"
+            ],
+            "ok": false
+          },
+          "min_amount": {
+            "exp": 1500,
+            "act": 1500,
+            "ok": true
+          }
+        },
+        "resp_status": "success",
+        "reached_model": true,
+        "model_ms": 2143.5,
+        "pipeline_ms": 29.1,
+        "error": null,
+        "tool_correct": true,
+        "arg_correct": false
+      },
+      {
+        "id": "inqe2e-032",
+        "query": "fuel purchases under 2000 last month",
+        "complexity": "multi_filter",
+        "quick": false,
+        "note": "category+amount+date",
+        "expected_args": {
+          "category": [
+            "Fuel"
+          ],
+          "max_amount": 2000,
+          "start_date": "2026-07-01",
+          "end_date": "2026-07-31"
+        },
+        "tool": "enrich_transactions",
+        "raw_args": {
+          "start_date": "2026-07-01",
+          "end_date": "2026-07-31",
+          "category": [
+            "Fuel"
+          ],
+          "transaction_type": "Dr",
+          "max_amount": 2000,
+          "sort_by": "transaction_date",
+          "sort_order": "DESC"
+        },
+        "arg_detail": {
+          "category": {
+            "exp": [
+              "Fuel"
+            ],
+            "act": [
+              "Fuel"
+            ],
+            "ok": true
+          },
+          "max_amount": {
+            "exp": 2000,
+            "act": 2000,
+            "ok": true
+          },
+          "start_date": {
+            "exp": "2026-07-01",
+            "act": "2026-07-01",
+            "ok": true
+          },
+          "end_date": {
+            "exp": "2026-07-31",
+            "act": "2026-07-31",
+            "ok": true
+          }
+        },
+        "resp_status": "success",
+        "reached_model": true,
+        "model_ms": 8925.1,
+        "pipeline_ms": 42.4,
+        "error": null,
+        "tool_correct": true,
+        "arg_correct": true
+      },
+      {
+        "id": "inqe2e-033",
+        "query": "grocery spends between 300 and 1200",
+        "complexity": "multi_filter",
+        "quick": false,
+        "note": "category+amount range",
+        "expected_args": {
+          "category": [
+            "Grocery"
+          ],
+          "min_amount": 300,
+          "max_amount": 1200
+        },
+        "tool": "enrich_transactions",
+        "raw_args": {
+          "category": [
+            "Grocery"
+          ],
+          "min_amount": 300,
+          "max_amount": 1200,
+          "transaction_type": "Dr"
+        },
+        "arg_detail": {
+          "category": {
+            "exp": [
+              "Grocery"
+            ],
+            "act": [
+              "Grocery"
+            ],
+            "ok": true
+          },
+          "min_amount": {
+            "exp": 300,
+            "act": 300,
+            "ok": true
+          },
+          "max_amount": {
+            "exp": 1200,
+            "act": 1200,
+            "ok": true
+          }
+        },
+        "resp_status": "success",
+        "reached_model": true,
+        "model_ms": 4625.7,
+        "pipeline_ms": 95.7,
+        "error": null,
+        "tool_correct": true,
+        "arg_correct": true
+      },
+      {
+        "id": "inqe2e-034",
+        "query": "debit transactions on myntra above 1000",
+        "complexity": "multi_filter",
+        "quick": false,
+        "note": "merchant+type+amount",
+        "expected_args": {
+          "merchant": "Myntra",
+          "transaction_type": "Dr",
+          "min_amount": 1000
+        },
+        "tool": "enrich_transactions",
+        "raw_args": {
+          "merchant": "Myntra",
+          "min_amount": 1000,
+          "transaction_type": "Dr",
+          "is_specific_query": true
+        },
+        "arg_detail": {
+          "merchant": {
+            "exp": "Myntra",
+            "act": "Myntra",
+            "ok": true
+          },
+          "transaction_type": {
+            "exp": "Dr",
+            "act": "Dr",
+            "ok": true
+          },
+          "min_amount": {
+            "exp": 1000,
+            "act": 1000,
+            "ok": true
+          }
+        },
+        "resp_status": "success",
+        "reached_model": true,
+        "model_ms": 1472.5,
+        "pipeline_ms": 110.5,
+        "error": null,
+        "tool_correct": true,
+        "arg_correct": true
+      },
+      {
+        "id": "inqe2e-035",
+        "query": "credit card refunds from flipkart",
+        "complexity": "multi_filter",
+        "quick": true,
+        "note": "merchant+type",
+        "expected_args": {
+          "merchant": "Flipkart",
+          "transaction_type": "Cr"
+        },
+        "tool": null,
+        "raw_args": {},
+        "arg_detail": {},
+        "resp_status": null,
+        "reached_model": false,
+        "model_ms": null,
+        "pipeline_ms": 219,
+        "error": null,
+        "short_circuit_message": "I wasn't able to understand your request clearly. Could you rephrase it? For example: 'Show my last 10 transactions', 'Why was my Swiggy payment declined?', or 'I want to dispute a charge from Amazon'",
+        "tool_correct": false,
+        "arg_correct": false
+      },
+      {
+        "id": "inqe2e-036",
+        "query": "starbucks visits in the last 10 days",
+        "complexity": "multi_filter",
+        "quick": false,
+        "note": "merchant+date",
+        "expected_args": {
+          "merchant": "Starbucks",
+          "start_date": "2026-07-26",
+          "end_date": "2026-08-05"
+        },
+        "tool": "enrich_transactions",
+        "raw_args": {
+          "merchant": "Starbucks",
+          "start_date": "2026-07-26",
+          "end_date": "2026-08-05",
+          "is_specific_query": true
+        },
+        "arg_detail": {
+          "merchant": {
+            "exp": "Starbucks",
+            "act": "Starbucks",
+            "ok": true
+          },
+          "start_date": {
+            "exp": "2026-07-26",
+            "act": "2026-07-26",
+            "ok": true
+          },
+          "end_date": {
+            "exp": "2026-08-05",
+            "act": "2026-08-05",
+            "ok": true
+          }
+        },
+        "resp_status": "success",
+        "reached_model": true,
+        "model_ms": 7580,
+        "pipeline_ms": 236.8,
+        "error": null,
+        "tool_correct": true,
+        "arg_correct": true
+      },
+      {
+        "id": "inqe2e-037",
+        "query": "show my travel and hotel bookings above 5000",
+        "complexity": "multi_filter",
+        "quick": false,
+        "note": "category+amount",
+        "expected_args": {
+          "category": [
+            "Travel & Hotels"
+          ],
+          "min_amount": 5000
+        },
+        "tool": "enrich_transactions",
+        "raw_args": {
+          "category": [
+            "Travel & Hotels"
+          ],
+          "min_amount": 5000,
+          "is_specific_query": true,
+          "merchant": "Taj Hotels"
+        },
+        "arg_detail": {
+          "category": {
+            "exp": [
+              "Travel & Hotels"
+            ],
+            "act": [
+              "Travel & Hotels"
+            ],
+            "ok": true
+          },
+          "min_amount": {
+            "exp": 5000,
+            "act": 5000,
+            "ok": true
+          }
+        },
+        "resp_status": "success",
+        "reached_model": true,
+        "model_ms": 1711,
+        "pipeline_ms": 40292.5,
+        "error": null,
+        "tool_correct": true,
+        "arg_correct": true
+      },
+      {
+        "id": "inqe2e-038",
+        "query": "entertainment spends under 1000 this month",
+        "complexity": "multi_filter",
+        "quick": false,
+        "note": "category+amount+date",
+        "expected_args": {
+          "category": [
+            "Entertainment"
+          ],
+          "max_amount": 1000,
+          "start_date": "2026-08-01",
+          "end_date": "2026-08-05"
+        },
+        "tool": "enrich_transactions",
+        "raw_args": {
+          "start_date": "2026-08-01",
+          "end_date": "2026-08-05",
+          "category": [
+            "Entertainment"
+          ],
+          "max_amount": 1000,
+          "transaction_type": "Dr",
+          "is_specific_query": true,
+          "sort_by": "transaction_date",
+          "sort_order": "DESC"
+        },
+        "arg_detail": {
+          "category": {
+            "exp": [
+              "Entertainment"
+            ],
+            "act": [
+              "Entertainment"
+            ],
+            "ok": true
+          },
+          "max_amount": {
+            "exp": 1000,
+            "act": 1000,
+            "ok": true
+          },
+          "start_date": {
+            "exp": "2026-08-01",
+            "act": "2026-08-01",
+            "ok": true
+          },
+          "end_date": {
+            "exp": "2026-08-05",
+            "act": "2026-08-05",
+            "ok": true
+          }
+        },
+        "resp_status": "success",
+        "reached_model": true,
+        "model_ms": 9785.7,
+        "pipeline_ms": 139.6,
+        "error": null,
+        "tool_correct": true,
+        "arg_correct": true
+      },
+      {
+        "id": "inqe2e-039",
+        "query": "what did i pay decathlon and croma for?",
+        "complexity": "multi_filter",
+        "quick": false,
+        "note": "shared-scope two-merchant list, question form",
+        "expected_args": {
+          "merchants": [
+            "Decathlon",
+            "Croma"
+          ]
+        },
+        "tool": "enrich_transactions",
+        "raw_args": {
+          "merchants": [
+            "Decathlon",
+            "Croma"
+          ],
+          "is_specific_query": true
+        },
+        "arg_detail": {
+          "merchants": {
+            "exp": [
+              "Decathlon",
+              "Croma"
+            ],
+            "act": [
+              "Decathlon",
+              "Croma"
+            ],
+            "ok": true
+          }
+        },
+        "resp_status": "success",
+        "reached_model": true,
+        "model_ms": 6996.7,
+        "pipeline_ms": 256.5,
+        "error": null,
+        "tool_correct": true,
+        "arg_correct": true
+      },
+      {
+        "id": "inqe2e-040",
+        "query": "amazon and flipkart orders above 3000",
+        "complexity": "multi_filter",
+        "quick": false,
+        "note": "shared-scope multi-merchant + amount (same bound applies to both, not per-merchant clauses)",
+        "expected_args": {
+          "merchants": [
+            "Amazon India",
+            "Flipkart"
+          ],
+          "min_amount": 3000
+        },
+        "tool": "enrich_transactions",
+        "raw_args": {
+          "merchants": [
+            "Amazon India",
+            "Flipkart"
+          ],
+          "min_amount": 3000,
+          "is_specific_query": true
+        },
+        "arg_detail": {
+          "merchants": {
+            "exp": [
+              "Amazon India",
+              "Flipkart"
+            ],
+            "act": [
+              "Amazon India",
+              "Flipkart"
+            ],
+            "ok": true
+          },
+          "min_amount": {
+            "exp": 3000,
+            "act": 3000,
+            "ok": true
+          }
+        },
+        "resp_status": "success",
+        "reached_model": true,
+        "model_ms": 5512.7,
+        "pipeline_ms": 166.9,
+        "error": null,
+        "tool_correct": true,
+        "arg_correct": true
+      },
+      {
+        "id": "inqe2e-041",
+        "query": "swiggy and zomato spends last month",
+        "complexity": "multi_filter",
+        "quick": false,
+        "note": "shared-scope multi-merchant + date",
+        "expected_args": {
+          "merchants": [
+            "Swiggy",
+            "Zomato"
+          ],
+          "start_date": "2026-07-01",
+          "end_date": "2026-07-31"
+        },
+        "tool": "enrich_transactions",
+        "raw_args": {
+          "start_date": "2026-07-01",
+          "end_date": "2026-07-31",
+          "merchants": [
+            "Swiggy",
+            "Zomato"
+          ],
+          "transaction_type": "Dr",
+          "is_specific_query": true
+        },
+        "arg_detail": {
+          "merchants": {
+            "exp": [
+              "Swiggy",
+              "Zomato"
+            ],
+            "act": [
+              "Swiggy",
+              "Zomato"
+            ],
+            "ok": true
+          },
+          "start_date": {
+            "exp": "2026-07-01",
+            "act": "2026-07-01",
+            "ok": true
+          },
+          "end_date": {
+            "exp": "2026-07-31",
+            "act": "2026-07-31",
+            "ok": true
+          }
+        },
+        "resp_status": "success",
+        "reached_model": true,
+        "model_ms": 3349,
+        "pipeline_ms": 179.2,
+        "error": null,
+        "tool_correct": true,
+        "arg_correct": true
+      },
+      {
+        "id": "inqe2e-042",
+        "query": "utilities and rent payments over 10000",
+        "complexity": "multi_filter",
+        "quick": false,
+        "note": "'utilities' and 'rent' both map to the SAME single canonical category (Utilities, Rent & Insurance is one DB category, not two) + amount",
+        "expected_args": {
+          "category": [
+            "Utilities, Rent & Insurance"
+          ],
+          "min_amount": 10000
+        },
+        "tool": null,
+        "raw_args": {},
+        "arg_detail": {},
+        "resp_status": null,
+        "reached_model": false,
+        "model_ms": null,
+        "pipeline_ms": 49.2,
+        "error": null,
+        "short_circuit_message": "I wasn't able to understand your request clearly. Could you rephrase it? For example: 'Show my last 10 transactions', 'Why was my Swiggy payment declined?', or 'I want to dispute a charge from Amazon'",
+        "tool_correct": false,
+        "arg_correct": false
+      },
+      {
+        "id": "inqe2e-043",
+        "query": "grocery purchases below 500 in june",
+        "complexity": "multi_filter",
+        "quick": true,
+        "note": "category+amount+absolute month date",
+        "expected_args": {
+          "category": [
+            "Grocery"
+          ],
+          "max_amount": 500,
+          "start_date": "2026-06-01",
+          "end_date": "2026-06-30"
+        },
+        "tool": "enrich_transactions",
+        "raw_args": {
+          "start_date": "2026-06-01",
+          "end_date": "2026-06-30",
+          "category": [
+            "Grocery"
+          ],
+          "transaction_type": "Dr",
+          "max_amount": 500,
+          "sort_by": "transaction_date",
+          "sort_order": "DESC",
+          "limit": null,
+          "is_specific_query": true
+        },
+        "arg_detail": {
+          "category": {
+            "exp": [
+              "Grocery"
+            ],
+            "act": [
+              "Grocery"
+            ],
+            "ok": true
+          },
+          "max_amount": {
+            "exp": 500,
+            "act": 500,
+            "ok": true
+          },
+          "start_date": {
+            "exp": "2026-06-01",
+            "act": "2026-06-01",
+            "ok": true
+          },
+          "end_date": {
+            "exp": "2026-06-30",
+            "act": "2026-06-30",
+            "ok": true
+          }
+        },
+        "resp_status": "success",
+        "reached_model": true,
+        "model_ms": 3377.8,
+        "pipeline_ms": 94.8,
+        "error": null,
+        "tool_correct": true,
+        "arg_correct": true
+      },
+      {
+        "id": "inqe2e-044",
+        "query": "how much have i spent on uber since 1 july",
+        "complexity": "multi_filter",
+        "quick": false,
+        "note": "merchant+open-ended 'since' date range",
+        "expected_args": {
+          "merchant": "Uber",
+          "start_date": "2026-07-01",
+          "end_date": "2026-08-05"
+        },
+        "tool": "enrich_transactions",
+        "raw_args": {
+          "start_date": "2026-07-01",
+          "end_date": "2026-08-05",
+          "merchant": "Uber",
+          "transaction_type": "Dr",
+          "sort_by": "transaction_date",
+          "sort_order": "DESC",
+          "limit": null,
+          "is_specific_query": true
+        },
+        "arg_detail": {
+          "merchant": {
+            "exp": "Uber",
+            "act": "Uber",
+            "ok": true
+          },
+          "start_date": {
+            "exp": "2026-07-01",
+            "act": "2026-07-01",
+            "ok": true
+          },
+          "end_date": {
+            "exp": "2026-08-05",
+            "act": "2026-08-05",
+            "ok": true
+          }
+        },
+        "resp_status": "success",
+        "reached_model": true,
+        "model_ms": 6309.4,
+        "pipeline_ms": 96.4,
+        "error": null,
+        "tool_correct": true,
+        "arg_correct": true
+      },
+      {
+        "id": "inqe2e-045",
+        "query": "credit transactions from lic above 5000",
+        "complexity": "multi_filter",
+        "quick": false,
+        "note": "merchant+type+amount",
+        "expected_args": {
+          "merchant": "LIC",
+          "transaction_type": "Cr",
+          "min_amount": 5000
+        },
+        "tool": "enrich_transactions",
+        "raw_args": {
+          "merchant": "LIC",
+          "transaction_type": "Cr",
+          "min_amount": 5000,
+          "is_specific_query": true
+        },
+        "arg_detail": {
+          "merchant": {
+            "exp": "LIC",
+            "act": "LIC",
+            "ok": true
+          },
+          "transaction_type": {
+            "exp": "Cr",
+            "act": "Cr",
+            "ok": true
+          },
+          "min_amount": {
+            "exp": 5000,
+            "act": 5000,
+            "ok": true
+          }
+        },
+        "resp_status": "success",
+        "reached_model": true,
+        "model_ms": 5328.6,
+        "pipeline_ms": 84.4,
+        "error": null,
+        "tool_correct": true,
+        "arg_correct": true
+      },
+      {
+        "id": "inqe2e-046",
+        "query": "bigbasket orders above 1500 in the last 20 days",
+        "complexity": "multi_filter",
+        "quick": false,
+        "note": "merchant+amount+date",
+        "expected_args": {
+          "merchant": "BigBasket",
+          "min_amount": 1500,
+          "start_date": "2026-07-16",
+          "end_date": "2026-08-05"
+        },
+        "tool": "enrich_transactions",
+        "raw_args": {
+          "start_date": "2026-07-16",
+          "end_date": "2026-08-05",
+          "merchant": "BigBasket",
+          "min_amount": 1500,
+          "is_specific_query": true
+        },
+        "arg_detail": {
+          "merchant": {
+            "exp": "BigBasket",
+            "act": "BigBasket",
+            "ok": true
+          },
+          "min_amount": {
+            "exp": 1500,
+            "act": 1500,
+            "ok": true
+          },
+          "start_date": {
+            "exp": "2026-07-16",
+            "act": "2026-07-16",
+            "ok": true
+          },
+          "end_date": {
+            "exp": "2026-08-05",
+            "act": "2026-08-05",
+            "ok": true
+          }
+        },
+        "resp_status": "success",
+        "reached_model": true,
+        "model_ms": 2534.8,
+        "pipeline_ms": 107.6,
+        "error": null,
+        "tool_correct": true,
+        "arg_correct": true
+      },
+      {
+        "id": "inqe2e-047",
+        "query": "apollo pharmacy bills under 700",
+        "complexity": "multi_filter",
+        "quick": true,
+        "note": "merchant+amount",
+        "expected_args": {
+          "merchant": "Apollo Pharmacy",
+          "max_amount": 700
+        },
+        "tool": "enrich_transactions",
+        "raw_args": {
+          "merchant": "Apollo Pharmacy",
+          "max_amount": 700
+        },
+        "arg_detail": {
+          "merchant": {
+            "exp": "Apollo Pharmacy",
+            "act": "Apollo Pharmacy",
+            "ok": true
+          },
+          "max_amount": {
+            "exp": 700,
+            "act": 700,
+            "ok": true
+          }
+        },
+        "resp_status": "success",
+        "reached_model": true,
+        "model_ms": 1235,
+        "pipeline_ms": 133.2,
+        "error": null,
+        "tool_correct": true,
+        "arg_correct": true
+      },
+      {
+        "id": "inqe2e-048",
+        "query": "hpcl and bpcl fuel spends this month",
+        "complexity": "multi_filter",
+        "quick": false,
+        "note": "shared-scope multi-merchant + date",
+        "expected_args": {
+          "merchants": [
+            "HPCL",
+            "BPCL"
+          ],
+          "start_date": "2026-08-01",
+          "end_date": "2026-08-05"
+        },
+        "tool": "enrich_transactions",
+        "raw_args": {
+          "merchants": [
+            "HPCL",
+            "BPCL"
+          ],
+          "start_date": "2026-08-01",
+          "end_date": "2026-08-05",
+          "transaction_type": "Dr",
+          "is_specific_query": true
+        },
+        "arg_detail": {
+          "merchants": {
+            "exp": [
+              "HPCL",
+              "BPCL"
+            ],
+            "act": [
+              "HPCL",
+              "BPCL"
+            ],
+            "ok": true
+          },
+          "start_date": {
+            "exp": "2026-08-01",
+            "act": "2026-08-01",
+            "ok": true
+          },
+          "end_date": {
+            "exp": "2026-08-05",
+            "act": "2026-08-05",
+            "ok": true
+          }
+        },
+        "resp_status": "success",
+        "reached_model": true,
+        "model_ms": 16144.2,
+        "pipeline_ms": 195.6,
+        "error": null,
+        "tool_correct": true,
+        "arg_correct": true
+      },
+      {
+        "id": "inqe2e-049",
+        "query": "netflix and hotstar subscriptions above 200",
+        "complexity": "multi_filter",
+        "quick": false,
+        "note": "shared-scope multi-merchant + amount",
+        "expected_args": {
+          "merchants": [
+            "Netflix",
+            "Disney+ Hotstar"
+          ],
+          "min_amount": 200
+        },
+        "tool": "enrich_transactions",
+        "raw_args": {
+          "merchants": [
+            "Netflix",
+            "Disney+ Hotstar"
+          ],
+          "min_amount": 200,
+          "is_specific_query": true,
+          "merchant": "Netflix"
+        },
+        "arg_detail": {
+          "merchants": {
+            "exp": [
+              "Netflix",
+              "Disney+ Hotstar"
+            ],
+            "act": [
+              "Netflix",
+              "Disney+ Hotstar"
+            ],
+            "ok": true
+          },
+          "min_amount": {
+            "exp": 200,
+            "act": 200,
+            "ok": true
+          }
+        },
+        "resp_status": "success",
+        "reached_model": true,
+        "model_ms": 2200.8,
+        "pipeline_ms": 7751.5,
+        "error": null,
+        "tool_correct": true,
+        "arg_correct": true
+      },
+      {
+        "id": "inqe2e-050",
+        "query": "education spends between 500 and 20000 last month",
+        "complexity": "multi_filter",
+        "quick": false,
+        "note": "category+amount range+date, 3 filter dimensions",
+        "expected_args": {
+          "category": [
+            "Education"
+          ],
+          "min_amount": 500,
+          "max_amount": 20000,
+          "start_date": "2026-07-01",
+          "end_date": "2026-07-31"
+        },
+        "tool": "enrich_transactions",
+        "raw_args": {
+          "start_date": "2026-07-01",
+          "end_date": "2026-07-31",
+          "category": [
+            "Education"
+          ],
+          "min_amount": 500,
+          "max_amount": 20000,
+          "transaction_type": "Dr",
+          "is_specific_query": true
+        },
+        "arg_detail": {
+          "category": {
+            "exp": [
+              "Education"
+            ],
+            "act": [
+              "Education"
+            ],
+            "ok": true
+          },
+          "min_amount": {
+            "exp": 500,
+            "act": 500,
+            "ok": true
+          },
+          "max_amount": {
+            "exp": 20000,
+            "act": 20000,
+            "ok": true
+          },
+          "start_date": {
+            "exp": "2026-07-01",
+            "act": "2026-07-01",
+            "ok": true
+          },
+          "end_date": {
+            "exp": "2026-07-31",
+            "act": "2026-07-31",
+            "ok": true
+          }
+        },
+        "resp_status": "success",
+        "reached_model": true,
+        "model_ms": 4159.2,
+        "pipeline_ms": 132.9,
+        "error": null,
+        "tool_correct": true,
+        "arg_correct": true
+      },
+      {
+        "id": "inqe2e-051",
+        "query": "debit transactions above 10000 in the last 30 days",
+        "complexity": "multi_filter",
+        "quick": false,
+        "note": "type+amount+date, 3 filter dimensions",
+        "expected_args": {
+          "transaction_type": "Dr",
+          "min_amount": 10000,
+          "start_date": "2026-07-06",
+          "end_date": "2026-08-05"
+        },
+        "tool": "enrich_transactions",
+        "raw_args": {
+          "start_date": "2026-07-06",
+          "end_date": "2026-08-05",
+          "min_amount": 10000,
+          "transaction_type": "Dr",
+          "is_specific_query": true,
+          "sort_by": "transaction_date",
+          "sort_order": "DESC"
+        },
+        "arg_detail": {
+          "transaction_type": {
+            "exp": "Dr",
+            "act": "Dr",
+            "ok": true
+          },
+          "min_amount": {
+            "exp": 10000,
+            "act": 10000,
+            "ok": true
+          },
+          "start_date": {
+            "exp": "2026-07-06",
+            "act": "2026-07-06",
+            "ok": true
+          },
+          "end_date": {
+            "exp": "2026-08-05",
+            "act": "2026-08-05",
+            "ok": true
+          }
+        },
+        "resp_status": "success",
+        "reached_model": true,
+        "model_ms": 6716.7,
+        "pipeline_ms": 48.1,
+        "error": null,
+        "tool_correct": true,
+        "arg_correct": true
+      },
+      {
+        "id": "inqe2e-052",
+        "query": "flipkart above 5000 and myntra under 1500",
+        "complexity": "multi_clause_2",
+        "quick": false,
+        "note": "2 merchants, each with its own distinct amount bound",
+        "expected_args": {
+          "clauses": [
+            {
+              "merchant": "Flipkart",
+              "min_amount": 5000
+            },
+            {
+              "merchant": "Myntra",
+              "max_amount": 1500
+            }
+          ]
+        },
+        "tool": "enrich_transactions",
+        "raw_args": {
+          "clauses": [
+            {
+              "merchant": "Flipkart",
+              "start_date": null,
+              "end_date": null,
+              "min_amount": 5000,
+              "max_amount": null
+            },
+            {
+              "merchant": "Myntra",
+              "start_date": null,
+              "end_date": null,
+              "min_amount": null,
+              "max_amount": 1500
+            }
+          ],
+          "is_specific_query": true
+        },
+        "arg_detail": {
+          "clauses": {
+            "exp": [
+              {
+                "merchant": "Flipkart",
+                "min_amount": 5000
+              },
+              {
+                "merchant": "Myntra",
+                "max_amount": 1500
+              }
+            ],
+            "act": [
+              {
+                "merchant": "Flipkart",
+                "start_date": null,
+                "end_date": null,
+                "min_amount": 5000,
+                "max_amount": null
+              },
+              {
+                "merchant": "Myntra",
+                "start_date": null,
+                "end_date": null,
+                "min_amount": null,
+                "max_amount": 1500
+              }
+            ],
+            "ok": true
+          }
+        },
+        "resp_status": "success",
+        "reached_model": true,
+        "model_ms": 2602.2,
+        "pipeline_ms": 254.8,
+        "error": null,
+        "tool_correct": true,
+        "arg_correct": true
+      },
+      {
+        "id": "inqe2e-053",
+        "query": "swiggy last month and zomato this month",
+        "complexity": "multi_clause_2",
+        "quick": false,
+        "note": "2 merchants, each with its own distinct date window",
+        "expected_args": {
+          "clauses": [
+            {
+              "merchant": "Swiggy",
+              "start_date": "2026-07-01",
+              "end_date": "2026-07-31"
+            },
+            {
+              "merchant": "Zomato",
+              "start_date": "2026-08-01",
+              "end_date": "2026-08-05"
+            }
+          ]
+        },
+        "tool": "enrich_transactions",
+        "raw_args": {
+          "clauses": [
+            {
+              "merchant": "Swiggy",
+              "start_date": "2026-07-01",
+              "end_date": "2026-07-31",
+              "min_amount": null,
+              "max_amount": null
+            },
+            {
+              "merchant": "Zomato",
+              "start_date": "2026-08-01",
+              "end_date": "2026-08-05",
+              "min_amount": null,
+              "max_amount": null
+            }
+          ]
+        },
+        "arg_detail": {
+          "clauses": {
+            "exp": [
+              {
+                "merchant": "Swiggy",
+                "start_date": "2026-07-01",
+                "end_date": "2026-07-31"
+              },
+              {
+                "merchant": "Zomato",
+                "start_date": "2026-08-01",
+                "end_date": "2026-08-05"
+              }
+            ],
+            "act": [
+              {
+                "merchant": "Swiggy",
+                "start_date": "2026-07-01",
+                "end_date": "2026-07-31",
+                "min_amount": null,
+                "max_amount": null
+              },
+              {
+                "merchant": "Zomato",
+                "start_date": "2026-08-01",
+                "end_date": "2026-08-05",
+                "min_amount": null,
+                "max_amount": null
+              }
+            ],
+            "ok": true
+          }
+        },
+        "resp_status": "success",
+        "reached_model": true,
+        "model_ms": 9588.7,
+        "pipeline_ms": 350.5,
+        "error": null,
+        "tool_correct": true,
+        "arg_correct": true
+      },
+      {
+        "id": "inqe2e-054",
+        "query": "show ola rides above 300 and uber rides under 200",
+        "complexity": "multi_clause_2",
+        "quick": true,
+        "note": "2 merchants, each with its own distinct amount bound",
+        "expected_args": {
+          "clauses": [
+            {
+              "merchant": "Ola",
+              "min_amount": 300
+            },
+            {
+              "merchant": "Uber",
+              "max_amount": 200
+            }
+          ]
+        },
+        "tool": "enrich_transactions",
+        "raw_args": {
+          "clauses": [
+            {
+              "merchant": "Ola",
+              "start_date": null,
+              "end_date": null,
+              "min_amount": 300,
+              "max_amount": null
+            },
+            {
+              "merchant": "Uber",
+              "start_date": null,
+              "end_date": null,
+              "min_amount": null,
+              "max_amount": 200
+            }
+          ],
+          "is_specific_query": true,
+          "sort_by": "transaction_date",
+          "sort_order": "DESC"
+        },
+        "arg_detail": {
+          "clauses": {
+            "exp": [
+              {
+                "merchant": "Ola",
+                "min_amount": 300
+              },
+              {
+                "merchant": "Uber",
+                "max_amount": 200
+              }
+            ],
+            "act": [
+              {
+                "merchant": "Ola",
+                "start_date": null,
+                "end_date": null,
+                "min_amount": 300,
+                "max_amount": null
+              },
+              {
+                "merchant": "Uber",
+                "start_date": null,
+                "end_date": null,
+                "min_amount": null,
+                "max_amount": 200
+              }
+            ],
+            "ok": true
+          }
+        },
+        "resp_status": "success",
+        "reached_model": true,
+        "model_ms": 11548.7,
+        "pipeline_ms": 258.1,
+        "error": null,
+        "tool_correct": true,
+        "arg_correct": true
+      },
+      {
+        "id": "inqe2e-055",
+        "query": "amazon india orders from june 2025 and flipkart orders above 4000",
+        "complexity": "multi_clause_2",
+        "quick": false,
+        "note": "one clause scoped by absolute month date, the other by amount",
+        "expected_args": {
+          "clauses": [
+            {
+              "merchant": "Amazon India",
+              "start_date": "2025-06-01",
+              "end_date": "2025-06-30"
+            },
+            {
+              "merchant": "Flipkart",
+              "min_amount": 4000
+            }
+          ]
+        },
+        "tool": "enrich_transactions",
+        "raw_args": {
+          "clauses": [
+            {
+              "merchant": "Amazon India",
+              "start_date": "2025-06-01",
+              "end_date": "2025-06-30",
+              "min_amount": null,
+              "max_amount": null
+            },
+            {
+              "merchant": "Flipkart",
+              "start_date": null,
+              "end_date": null,
+              "min_amount": 4000,
+              "max_amount": null
+            }
+          ]
+        },
+        "arg_detail": {
+          "clauses": {
+            "exp": [
+              {
+                "merchant": "Amazon India",
+                "start_date": "2025-06-01",
+                "end_date": "2025-06-30"
+              },
+              {
+                "merchant": "Flipkart",
+                "min_amount": 4000
+              }
+            ],
+            "act": [
+              {
+                "merchant": "Amazon India",
+                "start_date": "2025-06-01",
+                "end_date": "2025-06-30",
+                "min_amount": null,
+                "max_amount": null
+              },
+              {
+                "merchant": "Flipkart",
+                "start_date": null,
+                "end_date": null,
+                "min_amount": 4000,
+                "max_amount": null
+              }
+            ],
+            "ok": true
+          }
+        },
+        "resp_status": "success",
+        "reached_model": true,
+        "model_ms": 8368.5,
+        "pipeline_ms": 199.5,
+        "error": null,
+        "tool_correct": true,
+        "arg_correct": true
+      },
+      {
+        "id": "inqe2e-056",
+        "query": "zepto below 400 in the last 15 days and blinkit above 600 last month",
+        "complexity": "multi_clause_2",
+        "quick": false,
+        "note": "both clauses carry their own combined date+amount scope",
+        "expected_args": {
+          "clauses": [
+            {
+              "merchant": "Zepto",
+              "max_amount": 400,
+              "start_date": "2026-07-21",
+              "end_date": "2026-08-05"
+            },
+            {
+              "merchant": "Blinkit",
+              "min_amount": 600,
+              "start_date": "2026-07-01",
+              "end_date": "2026-07-31"
+            }
+          ]
+        },
+        "tool": "enrich_transactions",
+        "raw_args": {
+          "clauses": [
+            {
+              "merchant": "Zepto",
+              "start_date": "2026-07-21",
+              "end_date": "2026-08-05",
+              "min_amount": null,
+              "max_amount": 400
+            },
+            {
+              "merchant": "Blinkit",
+              "start_date": "2026-07-01",
+              "end_date": "2026-07-31",
+              "min_amount": 600,
+              "max_amount": null
+            }
+          ]
+        },
+        "arg_detail": {
+          "clauses": {
+            "exp": [
+              {
+                "merchant": "Zepto",
+                "max_amount": 400,
+                "start_date": "2026-07-21",
+                "end_date": "2026-08-05"
+              },
+              {
+                "merchant": "Blinkit",
+                "min_amount": 600,
+                "start_date": "2026-07-01",
+                "end_date": "2026-07-31"
+              }
+            ],
+            "act": [
+              {
+                "merchant": "Zepto",
+                "start_date": "2026-07-21",
+                "end_date": "2026-08-05",
+                "min_amount": null,
+                "max_amount": 400
+              },
+              {
+                "merchant": "Blinkit",
+                "start_date": "2026-07-01",
+                "end_date": "2026-07-31",
+                "min_amount": 600,
+                "max_amount": null
+              }
+            ],
+            "ok": true
+          }
+        },
+        "resp_status": "success",
+        "reached_model": true,
+        "model_ms": 15242.1,
+        "pipeline_ms": 269.2,
+        "error": null,
+        "tool_correct": true,
+        "arg_correct": true
+      },
+      {
+        "id": "inqe2e-057",
+        "query": "what did i spend at starbucks yesterday and at kfc last week?",
+        "complexity": "multi_clause_2",
+        "quick": false,
+        "note": "2 merchants, each with its own distinct date window, question form",
+        "expected_args": {
+          "clauses": [
+            {
+              "merchant": "Starbucks",
+              "start_date": "2026-08-04",
+              "end_date": "2026-08-04"
+            },
+            {
+              "merchant": "KFC",
+              "start_date": "2026-07-29",
+              "end_date": "2026-08-05"
+            }
+          ]
+        },
+        "tool": "enrich_transactions",
+        "raw_args": {
+          "clauses": [
+            {
+              "merchant": "Starbucks",
+              "start_date": "2026-08-04",
+              "end_date": "2026-08-04",
+              "min_amount": null,
+              "max_amount": null
+            },
+            {
+              "merchant": "KFC",
+              "start_date": "2026-07-29",
+              "end_date": "2026-08-04",
+              "min_amount": null,
+              "max_amount": null
+            }
+          ],
+          "transaction_type": "Dr",
+          "is_specific_query": false
+        },
+        "arg_detail": {
+          "clauses": {
+            "exp": [
+              {
+                "merchant": "Starbucks",
+                "start_date": "2026-08-04",
+                "end_date": "2026-08-04"
+              },
+              {
+                "merchant": "KFC",
+                "start_date": "2026-07-29",
+                "end_date": "2026-08-05"
+              }
+            ],
+            "act": [
+              {
+                "merchant": "Starbucks",
+                "start_date": "2026-08-04",
+                "end_date": "2026-08-04",
+                "min_amount": null,
+                "max_amount": null
+              },
+              {
+                "merchant": "KFC",
+                "start_date": "2026-07-29",
+                "end_date": "2026-08-04",
+                "min_amount": null,
+                "max_amount": null
+              }
+            ],
+            "ok": false
+          }
+        },
+        "resp_status": "success",
+        "reached_model": true,
+        "model_ms": 13954.5,
+        "pipeline_ms": 60.6,
+        "error": null,
+        "tool_correct": true,
+        "arg_correct": false
+      },
+      {
+        "id": "inqe2e-058",
+        "query": "netflix under 500 and disney hotstar above 300",
+        "complexity": "multi_clause_2",
+        "quick": true,
+        "note": "2 merchants, each with its own distinct amount bound",
+        "expected_args": {
+          "clauses": [
+            {
+              "merchant": "Netflix",
+              "max_amount": 500
+            },
+            {
+              "merchant": "Disney+ Hotstar",
+              "min_amount": 300
+            }
+          ]
+        },
+        "tool": "enrich_transactions",
+        "raw_args": {
+          "clauses": [
+            {
+              "merchant": "Netflix",
+              "start_date": null,
+              "end_date": null,
+              "min_amount": null,
+              "max_amount": 500
+            },
+            {
+              "merchant": "Disney+ Hotstar",
+              "start_date": null,
+              "end_date": null,
+              "min_amount": 300,
+              "max_amount": null
+            }
+          ]
+        },
+        "arg_detail": {
+          "clauses": {
+            "exp": [
+              {
+                "merchant": "Netflix",
+                "max_amount": 500
+              },
+              {
+                "merchant": "Disney+ Hotstar",
+                "min_amount": 300
+              }
+            ],
+            "act": [
+              {
+                "merchant": "Netflix",
+                "start_date": null,
+                "end_date": null,
+                "min_amount": null,
+                "max_amount": 500
+              },
+              {
+                "merchant": "Disney+ Hotstar",
+                "start_date": null,
+                "end_date": null,
+                "min_amount": 300,
+                "max_amount": null
+              }
+            ],
+            "ok": true
+          }
+        },
+        "resp_status": "success",
+        "reached_model": true,
+        "model_ms": 9848.4,
+        "pipeline_ms": 49.2,
+        "error": null,
+        "tool_correct": true,
+        "arg_correct": true
+      },
+      {
+        "id": "inqe2e-059",
+        "query": "makemytrip bookings from april 2025 and yatra bookings above 8000",
+        "complexity": "multi_clause_2",
+        "quick": false,
+        "note": "one clause scoped by absolute month date, the other by amount",
+        "expected_args": {
+          "clauses": [
+            {
+              "merchant": "MakeMyTrip",
+              "start_date": "2025-04-01",
+              "end_date": "2025-04-30"
+            },
+            {
+              "merchant": "Yatra",
+              "min_amount": 8000
+            }
+          ]
+        },
+        "tool": "enrich_transactions",
+        "raw_args": {
+          "clauses": [
+            {
+              "merchant": "MakeMyTrip",
+              "start_date": "2025-04-01",
+              "end_date": "2025-04-30",
+              "min_amount": null,
+              "max_amount": null
+            },
+            {
+              "merchant": "Yatra",
+              "start_date": null,
+              "end_date": null,
+              "min_amount": 8000,
+              "max_amount": null
+            }
+          ],
+          "is_specific_query": true
+        },
+        "arg_detail": {
+          "clauses": {
+            "exp": [
+              {
+                "merchant": "MakeMyTrip",
+                "start_date": "2025-04-01",
+                "end_date": "2025-04-30"
+              },
+              {
+                "merchant": "Yatra",
+                "min_amount": 8000
+              }
+            ],
+            "act": [
+              {
+                "merchant": "MakeMyTrip",
+                "start_date": "2025-04-01",
+                "end_date": "2025-04-30",
+                "min_amount": null,
+                "max_amount": null
+              },
+              {
+                "merchant": "Yatra",
+                "start_date": null,
+                "end_date": null,
+                "min_amount": 8000,
+                "max_amount": null
+              }
+            ],
+            "ok": true
+          }
+        },
+        "resp_status": "success",
+        "reached_model": true,
+        "model_ms": 12377.4,
+        "pipeline_ms": 68,
+        "error": null,
+        "tool_correct": true,
+        "arg_correct": true
+      },
+      {
+        "id": "inqe2e-060",
+        "query": "croma purchase above 10000 and reliance digital below 5000",
+        "complexity": "multi_clause_2",
+        "quick": false,
+        "note": "2 merchants, each with its own distinct amount bound",
+        "expected_args": {
+          "clauses": [
+            {
+              "merchant": "Croma",
+              "min_amount": 10000
+            },
+            {
+              "merchant": "Reliance Digital",
+              "max_amount": 5000
+            }
+          ]
+        },
+        "tool": "enrich_transactions",
+        "raw_args": {
+          "clauses": [
+            {
+              "merchant": "Croma",
+              "start_date": null,
+              "end_date": null,
+              "min_amount": 10000,
+              "max_amount": null
+            },
+            {
+              "merchant": "Reliance Digital",
+              "start_date": null,
+              "end_date": null,
+              "min_amount": null,
+              "max_amount": 5000
+            }
+          ],
+          "transaction_type": "Dr"
+        },
+        "arg_detail": {
+          "clauses": {
+            "exp": [
+              {
+                "merchant": "Croma",
+                "min_amount": 10000
+              },
+              {
+                "merchant": "Reliance Digital",
+                "max_amount": 5000
+              }
+            ],
+            "act": [
+              {
+                "merchant": "Croma",
+                "start_date": null,
+                "end_date": null,
+                "min_amount": 10000,
+                "max_amount": null
+              },
+              {
+                "merchant": "Reliance Digital",
+                "start_date": null,
+                "end_date": null,
+                "min_amount": null,
+                "max_amount": 5000
+              }
+            ],
+            "ok": true
+          }
+        },
+        "resp_status": "success",
+        "reached_model": true,
+        "model_ms": 5565.2,
+        "pipeline_ms": 66.1,
+        "error": null,
+        "tool_correct": true,
+        "arg_correct": true
+      },
+      {
+        "id": "inqe2e-061",
+        "query": "dmart bill under 2000 this month and bigbasket bill above 1000 last month",
+        "complexity": "multi_clause_2",
+        "quick": false,
+        "note": "both clauses carry their own combined date+amount scope",
+        "expected_args": {
+          "clauses": [
+            {
+              "merchant": "DMart",
+              "max_amount": 2000,
+              "start_date": "2026-08-01",
+              "end_date": "2026-08-05"
+            },
+            {
+              "merchant": "BigBasket",
+              "min_amount": 1000,
+              "start_date": "2026-07-01",
+              "end_date": "2026-07-31"
+            }
+          ]
+        },
+        "tool": "enrich_transactions",
+        "raw_args": {
+          "clauses": [
+            {
+              "merchant": "DMart",
+              "start_date": "2026-08-01",
+              "end_date": "2026-08-05",
+              "min_amount": null,
+              "max_amount": 2000
+            },
+            {
+              "merchant": "BigBasket",
+              "start_date": "2026-07-01",
+              "end_date": "2026-07-31",
+              "min_amount": 1000,
+              "max_amount": null
+            }
+          ],
+          "merchant": "DMart",
+          "merchants": [
+            "DMart",
+            "BigBasket"
+          ],
+          "min_amount": 1000,
+          "max_amount": 2000
+        },
+        "arg_detail": {
+          "clauses": {
+            "exp": [
+              {
+                "merchant": "DMart",
+                "max_amount": 2000,
+                "start_date": "2026-08-01",
+                "end_date": "2026-08-05"
+              },
+              {
+                "merchant": "BigBasket",
+                "min_amount": 1000,
+                "start_date": "2026-07-01",
+                "end_date": "2026-07-31"
+              }
+            ],
+            "act": [
+              {
+                "merchant": "DMart",
+                "start_date": "2026-08-01",
+                "end_date": "2026-08-05",
+                "min_amount": null,
+                "max_amount": 2000
+              },
+              {
+                "merchant": "BigBasket",
+                "start_date": "2026-07-01",
+                "end_date": "2026-07-31",
+                "min_amount": 1000,
+                "max_amount": null
+              }
+            ],
+            "ok": true
+          }
+        },
+        "resp_status": "success",
+        "reached_model": true,
+        "model_ms": 24484.6,
+        "pipeline_ms": 36770.4,
+        "error": null,
+        "tool_correct": true,
+        "arg_correct": true
+      },
+      {
+        "id": "inqe2e-062",
+        "query": "myntra spends abov 2000 and zara spends below 3000",
+        "complexity": "multi_clause_2",
+        "quick": false,
+        "note": "2 merchants, each own amount bound, typo 'abov' for 'above'",
+        "expected_args": {
+          "clauses": [
+            {
+              "merchant": "Myntra",
+              "min_amount": 2000
+            },
+            {
+              "merchant": "Zara",
+              "max_amount": 3000
+            }
+          ]
+        },
+        "tool": "enrich_transactions",
+        "raw_args": {
+          "clauses": [
+            {
+              "merchant": "Myntra",
+              "start_date": "2000-01-01",
+              "end_date": "2000-12-31",
+              "min_amount": null,
+              "max_amount": null
+            },
+            {
+              "merchant": "Zara",
+              "start_date": null,
+              "end_date": null,
+              "min_amount": null,
+              "max_amount": 3000
+            }
+          ],
+          "transaction_type": "Dr",
+          "is_specific_query": true
+        },
+        "arg_detail": {
+          "clauses": {
+            "exp": [
+              {
+                "merchant": "Myntra",
+                "min_amount": 2000
+              },
+              {
+                "merchant": "Zara",
+                "max_amount": 3000
+              }
+            ],
+            "act": [
+              {
+                "merchant": "Myntra",
+                "start_date": "2000-01-01",
+                "end_date": "2000-12-31",
+                "min_amount": null,
+                "max_amount": null
+              },
+              {
+                "merchant": "Zara",
+                "start_date": null,
+                "end_date": null,
+                "min_amount": null,
+                "max_amount": 3000
+              }
+            ],
+            "ok": false
+          }
+        },
+        "resp_status": "success",
+        "reached_model": true,
+        "model_ms": 3897.9,
+        "pipeline_ms": 64.6,
+        "error": null,
+        "tool_correct": true,
+        "arg_correct": false
+      },
+      {
+        "id": "inqe2e-063",
+        "query": "practo appointment in the last 10 days and apollo hospitals bill above 5000",
+        "complexity": "multi_clause_2",
+        "quick": false,
+        "note": "one clause scoped by relative date, the other by amount",
+        "expected_args": {
+          "clauses": [
+            {
+              "merchant": "Practo",
+              "start_date": "2026-07-26",
+              "end_date": "2026-08-05"
+            },
+            {
+              "merchant": "Apollo Hospitals",
+              "min_amount": 5000
+            }
+          ]
+        },
+        "tool": "enrich_transactions",
+        "raw_args": {
+          "clauses": [
+            {
+              "merchant": "Practo",
+              "start_date": "2026-07-26",
+              "end_date": "2026-08-05",
+              "min_amount": null,
+              "max_amount": null
+            },
+            {
+              "merchant": "Apollo Hospitals",
+              "start_date": null,
+              "end_date": null,
+              "min_amount": 5000,
+              "max_amount": null
+            }
+          ],
+          "is_specific_query": true,
+          "sort_by": "transaction_date",
+          "sort_order": "DESC"
+        },
+        "arg_detail": {
+          "clauses": {
+            "exp": [
+              {
+                "merchant": "Practo",
+                "start_date": "2026-07-26",
+                "end_date": "2026-08-05"
+              },
+              {
+                "merchant": "Apollo Hospitals",
+                "min_amount": 5000
+              }
+            ],
+            "act": [
+              {
+                "merchant": "Practo",
+                "start_date": "2026-07-26",
+                "end_date": "2026-08-05",
+                "min_amount": null,
+                "max_amount": null
+              },
+              {
+                "merchant": "Apollo Hospitals",
+                "start_date": null,
+                "end_date": null,
+                "min_amount": 5000,
+                "max_amount": null
+              }
+            ],
+            "ok": true
+          }
+        },
+        "resp_status": "success",
+        "reached_model": true,
+        "model_ms": 10103.2,
+        "pipeline_ms": 70.2,
+        "error": null,
+        "tool_correct": true,
+        "arg_correct": true
+      },
+      {
+        "id": "inqe2e-064",
+        "query": "rapido rides in may 2025 and namma yatri rides above 250",
+        "complexity": "multi_clause_2",
+        "quick": false,
+        "note": "one clause scoped by absolute month date, the other by amount",
+        "expected_args": {
+          "clauses": [
+            {
+              "merchant": "Rapido",
+              "start_date": "2025-05-01",
+              "end_date": "2025-05-31"
+            },
+            {
+              "merchant": "Namma Yatri",
+              "min_amount": 250
+            }
+          ]
+        },
+        "tool": "enrich_transactions",
+        "raw_args": {
+          "clauses": [
+            {
+              "merchant": "Rapido",
+              "start_date": "2025-05-01",
+              "end_date": "2025-05-31",
+              "min_amount": null,
+              "max_amount": null
+            },
+            {
+              "merchant": "Namma Yatri",
+              "start_date": null,
+              "end_date": null,
+              "min_amount": 250,
+              "max_amount": null
+            }
+          ],
+          "is_specific_query": true
+        },
+        "arg_detail": {
+          "clauses": {
+            "exp": [
+              {
+                "merchant": "Rapido",
+                "start_date": "2025-05-01",
+                "end_date": "2025-05-31"
+              },
+              {
+                "merchant": "Namma Yatri",
+                "min_amount": 250
+              }
+            ],
+            "act": [
+              {
+                "merchant": "Rapido",
+                "start_date": "2025-05-01",
+                "end_date": "2025-05-31",
+                "min_amount": null,
+                "max_amount": null
+              },
+              {
+                "merchant": "Namma Yatri",
+                "start_date": null,
+                "end_date": null,
+                "min_amount": 250,
+                "max_amount": null
+              }
+            ],
+            "ok": true
+          }
+        },
+        "resp_status": "success",
+        "reached_model": true,
+        "model_ms": 11294.5,
+        "pipeline_ms": 85.6,
+        "error": null,
+        "tool_correct": true,
+        "arg_correct": true
+      },
+      {
+        "id": "inqe2e-065",
+        "query": "coursera payment above 1000 and udemy payment under 800",
+        "complexity": "multi_clause_2",
+        "quick": false,
+        "note": "2 merchants, each with its own distinct amount bound",
+        "expected_args": {
+          "clauses": [
+            {
+              "merchant": "Coursera",
+              "min_amount": 1000
+            },
+            {
+              "merchant": "Udemy",
+              "max_amount": 800
+            }
+          ]
+        },
+        "tool": "enrich_transactions",
+        "raw_args": {
+          "clauses": [
+            {
+              "merchant": "Coursera",
+              "start_date": null,
+              "end_date": null,
+              "min_amount": 1000,
+              "max_amount": null
+            },
+            {
+              "merchant": "Udemy",
+              "start_date": null,
+              "end_date": null,
+              "min_amount": null,
+              "max_amount": 800
+            }
+          ]
+        },
+        "arg_detail": {
+          "clauses": {
+            "exp": [
+              {
+                "merchant": "Coursera",
+                "min_amount": 1000
+              },
+              {
+                "merchant": "Udemy",
+                "max_amount": 800
+              }
+            ],
+            "act": [
+              {
+                "merchant": "Coursera",
+                "start_date": null,
+                "end_date": null,
+                "min_amount": 1000,
+                "max_amount": null
+              },
+              {
+                "merchant": "Udemy",
+                "start_date": null,
+                "end_date": null,
+                "min_amount": null,
+                "max_amount": 800
+              }
+            ],
+            "ok": true
+          }
+        },
+        "resp_status": "success",
+        "reached_model": true,
+        "model_ms": 2766.2,
+        "pipeline_ms": 74.1,
+        "error": null,
+        "tool_correct": true,
+        "arg_correct": true
+      },
+      {
+        "id": "inqe2e-066",
+        "query": "can you show me taj hotels bookings from march 2025 and easemytrip bookings above 6000?",
+        "complexity": "multi_clause_2",
+        "quick": false,
+        "note": "one clause scoped by absolute month date, the other by amount, question form",
+        "expected_args": {
+          "clauses": [
+            {
+              "merchant": "Taj Hotels",
+              "start_date": "2025-03-01",
+              "end_date": "2025-03-31"
+            },
+            {
+              "merchant": "EaseMyTrip",
+              "min_amount": 6000
+            }
+          ]
+        },
+        "tool": "enrich_transactions",
+        "raw_args": {
+          "clauses": [
+            {
+              "merchant": "Taj Hotels",
+              "start_date": "2025-03-01",
+              "end_date": "2025-03-31",
+              "min_amount": null,
+              "max_amount": null
+            },
+            {
+              "merchant": "EaseMyTrip",
+              "start_date": null,
+              "end_date": null,
+              "min_amount": 6000,
+              "max_amount": null
+            }
+          ],
+          "is_specific_query": true
+        },
+        "arg_detail": {
+          "clauses": {
+            "exp": [
+              {
+                "merchant": "Taj Hotels",
+                "start_date": "2025-03-01",
+                "end_date": "2025-03-31"
+              },
+              {
+                "merchant": "EaseMyTrip",
+                "min_amount": 6000
+              }
+            ],
+            "act": [
+              {
+                "merchant": "Taj Hotels",
+                "start_date": "2025-03-01",
+                "end_date": "2025-03-31",
+                "min_amount": null,
+                "max_amount": null
+              },
+              {
+                "merchant": "EaseMyTrip",
+                "start_date": null,
+                "end_date": null,
+                "min_amount": 6000,
+                "max_amount": null
+              }
+            ],
+            "ok": true
+          }
+        },
+        "resp_status": "success",
+        "reached_model": true,
+        "model_ms": 5622.8,
+        "pipeline_ms": 90.8,
+        "error": null,
+        "tool_correct": true,
+        "arg_correct": true
+      },
+      {
+        "id": "inqe2e-067",
+        "query": "swiggy above 500 last week, zomato under 300 this month, and dominos above 200 yesterday",
+        "complexity": "multi_clause_3",
+        "quick": false,
+        "note": "3 merchants, each with its own independent amount+date scope",
+        "expected_args": {
+          "clauses": [
+            {
+              "merchant": "Swiggy",
+              "min_amount": 500,
+              "start_date": "2026-07-29",
+              "end_date": "2026-08-04"
+            },
+            {
+              "merchant": "Zomato",
+              "max_amount": 300,
+              "start_date": "2026-08-01",
+              "end_date": "2026-08-05"
+            },
+            {
+              "merchant": "Domino's",
+              "min_amount": 200,
+              "start_date": "2026-08-04",
+              "end_date": "2026-08-04"
+            }
+          ]
+        },
+        "tool": null,
+        "raw_args": {},
+        "arg_detail": {},
+        "resp_status": null,
+        "reached_model": false,
+        "model_ms": null,
+        "pipeline_ms": 2250.8,
+        "error": null,
+        "short_circuit_message": "Minimum amount cannot exceed maximum amount.",
+        "tool_correct": false,
+        "arg_correct": false
+      },
+      {
+        "id": "inqe2e-068",
+        "query": "flipkart under 3000, amazon above 5000, and myntra between 500 and 2000",
+        "complexity": "multi_clause_3",
+        "quick": true,
+        "note": "3 merchants, each with its own independent amount scope (one is a full range)",
+        "expected_args": {
+          "clauses": [
+            {
+              "merchant": "Flipkart",
+              "max_amount": 3000
+            },
+            {
+              "merchant": "Amazon India",
+              "min_amount": 5000
+            },
+            {
+              "merchant": "Myntra",
+              "min_amount": 500,
+              "max_amount": 2000
+            }
+          ]
+        },
+        "tool": "enrich_transactions",
+        "raw_args": {
+          "clauses": [
+            {
+              "merchant": "Flipkart",
+              "start_date": null,
+              "end_date": null,
+              "min_amount": null,
+              "max_amount": 3000
+            },
+            {
+              "merchant": "Amazon India",
+              "start_date": null,
+              "end_date": null,
+              "min_amount": 5000,
+              "max_amount": null
+            },
+            {
+              "merchant": "Myntra",
+              "start_date": null,
+              "end_date": null,
+              "min_amount": 500,
+              "max_amount": 2000
+            }
+          ],
+          "is_specific_query": true
+        },
+        "arg_detail": {
+          "clauses": {
+            "exp": [
+              {
+                "merchant": "Flipkart",
+                "max_amount": 3000
+              },
+              {
+                "merchant": "Amazon India",
+                "min_amount": 5000
+              },
+              {
+                "merchant": "Myntra",
+                "min_amount": 500,
+                "max_amount": 2000
+              }
+            ],
+            "act": [
+              {
+                "merchant": "Flipkart",
+                "start_date": null,
+                "end_date": null,
+                "min_amount": null,
+                "max_amount": 3000
+              },
+              {
+                "merchant": "Amazon India",
+                "start_date": null,
+                "end_date": null,
+                "min_amount": 5000,
+                "max_amount": null
+              },
+              {
+                "merchant": "Myntra",
+                "start_date": null,
+                "end_date": null,
+                "min_amount": 500,
+                "max_amount": 2000
+              }
+            ],
+            "ok": true
+          }
+        },
+        "resp_status": "success",
+        "reached_model": true,
+        "model_ms": 10430.2,
+        "pipeline_ms": 82.3,
+        "error": null,
+        "tool_correct": true,
+        "arg_correct": true
+      },
+      {
+        "id": "inqe2e-069",
+        "query": "ola rides last month, uber rides this month, and rapido rides in the last 10 days",
+        "complexity": "multi_clause_3",
+        "quick": false,
+        "note": "3 merchants, each with its own independent date scope",
+        "expected_args": {
+          "clauses": [
+            {
+              "merchant": "Ola",
+              "start_date": "2026-07-01",
+              "end_date": "2026-07-31"
+            },
+            {
+              "merchant": "Uber",
+              "start_date": "2026-08-01",
+              "end_date": "2026-08-05"
+            },
+            {
+              "merchant": "Rapido",
+              "start_date": "2026-07-26",
+              "end_date": "2026-08-05"
+            }
+          ]
+        },
+        "tool": null,
+        "raw_args": {},
+        "arg_detail": {},
+        "resp_status": null,
+        "reached_model": true,
+        "model_ms": 27237.2,
+        "pipeline_ms": 69178.3,
+        "error": null,
+        "tool_correct": false,
+        "arg_correct": false
+      },
+      {
+        "id": "inqe2e-070",
+        "query": "starbucks above 300, kfc under 500, and mcdonalds above 250 - what did i spend?",
+        "complexity": "multi_clause_3",
+        "quick": false,
+        "note": "3 merchants, each with its own independent amount scope, question tail",
+        "expected_args": {
+          "clauses": [
+            {
+              "merchant": "Starbucks",
+              "min_amount": 300
+            },
+            {
+              "merchant": "KFC",
+              "max_amount": 500
+            },
+            {
+              "merchant": "McDonald's",
+              "min_amount": 250
+            }
+          ]
+        },
+        "tool": null,
+        "raw_args": {},
+        "arg_detail": {},
+        "resp_status": null,
+        "reached_model": false,
+        "model_ms": null,
+        "pipeline_ms": 104.4,
+        "error": null,
+        "short_circuit_message": "Minimum amount cannot exceed maximum amount.",
+        "tool_correct": false,
+        "arg_correct": false
+      },
+      {
+        "id": "inqe2e-071",
+        "query": "netflix from jan 2026, hotstar from feb 2026, and udemy above 1000",
+        "complexity": "multi_clause_3",
+        "quick": false,
+        "note": "two clauses scoped by distinct absolute months, third scoped by amount",
+        "expected_args": {
+          "clauses": [
+            {
+              "merchant": "Netflix",
+              "start_date": "2026-01-01",
+              "end_date": "2026-01-31"
+            },
+            {
+              "merchant": "Disney+ Hotstar",
+              "start_date": "2026-02-01",
+              "end_date": "2026-02-28"
+            },
+            {
+              "merchant": "Udemy",
+              "min_amount": 1000
+            }
+          ]
+        },
+        "tool": "enrich_transactions",
+        "raw_args": {
+          "merchants": [
+            "Netflix",
+            "Disney+ Hotstar",
+            "Udemy"
+          ],
+          "clauses": [
+            {
+              "merchant": "Netflix",
+              "start_date": "2026-01-01",
+              "end_date": "2026-01-31",
+              "min_amount": null,
+              "max_amount": null
+            },
+            {
+              "merchant": "Disney+ Hotstar",
+              "start_date": "2026-02-01",
+              "end_date": "2026-02-28",
+              "min_amount": null,
+              "max_amount": null
+            },
+            {
+              "merchant": "Udemy",
+              "start_date": null,
+              "end_date": null,
+              "min_amount": 1000,
+              "max_amount": null
+            }
+          ],
+          "is_specific_query": true,
+          "merchant": "Netflix",
+          "min_amount": 1000
+        },
+        "arg_detail": {
+          "clauses": {
+            "exp": [
+              {
+                "merchant": "Netflix",
+                "start_date": "2026-01-01",
+                "end_date": "2026-01-31"
+              },
+              {
+                "merchant": "Disney+ Hotstar",
+                "start_date": "2026-02-01",
+                "end_date": "2026-02-28"
+              },
+              {
+                "merchant": "Udemy",
+                "min_amount": 1000
+              }
+            ],
+            "act": [
+              {
+                "merchant": "Netflix",
+                "start_date": "2026-01-01",
+                "end_date": "2026-01-31",
+                "min_amount": null,
+                "max_amount": null
+              },
+              {
+                "merchant": "Disney+ Hotstar",
+                "start_date": "2026-02-01",
+                "end_date": "2026-02-28",
+                "min_amount": null,
+                "max_amount": null
+              },
+              {
+                "merchant": "Udemy",
+                "start_date": null,
+                "end_date": null,
+                "min_amount": 1000,
+                "max_amount": null
+              }
+            ],
+            "ok": true
+          }
+        },
+        "resp_status": "success",
+        "reached_model": true,
+        "model_ms": 3662.6,
+        "pipeline_ms": 1836.4,
+        "error": null,
+        "tool_correct": true,
+        "arg_correct": true
+      },
+      {
+        "id": "inqe2e-072",
+        "query": "croma purchases above 8000, reliance digital under 4000, and tata cliq between 1000 and 6000",
+        "complexity": "multi_clause_3",
+        "quick": false,
+        "note": "3 merchants, each with its own independent amount scope",
+        "expected_args": {
+          "clauses": [
+            {
+              "merchant": "Croma",
+              "min_amount": 8000
+            },
+            {
+              "merchant": "Reliance Digital",
+              "max_amount": 4000
+            },
+            {
+              "merchant": "Tata CLiQ",
+              "min_amount": 1000,
+              "max_amount": 6000
+            }
+          ]
+        },
+        "tool": "enrich_transactions",
+        "raw_args": {
+          "clauses": [
+            {
+              "merchant": "Croma",
+              "start_date": null,
+              "end_date": null,
+              "min_amount": 8000,
+              "max_amount": null
+            },
+            {
+              "merchant": "Reliance Digital",
+              "start_date": null,
+              "end_date": null,
+              "min_amount": null,
+              "max_amount": 4000
+            },
+            {
+              "merchant": "Tata CLiQ",
+              "start_date": null,
+              "end_date": null,
+              "min_amount": 1000,
+              "max_amount": 6000
+            }
+          ],
+          "is_specific_query": true,
+          "sort_by": "transaction_date",
+          "sort_order": "DESC",
+          "transaction_type": "Dr"
+        },
+        "arg_detail": {
+          "clauses": {
+            "exp": [
+              {
+                "merchant": "Croma",
+                "min_amount": 8000
+              },
+              {
+                "merchant": "Reliance Digital",
+                "max_amount": 4000
+              },
+              {
+                "merchant": "Tata CLiQ",
+                "min_amount": 1000,
+                "max_amount": 6000
+              }
+            ],
+            "act": [
+              {
+                "merchant": "Croma",
+                "start_date": null,
+                "end_date": null,
+                "min_amount": 8000,
+                "max_amount": null
+              },
+              {
+                "merchant": "Reliance Digital",
+                "start_date": null,
+                "end_date": null,
+                "min_amount": null,
+                "max_amount": 4000
+              },
+              {
+                "merchant": "Tata CLiQ",
+                "start_date": null,
+                "end_date": null,
+                "min_amount": 1000,
+                "max_amount": 6000
+              }
+            ],
+            "ok": true
+          }
+        },
+        "resp_status": "success",
+        "reached_model": true,
+        "model_ms": 6071.4,
+        "pipeline_ms": 100.3,
+        "error": null,
+        "tool_correct": true,
+        "arg_correct": true
+      },
+      {
+        "id": "inqe2e-073",
+        "query": "apollo pharmacy bills last month, medplus bills this month, and practo above 500",
+        "complexity": "multi_clause_3",
+        "quick": false,
+        "note": "two clauses scoped by distinct relative date windows, third scoped by amount",
+        "expected_args": {
+          "clauses": [
+            {
+              "merchant": "Apollo Pharmacy",
+              "start_date": "2026-07-01",
+              "end_date": "2026-07-31"
+            },
+            {
+              "merchant": "MedPlus",
+              "start_date": "2026-08-01",
+              "end_date": "2026-08-05"
+            },
+            {
+              "merchant": "Practo",
+              "min_amount": 500
+            }
+          ]
+        },
+        "tool": "enrich_transactions",
+        "raw_args": {
+          "clauses": [
+            {
+              "merchant": "Apollo Pharmacy",
+              "start_date": "2026-07-01",
+              "end_date": "2026-07-31",
+              "min_amount": null,
+              "max_amount": null
+            },
+            {
+              "merchant": "MedPlus",
+              "start_date": "2026-08-01",
+              "end_date": "2026-08-05",
+              "min_amount": null,
+              "max_amount": null
+            },
+            {
+              "merchant": "Practo",
+              "start_date": null,
+              "end_date": null,
+              "min_amount": 500,
+              "max_amount": null
+            }
+          ],
+          "is_specific_query": true,
+          "merchant": "Apollo Pharmacy",
+          "min_amount": 500
+        },
+        "arg_detail": {
+          "clauses": {
+            "exp": [
+              {
+                "merchant": "Apollo Pharmacy",
+                "start_date": "2026-07-01",
+                "end_date": "2026-07-31"
+              },
+              {
+                "merchant": "MedPlus",
+                "start_date": "2026-08-01",
+                "end_date": "2026-08-05"
+              },
+              {
+                "merchant": "Practo",
+                "min_amount": 500
+              }
+            ],
+            "act": [
+              {
+                "merchant": "Apollo Pharmacy",
+                "start_date": "2026-07-01",
+                "end_date": "2026-07-31",
+                "min_amount": null,
+                "max_amount": null
+              },
+              {
+                "merchant": "MedPlus",
+                "start_date": "2026-08-01",
+                "end_date": "2026-08-05",
+                "min_amount": null,
+                "max_amount": null
+              },
+              {
+                "merchant": "Practo",
+                "start_date": null,
+                "end_date": null,
+                "min_amount": 500,
+                "max_amount": null
+              }
+            ],
+            "ok": true
+          }
+        },
+        "resp_status": "success",
+        "reached_model": true,
+        "model_ms": 3234.8,
+        "pipeline_ms": 107.1,
+        "error": null,
+        "tool_correct": true,
+        "arg_correct": true
+      },
+      {
+        "id": "inqe2e-074",
+        "query": "flipkart under 2000 last month, myntra above 1500 this week, zomato yesterday, and swiggy the last 10 days",
+        "complexity": "multi_clause_4plus",
+        "quick": false,
+        "note": "4 merchants, each with its own independent scope mixing amount-only, date-only, and combined clauses",
+        "expected_args": {
+          "clauses": [
+            {
+              "merchant": "Flipkart",
+              "max_amount": 2000,
+              "start_date": "2026-07-01",
+              "end_date": "2026-07-31"
+            },
+            {
+              "merchant": "Myntra",
+              "min_amount": 1500,
+              "start_date": "2026-08-03",
+              "end_date": "2026-08-05"
+            },
+            {
+              "merchant": "Zomato",
+              "start_date": "2026-08-04",
+              "end_date": "2026-08-04"
+            },
+            {
+              "merchant": "Swiggy",
+              "start_date": "2026-07-26",
+              "end_date": "2026-08-05"
+            }
+          ]
+        },
+        "tool": "enrich_transactions",
+        "raw_args": {
+          "clauses": [
+            {
+              "merchant": "Flipkart",
+              "start_date": "2026-07-01",
+              "end_date": "2026-07-31",
+              "min_amount": null,
+              "max_amount": 2000
+            },
+            {
+              "merchant": "Myntra",
+              "start_date": "2026-08-03",
+              "end_date": "2026-08-05",
+              "min_amount": 1500,
+              "max_amount": null
+            },
+            {
+              "merchant": "Zomato",
+              "start_date": "2026-08-04",
+              "end_date": "2026-08-04",
+              "min_amount": null,
+              "max_amount": null
+            },
+            {
+              "merchant": "Swiggy",
+              "start_date": "2026-07-26",
+              "end_date": "2026-08-05",
+              "min_amount": null,
+              "max_amount": null
+            }
+          ],
+          "sort_by": "transaction_date",
+          "sort_order": "DESC",
+          "limit": null,
+          "is_specific_query": true,
+          "merchant": "Flipkart",
+          "merchants": [
+            "Flipkart",
+            "Myntra",
+            "Zomato",
+            "Swiggy"
+          ],
+          "min_amount": 1500,
+          "max_amount": 2000
+        },
+        "arg_detail": {
+          "clauses": {
+            "exp": [
+              {
+                "merchant": "Flipkart",
+                "max_amount": 2000,
+                "start_date": "2026-07-01",
+                "end_date": "2026-07-31"
+              },
+              {
+                "merchant": "Myntra",
+                "min_amount": 1500,
+                "start_date": "2026-08-03",
+                "end_date": "2026-08-05"
+              },
+              {
+                "merchant": "Zomato",
+                "start_date": "2026-08-04",
+                "end_date": "2026-08-04"
+              },
+              {
+                "merchant": "Swiggy",
+                "start_date": "2026-07-26",
+                "end_date": "2026-08-05"
+              }
+            ],
+            "act": [
+              {
+                "merchant": "Flipkart",
+                "start_date": "2026-07-01",
+                "end_date": "2026-07-31",
+                "min_amount": null,
+                "max_amount": 2000
+              },
+              {
+                "merchant": "Myntra",
+                "start_date": "2026-08-03",
+                "end_date": "2026-08-05",
+                "min_amount": 1500,
+                "max_amount": null
+              },
+              {
+                "merchant": "Zomato",
+                "start_date": "2026-08-04",
+                "end_date": "2026-08-04",
+                "min_amount": null,
+                "max_amount": null
+              },
+              {
+                "merchant": "Swiggy",
+                "start_date": "2026-07-26",
+                "end_date": "2026-08-05",
+                "min_amount": null,
+                "max_amount": null
+              }
+            ],
+            "ok": true
+          }
+        },
+        "resp_status": "success",
+        "reached_model": true,
+        "model_ms": 11923.3,
+        "pipeline_ms": 15803.3,
+        "error": null,
+        "tool_correct": true,
+        "arg_correct": true
+      },
+      {
+        "id": "inqe2e-075",
+        "query": "amazon above 5000 this month, flipkart under 2000 last month, myntra above 1000 last week, and ajio below 800 yesterday",
+        "complexity": "multi_clause_4plus",
+        "quick": false,
+        "note": "4 merchants, each with its own independent combined amount+date scope",
+        "expected_args": {
+          "clauses": [
+            {
+              "merchant": "Amazon India",
+              "min_amount": 5000,
+              "start_date": "2026-08-01",
+              "end_date": "2026-08-05"
+            },
+            {
+              "merchant": "Flipkart",
+              "max_amount": 2000,
+              "start_date": "2026-07-01",
+              "end_date": "2026-07-31"
+            },
+            {
+              "merchant": "Myntra",
+              "min_amount": 1000,
+              "start_date": "2026-07-29",
+              "end_date": "2026-08-05"
+            },
+            {
+              "merchant": "Ajio",
+              "max_amount": 800,
+              "start_date": "2026-08-04",
+              "end_date": "2026-08-04"
+            }
+          ]
+        },
+        "tool": null,
+        "raw_args": {},
+        "arg_detail": {},
+        "resp_status": null,
+        "reached_model": false,
+        "model_ms": null,
+        "pipeline_ms": 22803.1,
+        "error": null,
+        "short_circuit_message": "Minimum amount cannot exceed maximum amount.",
+        "tool_correct": false,
+        "arg_correct": false
+      },
+      {
+        "id": "inqe2e-076",
+        "query": "swiggy above 300 in the last 5 days, zomato under 400 this week, dominos above 250 yesterday, and kfc between 100 and 600 last month",
+        "complexity": "multi_clause_4plus",
+        "quick": false,
+        "note": "4 merchants, longest real sentence in the corpus, each clause with its own independent scope",
+        "expected_args": {
+          "clauses": [
+            {
+              "merchant": "Swiggy",
+              "min_amount": 300,
+              "start_date": "2026-07-31",
+              "end_date": "2026-08-05"
+            },
+            {
+              "merchant": "Zomato",
+              "max_amount": 400,
+              "start_date": "2026-08-03",
+              "end_date": "2026-08-05"
+            },
+            {
+              "merchant": "Domino's",
+              "min_amount": 250,
+              "start_date": "2026-08-04",
+              "end_date": "2026-08-04"
+            },
+            {
+              "merchant": "KFC",
+              "min_amount": 100,
+              "max_amount": 600,
+              "start_date": "2026-07-01",
+              "end_date": "2026-07-31"
+            }
+          ]
+        },
+        "tool": null,
+        "raw_args": {},
+        "arg_detail": {},
+        "resp_status": null,
+        "reached_model": true,
+        "model_ms": 34292.6,
+        "pipeline_ms": 1012,
+        "error": null,
+        "tool_correct": false,
+        "arg_correct": false
+      }
+    ]
+  },
+  "2d_dispute_narrowing": {
+    "suite": "2d_dispute_narrowing",
+    "passed": 13,
+    "total": 30,
+    "pass_rate_pct": 43.33,
+    "rows": [
+      {
+        "id": "disp-cold-001",
+        "scenario_type": "cold_start",
+        "turns": [
+          "I don't recognize a charge on my card",
+          "swiggy",
+          "the second one"
+        ],
+        "quick": true,
+        "note": "classic 3-turn narrowing: open -> merchant -> ordinal",
+        "turn_results": [
+          {
+            "turn": 0,
+            "query": "I don't recognize a charge on my card",
+            "status": "clarify",
+            "message": "Here are your recent transactions:\n  1. 2026-08-05 · CASHBACK CREDIT · ₹362.27\n  2. 2026-08-05 · DMART MUMBAI · ₹2701.27\n  3. 2026-08-05 · SWIGGY BANGALORE · ₹1076.49\n  4. 2026-08-05 · KFC BANGALORE ·"
+          },
+          {
+            "turn": 1,
+            "query": "swiggy",
+            "status": "clarify",
+            "message": "There are multiple transactions on that date:\n  1. 2026-08-05 · SWIGGY BANGALORE · ₹1076.49\n  2. 2026-08-02 · SWIGGY BANGALORE · ₹1020.63\nWhich one would you like to dispute? You can say 'the first on"
+          },
+          {
+            "turn": 2,
+            "query": "the second one",
+            "status": "ready",
+            "message": ""
+          }
+        ],
+        "final_status": "ready",
+        "selected_transaction": {
+          "transaction_date": "2026-08-02",
+          "transaction_description": "SWIGGY BANGALORE",
+          "merchant_category": "Food & Dining",
+          "amount": 1020.63,
+          "transaction_type": "Dr",
+          "posting_date": "2026-08-04"
+        },
+        "narrowed_from_inquire_result": null,
+        "db_fallback_invocations": 0,
+        "elapsed_ms": 25455.5,
+        "passed": true,
+        "fail_reasons": [],
+        "known_gap": true
+      },
+      {
+        "id": "disp-cold-002",
+        "scenario_type": "cold_start",
+        "turns": [
+          "there's a charge I never made",
+          "amazon",
+          "the amount was around 1500"
+        ],
+        "quick": false,
+        "note": "merchant then approximate amount narrowing",
+        "turn_results": [
+          {
+            "turn": 0,
+            "query": "there's a charge I never made",
+            "status": "clarify",
+            "message": "Here are your recent transactions:\n  1. 2026-08-05 · CASHBACK CREDIT · ₹362.27\n  2. 2026-08-05 · DMART MUMBAI · ₹2701.27\n  3. 2026-08-05 · SWIGGY BANGALORE · ₹1076.49\n  4. 2026-08-05 · KFC BANGALORE ·"
+          },
+          {
+            "turn": 1,
+            "query": "amazon",
+            "status": "clarify",
+            "message": "There are multiple transactions on that date:\n  1. 2026-08-03 · AMAZON INDIA BANGALORE · ₹43426.32\n  2. 2026-08-02 · AMAZON INDIA BANGALORE · ₹13731.57\nWhich one would you like to dispute? You can say"
+          },
+          {
+            "turn": 2,
+            "query": "the amount was around 1500",
+            "status": "clarify",
+            "message": "I found 50 matching transactions:\n  1. 2026-08-03 · AMAZON INDIA BANGALORE · ₹43426.32\n  2. 2026-08-02 · AMAZON INDIA BANGALORE · ₹13731.57\n  3. 2026-07-29 · AMAZON INDIA BANGALORE · ₹34246.02\n  4. 20"
+          }
+        ],
+        "final_status": "clarify",
+        "selected_transaction": null,
+        "narrowed_from_inquire_result": null,
+        "db_fallback_invocations": 1,
+        "elapsed_ms": 32045.4,
+        "passed": false,
+        "fail_reasons": [
+          "selected_transaction merchant '' does not contain 'amazon' (final status='clarify', selected=None)"
+        ],
+        "known_gap": true
+      },
+      {
+        "id": "disp-cold-003",
+        "scenario_type": "cold_start",
+        "turns": [
+          "someone used my card without my permission",
+          "zomato",
+          "last week sometime"
+        ],
+        "quick": false,
+        "note": "fraud-flavored open + merchant + vague relative date",
+        "turn_results": [
+          {
+            "turn": 0,
+            "query": "someone used my card without my permission",
+            "status": "clarify",
+            "message": "Here are your recent transactions:\n  1. 2026-08-05 · CASHBACK CREDIT · ₹362.27\n  2. 2026-08-05 · DMART MUMBAI · ₹2701.27\n  3. 2026-08-05 · SWIGGY BANGALORE · ₹1076.49\n  4. 2026-08-05 · KFC BANGALORE ·"
+          },
+          {
+            "turn": 1,
+            "query": "zomato",
+            "status": "clarify",
+            "message": "There are multiple transactions on that date:\n  1. 2026-08-01 · ZOMATO GURGAON · ₹1598.41\n  2. 2026-07-31 · ZOMATO GURGAON · ₹767.7\n  3. 2026-07-26 · ZOMATO GURGAON · ₹1051.26\n  4. 2026-07-26 · ZOMATO"
+          },
+          {
+            "turn": 2,
+            "query": "last week sometime",
+            "status": "ready",
+            "message": ""
+          }
+        ],
+        "final_status": "ready",
+        "selected_transaction": {
+          "transaction_date": "2025-12-02",
+          "transaction_description": "ZOMATO GURGAON",
+          "merchant_category": "Food & Dining",
+          "amount": 547.79,
+          "transaction_type": "Dr",
+          "posting_date": "2025-12-06"
+        },
+        "narrowed_from_inquire_result": null,
+        "db_fallback_invocations": 1,
+        "elapsed_ms": 15712.4,
+        "passed": true,
+        "fail_reasons": [],
+        "known_gap": true
+      },
+      {
+        "id": "disp-cold-004",
+        "scenario_type": "cold_start",
+        "turns": [
+          "i wanna raise a dispute",
+          "netflix"
+        ],
+        "quick": true,
+        "note": "single-subscription merchant should often resolve in 2 turns (Netflix usually has one match)",
+        "turn_results": [
+          {
+            "turn": 0,
+            "query": "i wanna raise a dispute",
+            "status": "clarify",
+            "message": "Here are your recent transactions:\n  1. 2026-08-05 · CASHBACK CREDIT · ₹362.27\n  2. 2026-08-05 · DMART MUMBAI · ₹2701.27\n  3. 2026-08-05 · SWIGGY BANGALORE · ₹1076.49\n  4. 2026-08-05 · KFC BANGALORE ·"
+          },
+          {
+            "turn": 1,
+            "query": "netflix",
+            "status": "ready",
+            "message": ""
+          }
+        ],
+        "final_status": "ready",
+        "selected_transaction": {
+          "transaction_date": "2026-08-03",
+          "transaction_description": "NETFLIX LOS GATOS",
+          "merchant_category": "Entertainment",
+          "amount": 149,
+          "transaction_type": "Dr",
+          "posting_date": "2026-08-03"
+        },
+        "narrowed_from_inquire_result": null,
+        "db_fallback_invocations": 0,
+        "elapsed_ms": 110.3,
+        "passed": true,
+        "fail_reasons": [],
+        "known_gap": true
+      },
+      {
+        "id": "disp-cold-005",
+        "scenario_type": "cold_start",
+        "turns": [
+          "bhai ek charge hai jo maine kiya hi nahi",
+          "flipkart wala",
+          "pehla wala"
+        ],
+        "quick": true,
+        "note": "hinglish cold-start narrowing: open -> merchant -> ordinal ('pehla wala' = the first one)",
+        "turn_results": [
+          {
+            "turn": 0,
+            "query": "bhai ek charge hai jo maine kiya hi nahi",
+            "status": "ready",
+            "message": ""
+          },
+          {
+            "turn": 1,
+            "query": "flipkart wala",
+            "status": "ready",
+            "message": ""
+          },
+          {
+            "turn": 2,
+            "query": "pehla wala",
+            "status": "clarify",
+            "message": "I wasn't able to understand your request clearly. Could you rephrase it? For example: 'Show my last 10 transactions', 'Why was my Swiggy payment declined?', or 'I want to dispute a charge from Amazon'"
+          }
+        ],
+        "final_status": "clarify",
+        "selected_transaction": null,
+        "narrowed_from_inquire_result": null,
+        "db_fallback_invocations": 0,
+        "elapsed_ms": 1457.7,
+        "passed": false,
+        "fail_reasons": [
+          "selected_transaction merchant '' does not contain 'flipkart' (final status='clarify', selected=None)"
+        ],
+        "known_gap": true
+      },
+      {
+        "id": "disp-cold-006",
+        "scenario_type": "cold_start",
+        "turns": [
+          "not sure if i made this purchase, need to check",
+          "uber",
+          "the most recent one"
+        ],
+        "quick": false,
+        "note": "recognition-negation phrasing + merchant + superlative ordinal",
+        "turn_results": [
+          {
+            "turn": 0,
+            "query": "not sure if i made this purchase, need to check",
+            "status": "clarify",
+            "message": "I wasn't able to understand your request clearly. Could you rephrase it? For example: 'Show my last 10 transactions', 'Why was my Swiggy payment declined?', or 'I want to dispute a charge from Amazon'"
+          },
+          {
+            "turn": 1,
+            "query": "uber",
+            "status": "ready",
+            "message": ""
+          },
+          {
+            "turn": 2,
+            "query": "the most recent one",
+            "status": "ready",
+            "message": ""
+          }
+        ],
+        "final_status": "ready",
+        "selected_transaction": null,
+        "narrowed_from_inquire_result": null,
+        "db_fallback_invocations": 0,
+        "elapsed_ms": 24907.9,
+        "passed": false,
+        "fail_reasons": [
+          "selected_transaction merchant '' does not contain 'uber' (final status='ready', selected=None)"
+        ],
+        "known_gap": true
+      },
+      {
+        "id": "disp-cold-007",
+        "scenario_type": "cold_start",
+        "turns": [
+          "i think i got scammed on my card",
+          "myntra",
+          "around 3rd of last month"
+        ],
+        "quick": false,
+        "note": "scam-flavored open + merchant + explicit-ish date",
+        "turn_results": [
+          {
+            "turn": 0,
+            "query": "i think i got scammed on my card",
+            "status": "clarify",
+            "message": "Here are your recent transactions:\n  1. 2026-08-05 · CASHBACK CREDIT · ₹362.27\n  2. 2026-08-05 · DMART MUMBAI · ₹2701.27\n  3. 2026-08-05 · SWIGGY BANGALORE · ₹1076.49\n  4. 2026-08-05 · KFC BANGALORE ·"
+          },
+          {
+            "turn": 1,
+            "query": "myntra",
+            "status": "clarify",
+            "message": "There are multiple transactions on that date:\n  1. 2026-07-17 · MYNTRA BANGALORE · ₹34541.31\n  2. 2026-07-12 · MYNTRA BANGALORE · ₹10705.92\n  3. 2026-06-21 · MYNTRA BANGALORE · ₹26389.08\n  4. 2026-06-"
+          },
+          {
+            "turn": 2,
+            "query": "around 3rd of last month",
+            "status": "ready",
+            "message": ""
+          }
+        ],
+        "final_status": "ready",
+        "selected_transaction": {
+          "transaction_date": "2025-08-12",
+          "transaction_description": "MYNTRA BANGALORE",
+          "merchant_category": "Shopping & E-commerce",
+          "amount": 11297.21,
+          "transaction_type": "Dr",
+          "posting_date": "2025-08-15"
+        },
+        "narrowed_from_inquire_result": null,
+        "db_fallback_invocations": 1,
+        "elapsed_ms": 56163.8,
+        "passed": true,
+        "fail_reasons": [],
+        "known_gap": true
+      },
+      {
+        "id": "disp-cold-008",
+        "scenario_type": "cold_start",
+        "turns": [
+          "dispute",
+          "swiggy instamart",
+          "3rd one"
+        ],
+        "quick": true,
+        "note": "single-word open, sub-brand merchant disambiguation (Swiggy Instamart vs Swiggy)",
+        "turn_results": [
+          {
+            "turn": 0,
+            "query": "dispute",
+            "status": "clarify",
+            "message": "Here are your recent transactions:\n  1. 2026-08-05 · CASHBACK CREDIT · ₹362.27\n  2. 2026-08-05 · DMART MUMBAI · ₹2701.27\n  3. 2026-08-05 · SWIGGY BANGALORE · ₹1076.49\n  4. 2026-08-05 · KFC BANGALORE ·"
+          },
+          {
+            "turn": 1,
+            "query": "swiggy instamart",
+            "status": "ready",
+            "message": ""
+          },
+          {
+            "turn": 2,
+            "query": "3rd one",
+            "status": "ready",
+            "message": ""
+          }
+        ],
+        "final_status": "ready",
+        "selected_transaction": {
+          "transaction_date": "2026-08-04",
+          "transaction_description": "SWIGGY INSTAMART BANGALORE",
+          "merchant_category": "Grocery",
+          "amount": 2136.27,
+          "transaction_type": "Dr",
+          "posting_date": "2026-08-05"
+        },
+        "narrowed_from_inquire_result": null,
+        "db_fallback_invocations": 0,
+        "elapsed_ms": 94,
+        "passed": true,
+        "fail_reasons": [],
+        "known_gap": true
+      },
+      {
+        "id": "disp-cold-009",
+        "scenario_type": "cold_start",
+        "turns": [
+          "I do not recognise a transaction on my statement",
+          "ajio",
+          "2000 rupees roughly"
+        ],
+        "quick": false,
+        "note": "formal register + merchant + rounded amount",
+        "turn_results": [
+          {
+            "turn": 0,
+            "query": "I do not recognise a transaction on my statement",
+            "status": "clarify",
+            "message": "Here are your recent transactions:\n  1. 2026-08-05 · CASHBACK CREDIT · ₹362.27\n  2. 2026-08-05 · DMART MUMBAI · ₹2701.27\n  3. 2026-08-05 · SWIGGY BANGALORE · ₹1076.49\n  4. 2026-08-05 · KFC BANGALORE ·"
+          },
+          {
+            "turn": 1,
+            "query": "ajio",
+            "status": "ready",
+            "message": ""
+          },
+          {
+            "turn": 2,
+            "query": "2000 rupees roughly",
+            "status": "ready",
+            "message": ""
+          }
+        ],
+        "final_status": "ready",
+        "selected_transaction": {
+          "transaction_date": "2026-08-02",
+          "transaction_description": "AJIO MUMBAI",
+          "merchant_category": "Shopping & E-commerce",
+          "amount": 38397.24,
+          "transaction_type": "Dr",
+          "posting_date": "2026-08-05"
+        },
+        "narrowed_from_inquire_result": null,
+        "db_fallback_invocations": 0,
+        "elapsed_ms": 15548.8,
+        "passed": true,
+        "fail_reasons": [],
+        "known_gap": true
+      },
+      {
+        "id": "disp-cold-010",
+        "scenario_type": "cold_start",
+        "turns": [
+          "mera paisa kat gaya but maine kuch order nahi kiya",
+          "zepto",
+          "kal wala"
+        ],
+        "quick": true,
+        "note": "hinglish 'money got deducted but I didn't order anything' + merchant + 'kal wala' (yesterday's one)",
+        "turn_results": [
+          {
+            "turn": 0,
+            "query": "mera paisa kat gaya but maine kuch order nahi kiya",
+            "status": "ready",
+            "message": ""
+          },
+          {
+            "turn": 1,
+            "query": "zepto",
+            "status": "ready",
+            "message": ""
+          },
+          {
+            "turn": 2,
+            "query": "kal wala",
+            "status": "clarify",
+            "message": "I wasn't able to understand your request clearly. Could you rephrase it? For example: 'Show my last 10 transactions', 'Why was my Swiggy payment declined?', or 'I want to dispute a charge from Amazon'"
+          }
+        ],
+        "final_status": "clarify",
+        "selected_transaction": null,
+        "narrowed_from_inquire_result": null,
+        "db_fallback_invocations": 0,
+        "elapsed_ms": 29583.1,
+        "passed": false,
+        "fail_reasons": [
+          "selected_transaction merchant '' does not contain 'zepto' (final status='clarify', selected=None)"
+        ],
+        "known_gap": true
+      },
+      {
+        "id": "disp-cold-011",
+        "scenario_type": "cold_start",
+        "turns": [
+          "there's fraud on my account",
+          "starbucks"
+        ],
+        "quick": false,
+        "note": "fraud open + merchant, expect quick single/near-single match",
+        "turn_results": [
+          {
+            "turn": 0,
+            "query": "there's fraud on my account",
+            "status": "clarify",
+            "message": "Here are your recent transactions:\n  1. 2026-08-05 · CASHBACK CREDIT · ₹362.27\n  2. 2026-08-05 · DMART MUMBAI · ₹2701.27\n  3. 2026-08-05 · SWIGGY BANGALORE · ₹1076.49\n  4. 2026-08-05 · KFC BANGALORE ·"
+          },
+          {
+            "turn": 1,
+            "query": "starbucks",
+            "status": "ready",
+            "message": ""
+          }
+        ],
+        "final_status": "ready",
+        "selected_transaction": {
+          "transaction_date": "2026-08-03",
+          "transaction_description": "STARBUCKS MUMBAI",
+          "merchant_category": "Food & Dining",
+          "amount": 457.12,
+          "transaction_type": "Dr",
+          "posting_date": "2026-08-03"
+        },
+        "narrowed_from_inquire_result": null,
+        "db_fallback_invocations": 0,
+        "elapsed_ms": 78.9,
+        "passed": true,
+        "fail_reasons": [],
+        "known_gap": true
+      },
+      {
+        "id": "disp-cold-012",
+        "scenario_type": "cold_start",
+        "turns": [
+          "i want to report an unauthorized transaction",
+          "bookmyshow",
+          "last one"
+        ],
+        "quick": false,
+        "note": "formal unauthorized-transaction phrasing + merchant + superlative ordinal",
+        "turn_results": [
+          {
+            "turn": 0,
+            "query": "i want to report an unauthorized transaction",
+            "status": "clarify",
+            "message": "Here are your recent transactions:\n  1. 2026-08-05 · CASHBACK CREDIT · ₹362.27\n  2. 2026-08-05 · DMART MUMBAI · ₹2701.27\n  3. 2026-08-05 · SWIGGY BANGALORE · ₹1076.49\n  4. 2026-08-05 · KFC BANGALORE ·"
+          },
+          {
+            "turn": 1,
+            "query": "bookmyshow",
+            "status": "clarify",
+            "message": "There are multiple transactions on that date:\n  1. 2026-07-09 · BOOKMYSHOW MUMBAI · ₹600.0\n  2. 2026-07-04 · BOOKMYSHOW MUMBAI · ₹600.0\n  3. 2026-06-10 · BOOKMYSHOW MUMBAI · ₹400.0\n  4. 2026-06-05 · B"
+          },
+          {
+            "turn": 2,
+            "query": "last one",
+            "status": "ready",
+            "message": ""
+          }
+        ],
+        "final_status": "ready",
+        "selected_transaction": {
+          "transaction_date": "2025-07-10",
+          "transaction_description": "BOOKMYSHOW MUMBAI",
+          "merchant_category": "Entertainment",
+          "amount": 600,
+          "transaction_type": "Dr",
+          "posting_date": "2025-07-12"
+        },
+        "narrowed_from_inquire_result": null,
+        "db_fallback_invocations": 1,
+        "elapsed_ms": 11828.9,
+        "passed": true,
+        "fail_reasons": [],
+        "known_gap": true
+      },
+      {
+        "id": "disp-cold-013",
+        "scenario_type": "cold_start",
+        "turns": [
+          "idk what this charge is on my card, feels off",
+          "ola",
+          "second last one"
+        ],
+        "quick": false,
+        "note": "casual uncertain phrasing + merchant + reverse ordinal ('second last')",
+        "turn_results": [
+          {
+            "turn": 0,
+            "query": "idk what this charge is on my card, feels off",
+            "status": "clarify",
+            "message": "I wasn't able to understand your request clearly. Could you rephrase it? For example: 'Show my last 10 transactions', 'Why was my Swiggy payment declined?', or 'I want to dispute a charge from Amazon'"
+          },
+          {
+            "turn": 1,
+            "query": "ola",
+            "status": "ready",
+            "message": ""
+          },
+          {
+            "turn": 2,
+            "query": "second last one",
+            "status": "clarify",
+            "message": "Here are your recent transactions:\n  1. 2026-08-05 · CASHBACK CREDIT · ₹362.27\n  2. 2026-08-05 · DMART MUMBAI · ₹2701.27\n  3. 2026-08-05 · SWIGGY BANGALORE · ₹1076.49\n  4. 2026-08-05 · KFC BANGALORE ·"
+          }
+        ],
+        "final_status": "clarify",
+        "selected_transaction": null,
+        "narrowed_from_inquire_result": null,
+        "db_fallback_invocations": 0,
+        "elapsed_ms": 8743.6,
+        "passed": false,
+        "fail_reasons": [
+          "selected_transaction merchant '' does not contain 'ola' (final status='clarify', selected=None)"
+        ],
+        "known_gap": true
+      },
+      {
+        "id": "disp-cold-014",
+        "scenario_type": "cold_start",
+        "turns": [
+          "this transaction looks fishy to me, don't remember doing it",
+          "reliance digital",
+          "the 1500 one"
+        ],
+        "quick": false,
+        "note": "qualified 'reliance digital' avoids the ambiguous bare 'reliance' merchant",
+        "turn_results": [
+          {
+            "turn": 0,
+            "query": "this transaction looks fishy to me, don't remember doing it",
+            "status": "ready",
+            "message": ""
+          },
+          {
+            "turn": 1,
+            "query": "reliance digital",
+            "status": "ready",
+            "message": ""
+          },
+          {
+            "turn": 2,
+            "query": "the 1500 one",
+            "status": "clarify",
+            "message": "I wasn't able to understand your request clearly. Could you rephrase it? For example: 'Show my last 10 transactions', 'Why was my Swiggy payment declined?', or 'I want to dispute a charge from Amazon'"
+          }
+        ],
+        "final_status": "clarify",
+        "selected_transaction": null,
+        "narrowed_from_inquire_result": null,
+        "db_fallback_invocations": 0,
+        "elapsed_ms": 12406.6,
+        "passed": false,
+        "fail_reasons": [
+          "selected_transaction merchant '' does not contain 'reliance digital' (final status='clarify', selected=None)"
+        ],
+        "known_gap": true
+      },
+      {
+        "id": "disp-cold-015",
+        "scenario_type": "cold_start",
+        "turns": [
+          "mujhe lagta hai koi fraud transaction hua hai mere card pe",
+          "dominos",
+          "abhi jo dikha uska pehla wala"
+        ],
+        "quick": true,
+        "note": "hinglish fraud open + merchant (typo-free colloquial 'dominos') + hinglish ordinal reference",
+        "turn_results": [
+          {
+            "turn": 0,
+            "query": "mujhe lagta hai koi fraud transaction hua hai mere card pe",
+            "status": "clarify",
+            "message": "Here are your recent transactions:\n  1. 2026-08-05 · CASHBACK CREDIT · ₹362.27\n  2. 2026-08-05 · DMART MUMBAI · ₹2701.27\n  3. 2026-08-05 · SWIGGY BANGALORE · ₹1076.49\n  4. 2026-08-05 · KFC BANGALORE ·"
+          },
+          {
+            "turn": 1,
+            "query": "dominos",
+            "status": "clarify",
+            "message": "There are multiple transactions on that date:\n  1. 2026-07-02 · DOMINO'S NOIDA · ₹362.87\n  2. 2026-06-10 · DOMINO'S NOIDA · ₹1690.41\n  3. 2026-06-08 · DOMINO'S NOIDA · ₹1297.94\n  4. 2026-05-29 · DOMIN"
+          },
+          {
+            "turn": 2,
+            "query": "abhi jo dikha uska pehla wala",
+            "status": "error",
+            "message": "We apologise for the inconvenience. Our systems are experiencing high traffic at the moment. Please try again in a few moments."
+          }
+        ],
+        "final_status": "error",
+        "selected_transaction": null,
+        "narrowed_from_inquire_result": null,
+        "db_fallback_invocations": 1,
+        "elapsed_ms": 144844.8,
+        "passed": false,
+        "fail_reasons": [
+          "final status 'error' does not satisfy expected 'ready_or_clarify'",
+          "selected_transaction merchant '' does not contain 'domino' (final status='error', selected=None)"
+        ],
+        "known_gap": true
+      },
+      {
+        "id": "disp-followup-001",
+        "scenario_type": "inquire_followup",
+        "turns": [
+          "show my amazon transactions",
+          "actually I want to dispute the second one"
+        ],
+        "quick": true,
+        "note": "must select from the exact list the inquire turn already showed, not re-query the DB",
+        "turn_results": [
+          {
+            "turn": 0,
+            "query": "show my amazon transactions",
+            "status": "ready",
+            "message": ""
+          },
+          {
+            "turn": 1,
+            "query": "actually I want to dispute the second one",
+            "status": "ready",
+            "message": ""
+          }
+        ],
+        "final_status": "ready",
+        "selected_transaction": {
+          "transaction_date": "2026-08-02",
+          "transaction_description": "AMAZON INDIA BANGALORE",
+          "merchant_category": "Shopping & E-commerce",
+          "amount": 13731.57,
+          "transaction_type": "Dr",
+          "posting_date": "2026-08-05"
+        },
+        "narrowed_from_inquire_result": true,
+        "db_fallback_invocations": 0,
+        "elapsed_ms": 13517.2,
+        "passed": true,
+        "fail_reasons": [],
+        "known_gap": true
+      },
+      {
+        "id": "disp-followup-002",
+        "scenario_type": "inquire_followup",
+        "turns": [
+          "what have i spent on swiggy",
+          "i don't recognise the first one"
+        ],
+        "quick": true,
+        "note": "inquire result reused for dispute, ordinal narrowing",
+        "turn_results": [
+          {
+            "turn": 0,
+            "query": "what have i spent on swiggy",
+            "status": "ready",
+            "message": ""
+          },
+          {
+            "turn": 1,
+            "query": "i don't recognise the first one",
+            "status": "ready",
+            "message": ""
+          }
+        ],
+        "final_status": "ready",
+        "selected_transaction": {
+          "transaction_date": "2026-08-05",
+          "transaction_description": "SWIGGY BANGALORE",
+          "merchant_category": "Food & Dining",
+          "amount": 1076.49,
+          "transaction_type": "Dr",
+          "posting_date": "2026-08-05"
+        },
+        "narrowed_from_inquire_result": true,
+        "db_fallback_invocations": 0,
+        "elapsed_ms": 21095.7,
+        "passed": true,
+        "fail_reasons": [],
+        "known_gap": true
+      },
+      {
+        "id": "disp-followup-003",
+        "scenario_type": "inquire_followup",
+        "turns": [
+          "my zomato spends last month",
+          "i want to raise a dispute on the last one"
+        ],
+        "quick": false,
+        "note": "date-scoped inquire result, then superlative dispute follow-up",
+        "turn_results": [
+          {
+            "turn": 0,
+            "query": "my zomato spends last month",
+            "status": "ready",
+            "message": ""
+          },
+          {
+            "turn": 1,
+            "query": "i want to raise a dispute on the last one",
+            "status": "ready",
+            "message": ""
+          }
+        ],
+        "final_status": "ready",
+        "selected_transaction": {
+          "transaction_date": "2026-07-03",
+          "transaction_description": "ZOMATO GURGAON",
+          "merchant_category": "Food & Dining",
+          "amount": 1050.47,
+          "transaction_type": "Dr",
+          "posting_date": "2026-07-07"
+        },
+        "narrowed_from_inquire_result": true,
+        "db_fallback_invocations": 0,
+        "elapsed_ms": 17816.6,
+        "passed": true,
+        "fail_reasons": [],
+        "known_gap": true
+      },
+      {
+        "id": "disp-followup-004",
+        "scenario_type": "inquire_followup",
+        "turns": [
+          "show my netflix payments",
+          "that one wasn't me, dispute it"
+        ],
+        "quick": false,
+        "note": "single-merchant inquire result should auto-fill dispute merchant without asking again",
+        "turn_results": [
+          {
+            "turn": 0,
+            "query": "show my netflix payments",
+            "status": "ready",
+            "message": ""
+          },
+          {
+            "turn": 1,
+            "query": "that one wasn't me, dispute it",
+            "status": "clarify",
+            "message": "I couldn't find a match for that among these:\n  1. 2026-08-03 · NETFLIX LOS GATOS · ₹149.0\n  2. 2026-07-01 · NETFLIX LOS GATOS · ₹149.0\n  3. 2026-05-15 · NETFLIX LOS GATOS · ₹199.0\n  4. 2026-05-13 · N"
+          }
+        ],
+        "final_status": "clarify",
+        "selected_transaction": null,
+        "narrowed_from_inquire_result": true,
+        "db_fallback_invocations": 0,
+        "elapsed_ms": 3480.2,
+        "passed": false,
+        "fail_reasons": [
+          "selected_transaction merchant '' does not contain 'netflix' (final status='clarify', selected=None)"
+        ],
+        "known_gap": true
+      },
+      {
+        "id": "disp-followup-005",
+        "scenario_type": "inquire_followup",
+        "turns": [
+          "flipkart transactions over 1000",
+          "the 3rd one is not mine"
+        ],
+        "quick": false,
+        "note": "amount-filtered inquire result then ordinal dispute reference",
+        "turn_results": [
+          {
+            "turn": 0,
+            "query": "flipkart transactions over 1000",
+            "status": "ready",
+            "message": ""
+          },
+          {
+            "turn": 1,
+            "query": "the 3rd one is not mine",
+            "status": "ready",
+            "message": ""
+          }
+        ],
+        "final_status": "ready",
+        "selected_transaction": {
+          "transaction_date": "2026-07-16",
+          "transaction_description": "FLIPKART BANGALORE",
+          "merchant_category": "Shopping & E-commerce",
+          "amount": 24451.98,
+          "transaction_type": "Dr",
+          "posting_date": "2026-07-18"
+        },
+        "narrowed_from_inquire_result": true,
+        "db_fallback_invocations": 0,
+        "elapsed_ms": 13321.2,
+        "passed": true,
+        "fail_reasons": [],
+        "known_gap": true
+      },
+      {
+        "id": "disp-followup-006",
+        "scenario_type": "inquire_followup",
+        "turns": [
+          "dikhao mera uber ka kharcha",
+          "wo pehla wala maine nahi kiya, dispute karna hai"
+        ],
+        "quick": true,
+        "note": "hinglish inquire ('show my uber spending') then hinglish dispute-followup with ordinal",
+        "turn_results": [
+          {
+            "turn": 0,
+            "query": "dikhao mera uber ka kharcha",
+            "status": "ready",
+            "message": ""
+          },
+          {
+            "turn": 1,
+            "query": "wo pehla wala maine nahi kiya, dispute karna hai",
+            "status": "clarify",
+            "message": "Here are your recent transactions:\n  1. 2026-08-05 · CASHBACK CREDIT · ₹362.27\n  2. 2026-08-05 · DMART MUMBAI · ₹2701.27\n  3. 2026-08-05 · SWIGGY BANGALORE · ₹1076.49\n  4. 2026-08-05 · KFC BANGALORE ·"
+          }
+        ],
+        "final_status": "clarify",
+        "selected_transaction": null,
+        "narrowed_from_inquire_result": false,
+        "db_fallback_invocations": 0,
+        "elapsed_ms": 17345.9,
+        "passed": false,
+        "fail_reasons": [
+          "selected_transaction merchant '' does not contain 'uber' (final status='clarify', selected=None)",
+          "inquire turn produced no last_transaction_results to narrow from"
+        ],
+        "known_gap": true
+      },
+      {
+        "id": "disp-followup-007",
+        "scenario_type": "inquire_followup",
+        "turns": [
+          "myntra orders this month",
+          "i need to dispute the second charge"
+        ],
+        "quick": false,
+        "note": "date-scoped inquire then explicit ordinal dispute wording",
+        "turn_results": [
+          {
+            "turn": 0,
+            "query": "myntra orders this month",
+            "status": "ready",
+            "message": ""
+          },
+          {
+            "turn": 1,
+            "query": "i need to dispute the second charge",
+            "status": "clarify",
+            "message": "Here are your recent transactions:\n  1. 2026-08-05 · CASHBACK CREDIT · ₹362.27\n  2. 2026-08-05 · DMART MUMBAI · ₹2701.27\n  3. 2026-08-05 · SWIGGY BANGALORE · ₹1076.49\n  4. 2026-08-05 · KFC BANGALORE ·"
+          }
+        ],
+        "final_status": "clarify",
+        "selected_transaction": null,
+        "narrowed_from_inquire_result": false,
+        "db_fallback_invocations": 0,
+        "elapsed_ms": 32158.1,
+        "passed": false,
+        "fail_reasons": [
+          "selected_transaction merchant '' does not contain 'myntra' (final status='clarify', selected=None)",
+          "inquire turn produced no last_transaction_results to narrow from"
+        ],
+        "known_gap": true
+      },
+      {
+        "id": "disp-followup-008",
+        "scenario_type": "inquire_followup",
+        "turns": [
+          "show me starbucks transactions",
+          "i dont recognize the most recent one, please dispute"
+        ],
+        "quick": false,
+        "note": "superlative ordinal in the followup turn",
+        "turn_results": [
+          {
+            "turn": 0,
+            "query": "show me starbucks transactions",
+            "status": "ready",
+            "message": ""
+          },
+          {
+            "turn": 1,
+            "query": "i dont recognize the most recent one, please dispute",
+            "status": "clarify",
+            "message": "I couldn't find a match for that among these:\n  1. 2026-08-03 · STARBUCKS MUMBAI · ₹457.12\n  2. 2026-07-30 · STARBUCKS MUMBAI · ₹659.5\n  3. 2026-07-25 · STARBUCKS MUMBAI · ₹1361.43\n  4. 2026-05-21 · S"
+          }
+        ],
+        "final_status": "clarify",
+        "selected_transaction": null,
+        "narrowed_from_inquire_result": true,
+        "db_fallback_invocations": 0,
+        "elapsed_ms": 23711.2,
+        "passed": false,
+        "fail_reasons": [
+          "selected_transaction merchant '' does not contain 'starbucks' (final status='clarify', selected=None)"
+        ],
+        "known_gap": true
+      },
+      {
+        "id": "disp-followup-009",
+        "scenario_type": "inquire_followup",
+        "turns": [
+          "ajio purchases below 3000",
+          "dispute the first one, wasn't me"
+        ],
+        "quick": false,
+        "note": "amount-bounded inquire result, ordinal dispute follow-up",
+        "turn_results": [
+          {
+            "turn": 0,
+            "query": "ajio purchases below 3000",
+            "status": "clarify",
+            "message": "I wasn't able to understand your request clearly. Could you rephrase it? For example: 'Show my last 10 transactions', 'Why was my Swiggy payment declined?', or 'I want to dispute a charge from Amazon'"
+          },
+          {
+            "turn": 1,
+            "query": "dispute the first one, wasn't me",
+            "status": "clarify",
+            "message": "Here are your recent transactions:\n  1. 2026-08-05 · CASHBACK CREDIT · ₹362.27\n  2. 2026-08-05 · DMART MUMBAI · ₹2701.27\n  3. 2026-08-05 · SWIGGY BANGALORE · ₹1076.49\n  4. 2026-08-05 · KFC BANGALORE ·"
+          }
+        ],
+        "final_status": "clarify",
+        "selected_transaction": null,
+        "narrowed_from_inquire_result": false,
+        "db_fallback_invocations": 0,
+        "elapsed_ms": 32795.1,
+        "passed": false,
+        "fail_reasons": [
+          "selected_transaction merchant '' does not contain 'ajio' (final status='clarify', selected=None)",
+          "inquire turn produced no last_transaction_results to narrow from"
+        ],
+        "known_gap": true
+      },
+      {
+        "id": "disp-followup-010",
+        "scenario_type": "inquire_followup",
+        "turns": [
+          "bigbasket orders last 30 days",
+          "the 2000 rupee one wasn't mine"
+        ],
+        "quick": false,
+        "note": "amount-value narrowing off an inquire result instead of ordinal",
+        "turn_results": [
+          {
+            "turn": 0,
+            "query": "bigbasket orders last 30 days",
+            "status": "ready",
+            "message": ""
+          },
+          {
+            "turn": 1,
+            "query": "the 2000 rupee one wasn't mine",
+            "status": "ready",
+            "message": ""
+          }
+        ],
+        "final_status": "ready",
+        "selected_transaction": {
+          "transaction_date": "2026-07-28",
+          "transaction_description": "BIGBASKET BANGALORE",
+          "merchant_category": "Grocery",
+          "amount": 1596.25,
+          "transaction_type": "Dr",
+          "posting_date": "2026-07-29"
+        },
+        "narrowed_from_inquire_result": true,
+        "db_fallback_invocations": 0,
+        "elapsed_ms": 56492,
+        "passed": true,
+        "fail_reasons": [],
+        "known_gap": true
+      },
+      {
+        "id": "disp-followup-011",
+        "scenario_type": "inquire_followup",
+        "turns": [
+          "show my zepto and blinkit spends",
+          "the zepto one, the second charge, wasn't me"
+        ],
+        "quick": false,
+        "note": "multi-merchant inquire result, then merchant+ordinal narrowing within it to disambiguate which merchant's entry",
+        "turn_results": [
+          {
+            "turn": 0,
+            "query": "show my zepto and blinkit spends",
+            "status": "ready",
+            "message": ""
+          },
+          {
+            "turn": 1,
+            "query": "the zepto one, the second charge, wasn't me",
+            "status": "ready",
+            "message": ""
+          }
+        ],
+        "final_status": "ready",
+        "selected_transaction": {
+          "transaction_date": "2026-07-29",
+          "transaction_description": "BLINKIT GURGAON",
+          "merchant_category": "Grocery",
+          "amount": 1302.42,
+          "transaction_type": "Dr",
+          "posting_date": "2026-08-02"
+        },
+        "narrowed_from_inquire_result": true,
+        "db_fallback_invocations": 0,
+        "elapsed_ms": 1433.2,
+        "passed": false,
+        "fail_reasons": [
+          "selected_transaction merchant 'blinkit gurgaon' does not contain 'zepto' (final status='ready', selected={'transaction_date': '2026-07-29', 'transaction_description': 'BLINKIT GURGAON', 'merchant_category': 'Grocery', 'amount': 1302.42, 'transaction_type': 'Dr', 'posting_date': '2026-08-02'})"
+        ],
+        "known_gap": true
+      },
+      {
+        "id": "disp-followup-012",
+        "scenario_type": "inquire_followup",
+        "turns": [
+          "mera dominos ka order dikhao",
+          "usme se last wala maine order nahi kiya tha"
+        ],
+        "quick": true,
+        "note": "hinglish inquire then hinglish dispute-followup with superlative ordinal",
+        "turn_results": [
+          {
+            "turn": 0,
+            "query": "mera dominos ka order dikhao",
+            "status": "ready",
+            "message": ""
+          },
+          {
+            "turn": 1,
+            "query": "usme se last wala maine order nahi kiya tha",
+            "status": "ready",
+            "message": ""
+          }
+        ],
+        "final_status": "ready",
+        "selected_transaction": null,
+        "narrowed_from_inquire_result": true,
+        "db_fallback_invocations": 0,
+        "elapsed_ms": 3071.5,
+        "passed": false,
+        "fail_reasons": [
+          "selected_transaction merchant '' does not contain 'domino' (final status='ready', selected=None)"
+        ],
+        "known_gap": true
+      },
+      {
+        "id": "disp-followup-013",
+        "scenario_type": "inquire_followup",
+        "turns": [
+          "show my recent transactions",
+          "i want to dispute the swiggy one"
+        ],
+        "quick": false,
+        "note": "unfiltered broad inquire result, then merchant-named dispute follow-up must find the matching row(s) within it",
+        "turn_results": [
+          {
+            "turn": 0,
+            "query": "show my recent transactions",
+            "status": "ready",
+            "message": ""
+          },
+          {
+            "turn": 1,
+            "query": "i want to dispute the swiggy one",
+            "status": "clarify",
+            "message": "There are multiple transactions on that date:\n  1. 2026-08-05 · SWIGGY BANGALORE · ₹1076.49\n  2. 2026-08-02 · SWIGGY BANGALORE · ₹1020.63\nWhich one would you like to dispute? You can say 'the first on"
+          }
+        ],
+        "final_status": "clarify",
+        "selected_transaction": null,
+        "narrowed_from_inquire_result": true,
+        "db_fallback_invocations": 0,
+        "elapsed_ms": 119.6,
+        "passed": false,
+        "fail_reasons": [
+          "selected_transaction merchant '' does not contain 'swiggy' (final status='clarify', selected=None)"
+        ],
+        "known_gap": true
+      },
+      {
+        "id": "disp-followup-014",
+        "scenario_type": "inquire_followup",
+        "turns": [
+          "what did i spend on ola last week",
+          "raise a dispute on that charge"
+        ],
+        "quick": false,
+        "note": "narrow date-scoped single-merchant inquire result, bare 'that charge' dispute reference",
+        "turn_results": [
+          {
+            "turn": 0,
+            "query": "what did i spend on ola last week",
+            "status": "ready",
+            "message": ""
+          },
+          {
+            "turn": 1,
+            "query": "raise a dispute on that charge",
+            "status": "clarify",
+            "message": "Here are your recent transactions:\n  1. 2026-08-05 · CASHBACK CREDIT · ₹362.27\n  2. 2026-08-05 · DMART MUMBAI · ₹2701.27\n  3. 2026-08-05 · SWIGGY BANGALORE · ₹1076.49\n  4. 2026-08-05 · KFC BANGALORE ·"
+          }
+        ],
+        "final_status": "clarify",
+        "selected_transaction": null,
+        "narrowed_from_inquire_result": false,
+        "db_fallback_invocations": 0,
+        "elapsed_ms": 179.5,
+        "passed": false,
+        "fail_reasons": [
+          "selected_transaction merchant '' does not contain 'ola' (final status='clarify', selected=None)",
+          "inquire turn produced no last_transaction_results to narrow from"
+        ],
+        "known_gap": true
+      },
+      {
+        "id": "disp-followup-015",
+        "scenario_type": "inquire_followup",
+        "turns": [
+          "show me my apollo pharmacy purchases",
+          "dispute the one from around 500 rupees"
+        ],
+        "quick": false,
+        "note": "qualified merchant avoids ambiguous bare 'apollo'; approximate-amount dispute narrowing",
+        "turn_results": [
+          {
+            "turn": 0,
+            "query": "show me my apollo pharmacy purchases",
+            "status": "ready",
+            "message": ""
+          },
+          {
+            "turn": 1,
+            "query": "dispute the one from around 500 rupees",
+            "status": "clarify",
+            "message": "I couldn't find a match for that among these:\n  1. 2026-07-26 · APOLLO PHARMACY CHENNAI · ₹8714.71\n  2. 2026-06-13 · APOLLO PHARMACY CHENNAI · ₹8818.88\n  3. 2026-05-11 · APOLLO PHARMACY CHENNAI · ₹602"
+          }
+        ],
+        "final_status": "clarify",
+        "selected_transaction": null,
+        "narrowed_from_inquire_result": true,
+        "db_fallback_invocations": 0,
+        "elapsed_ms": 1647.2,
+        "passed": false,
+        "fail_reasons": [
+          "selected_transaction merchant '' does not contain 'apollo pharmacy' (final status='clarify', selected=None)"
+        ],
+        "known_gap": true
+      }
+    ]
+  },
+  "2e_decline_narrowing": {
+    "suite": "2e_decline_narrowing",
+    "passed": 22,
+    "total": 30,
+    "pass_rate_pct": 73.33,
+    "rows": [
+      {
+        "id": "decl-broad-001",
+        "scenario_type": "cold_start_broad",
+        "turns": [
+          "show my declines",
+          "why did the 2nd one decline"
+        ],
+        "quick": true,
+        "note": "broad list then ordinal narrow-to-detail",
+        "turn_results": [
+          {
+            "turn": 0,
+            "query": "show my declines",
+            "status": "ready",
+            "message": ""
+          },
+          {
+            "turn": 1,
+            "query": "why did the 2nd one decline",
+            "status": "ready",
+            "message": ""
+          }
+        ],
+        "final_status": "ready",
+        "selected_transaction": {
+          "id": 273,
+          "decline_date": "2026-08-03",
+          "amount": 8137.89,
+          "merchant": "Amazon India",
+          "decline_reason": "OTP Failure",
+          "acs_status": "N",
+          "decline_code": "R1",
+          "category": "OTP Failure",
+          "recommendation": "Retry transaction with correct OTP.",
+          "transaction_date": "2026-08-03",
+          "transaction_description": "Amazon India"
+        },
+        "decline_detail_mode": true,
+        "decline_type_lock": null,
+        "elapsed_ms": 1987.4,
+        "passed": true,
+        "fail_reasons": [],
+        "known_gap": true
+      },
+      {
+        "id": "decl-broad-002",
+        "scenario_type": "cold_start_broad",
+        "turns": [
+          "recent declines",
+          "why did the amazon one decline"
+        ],
+        "quick": true,
+        "note": "broad list then merchant-named narrow; detail mode only if exactly one Amazon decline in the shown list",
+        "turn_results": [
+          {
+            "turn": 0,
+            "query": "recent declines",
+            "status": "ready",
+            "message": ""
+          },
+          {
+            "turn": 1,
+            "query": "why did the amazon one decline",
+            "status": "clarify",
+            "message": "I found 54 declined Amazon India payments. Which one would you like me to explain?\n  1. 2026-08-03 · Amazon India · ₹8137.89\n  2. 2026-08-03 · Amazon India · ₹30275.19\n  3. 2026-06-18 · Amazon India ·"
+          }
+        ],
+        "final_status": "clarify",
+        "selected_transaction": {
+          "decline_date": "2026-08-03",
+          "amount": 30275.19,
+          "merchant": "Amazon India",
+          "type": "Authentication",
+          "status": "Declined",
+          "transaction_date": "2026-08-03",
+          "transaction_description": "Amazon India"
+        },
+        "decline_detail_mode": false,
+        "decline_type_lock": null,
+        "elapsed_ms": 305.4,
+        "passed": true,
+        "fail_reasons": [],
+        "known_gap": true
+      },
+      {
+        "id": "decl-broad-003",
+        "scenario_type": "cold_start_broad",
+        "turns": [
+          "show my declined payments",
+          "the swiggy one"
+        ],
+        "quick": false,
+        "note": "bare merchant-name narrowing after a broad list",
+        "turn_results": [
+          {
+            "turn": 0,
+            "query": "show my declined payments",
+            "status": "ready",
+            "message": ""
+          },
+          {
+            "turn": 1,
+            "query": "the swiggy one",
+            "status": "ready",
+            "message": ""
+          }
+        ],
+        "final_status": "ready",
+        "selected_transaction": {
+          "decline_date": "2026-07-30",
+          "amount": 4303.43,
+          "merchant": "Swiggy Instamart",
+          "type": "Authorization",
+          "status": "Declined",
+          "transaction_date": "2026-07-30",
+          "transaction_description": "Swiggy Instamart"
+        },
+        "decline_detail_mode": true,
+        "decline_type_lock": null,
+        "elapsed_ms": 132.1,
+        "passed": true,
+        "fail_reasons": [],
+        "known_gap": true
+      },
+      {
+        "id": "decl-broad-004",
+        "scenario_type": "cold_start_broad",
+        "turns": [
+          "why do my payments keep failing",
+          "the first one"
+        ],
+        "quick": false,
+        "note": "implicit-signal open (no explicit 'decline' keyword) then ordinal",
+        "turn_results": [
+          {
+            "turn": 0,
+            "query": "why do my payments keep failing",
+            "status": "ready",
+            "message": ""
+          },
+          {
+            "turn": 1,
+            "query": "the first one",
+            "status": "ready",
+            "message": ""
+          }
+        ],
+        "final_status": "ready",
+        "selected_transaction": {
+          "id": 269,
+          "decline_date": "2026-08-03",
+          "amount": 30275.19,
+          "merchant": "Amazon India",
+          "decline_reason": "ACS Unavailable",
+          "acs_status": "U",
+          "decline_code": "R3",
+          "category": "ACS Unavailable",
+          "recommendation": "Retry later.",
+          "transaction_date": "2026-08-03",
+          "transaction_description": "Amazon India"
+        },
+        "decline_detail_mode": true,
+        "decline_type_lock": null,
+        "elapsed_ms": 29433.1,
+        "passed": true,
+        "fail_reasons": [],
+        "known_gap": true
+      },
+      {
+        "id": "decl-broad-005",
+        "scenario_type": "cold_start_broad",
+        "turns": [
+          "mere kitne payments fail hue hai",
+          "3rd wala kyun fail hua"
+        ],
+        "quick": true,
+        "note": "hinglish broad open ('how many of my payments failed') then hinglish ordinal narrow",
+        "turn_results": [
+          {
+            "turn": 0,
+            "query": "mere kitne payments fail hue hai",
+            "status": "ready",
+            "message": ""
+          },
+          {
+            "turn": 1,
+            "query": "3rd wala kyun fail hua",
+            "status": "ready",
+            "message": ""
+          }
+        ],
+        "final_status": "ready",
+        "selected_transaction": {
+          "decline_date": "2026-08-01",
+          "amount": 499,
+          "merchant": "Disney+ Hotstar",
+          "type": "Authentication",
+          "status": "Declined",
+          "transaction_date": "2026-08-01",
+          "transaction_description": "Disney+ Hotstar"
+        },
+        "decline_detail_mode": true,
+        "decline_type_lock": null,
+        "elapsed_ms": 20985,
+        "passed": true,
+        "fail_reasons": [],
+        "known_gap": true
+      },
+      {
+        "id": "decl-broad-006",
+        "scenario_type": "cold_start_broad",
+        "turns": [
+          "list all my declines",
+          "why was the 2000 rupee one declined"
+        ],
+        "quick": false,
+        "note": "broad list then amount-value narrow",
+        "turn_results": [
+          {
+            "turn": 0,
+            "query": "list all my declines",
+            "status": "clarify",
+            "message": "I wasn't able to understand your request clearly. Could you rephrase it? For example: 'Show my last 10 transactions', 'Why was my Swiggy payment declined?', or 'I want to dispute a charge from Amazon'"
+          },
+          {
+            "turn": 1,
+            "query": "why was the 2000 rupee one declined",
+            "status": "ready",
+            "message": ""
+          }
+        ],
+        "final_status": "ready",
+        "selected_transaction": null,
+        "decline_detail_mode": false,
+        "decline_type_lock": null,
+        "elapsed_ms": 13268,
+        "passed": true,
+        "fail_reasons": [],
+        "known_gap": true
+      },
+      {
+        "id": "decl-broad-007",
+        "scenario_type": "cold_start_broad",
+        "turns": [
+          "show declined transactions",
+          "the most recent one"
+        ],
+        "quick": false,
+        "note": "broad list then superlative ordinal narrow",
+        "turn_results": [
+          {
+            "turn": 0,
+            "query": "show declined transactions",
+            "status": "ready",
+            "message": ""
+          },
+          {
+            "turn": 1,
+            "query": "the most recent one",
+            "status": "clarify",
+            "message": "I couldn't find a match for that among these:\n  1. 2026-08-03 · Amazon India · ₹30275.19\n  2. 2026-08-03 · Amazon India · ₹8137.89\n  3. 2026-08-01 · Disney+ Hotstar · ₹499.0\n  4. 2026-08-01 · Amazon P"
+          }
+        ],
+        "final_status": "clarify",
+        "selected_transaction": null,
+        "decline_detail_mode": false,
+        "decline_type_lock": null,
+        "elapsed_ms": 187.3,
+        "passed": false,
+        "fail_reasons": [
+          "expected detail_mode=True (single decline narrowed), got False"
+        ],
+        "known_gap": true
+      },
+      {
+        "id": "decl-broad-008",
+        "scenario_type": "cold_start_broad",
+        "turns": [
+          "failed payments please",
+          "flipkart"
+        ],
+        "quick": false,
+        "note": "bare 'failed payments' open, bare merchant follow-up",
+        "turn_results": [
+          {
+            "turn": 0,
+            "query": "failed payments please",
+            "status": "ready",
+            "message": ""
+          },
+          {
+            "turn": 1,
+            "query": "flipkart",
+            "status": "clarify",
+            "message": "I couldn't find a match for that among these:\n  1. 2026-08-03 · Amazon India · ₹30275.19\n  2. 2026-08-03 · Amazon India · ₹8137.89\n  3. 2026-08-01 · Disney+ Hotstar · ₹499.0\n  4. 2026-08-01 · Amazon P"
+          }
+        ],
+        "final_status": "clarify",
+        "selected_transaction": null,
+        "decline_detail_mode": false,
+        "decline_type_lock": null,
+        "elapsed_ms": 232.3,
+        "passed": false,
+        "fail_reasons": [
+          "neither selected_transaction nor the narrowed list contains merchant 'flipkart' (final status='clarify', selected=None)"
+        ],
+        "known_gap": true
+      },
+      {
+        "id": "decl-broad-009",
+        "scenario_type": "cold_start_broad",
+        "turns": [
+          "kal se meri kai transactions decline ho rahi hai, dikhao",
+          "zomato wala"
+        ],
+        "quick": true,
+        "note": "hinglish complaint-style open + hinglish merchant reference",
+        "turn_results": [
+          {
+            "turn": 0,
+            "query": "kal se meri kai transactions decline ho rahi hai, dikhao",
+            "status": "ready",
+            "message": ""
+          },
+          {
+            "turn": 1,
+            "query": "zomato wala",
+            "status": "clarify",
+            "message": "I couldn't find a match for that among these:\n  1. 2026-08-05 · LIC · ₹24327.77\n  2. 2026-08-04 · Amazon India · ₹38590.97\nWhich one would you like to explain? You can say 'the first one', 'the second"
+          }
+        ],
+        "final_status": "clarify",
+        "selected_transaction": null,
+        "decline_detail_mode": false,
+        "decline_type_lock": null,
+        "elapsed_ms": 2758.8,
+        "passed": false,
+        "fail_reasons": [
+          "neither selected_transaction nor the narrowed list contains merchant 'zomato' (final status='clarify', selected=None)"
+        ],
+        "known_gap": true
+      },
+      {
+        "id": "decl-broad-010",
+        "scenario_type": "cold_start_broad",
+        "turns": [
+          "can you show me all my card declines",
+          "the last one on the list"
+        ],
+        "quick": false,
+        "note": "formal open + positional reference to end of list",
+        "turn_results": [
+          {
+            "turn": 0,
+            "query": "can you show me all my card declines",
+            "status": "clarify",
+            "message": "I wasn't able to understand your request clearly. Could you rephrase it? For example: 'Show my last 10 transactions', 'Why was my Swiggy payment declined?', or 'I want to dispute a charge from Amazon'"
+          },
+          {
+            "turn": 1,
+            "query": "the last one on the list",
+            "status": "clarify",
+            "message": "I wasn't able to understand your request clearly. Could you rephrase it? For example: 'Show my last 10 transactions', 'Why was my Swiggy payment declined?', or 'I want to dispute a charge from Amazon'"
+          }
+        ],
+        "final_status": "clarify",
+        "selected_transaction": null,
+        "decline_detail_mode": false,
+        "decline_type_lock": null,
+        "elapsed_ms": 41,
+        "passed": true,
+        "fail_reasons": [],
+        "known_gap": true
+      },
+      {
+        "id": "decl-broad-011",
+        "scenario_type": "cold_start_broad",
+        "turns": [
+          "my card keeps getting rejected, show me why",
+          "netflix"
+        ],
+        "quick": false,
+        "note": "frustrated-tone implicit open + merchant follow-up",
+        "turn_results": [
+          {
+            "turn": 0,
+            "query": "my card keeps getting rejected, show me why",
+            "status": "ready",
+            "message": ""
+          },
+          {
+            "turn": 1,
+            "query": "netflix",
+            "status": "clarify",
+            "message": "I couldn't find a match for that among these:\n  1. 2026-08-03 · Amazon India · ₹30275.19\n  2. 2026-08-03 · Amazon India · ₹8137.89\n  3. 2026-08-01 · Disney+ Hotstar · ₹499.0\n  4. 2026-08-01 · Amazon P"
+          }
+        ],
+        "final_status": "clarify",
+        "selected_transaction": null,
+        "decline_detail_mode": false,
+        "decline_type_lock": null,
+        "elapsed_ms": 1554.4,
+        "passed": false,
+        "fail_reasons": [
+          "neither selected_transaction nor the narrowed list contains merchant 'netflix' (final status='clarify', selected=None)"
+        ],
+        "known_gap": true
+      },
+      {
+        "id": "decl-broad-012",
+        "scenario_type": "cold_start_broad",
+        "turns": [
+          "declines list karo",
+          "4th wala"
+        ],
+        "quick": true,
+        "note": "hinglish 'list the declines' + hinglish ordinal ('4th wala')",
+        "turn_results": [
+          {
+            "turn": 0,
+            "query": "declines list karo",
+            "status": "ready",
+            "message": ""
+          },
+          {
+            "turn": 1,
+            "query": "4th wala",
+            "status": "ready",
+            "message": ""
+          }
+        ],
+        "final_status": "ready",
+        "selected_transaction": {
+          "decline_date": "2026-08-01",
+          "amount": 9028.59,
+          "merchant": "Amazon Pay",
+          "type": "Authentication",
+          "status": "Declined",
+          "transaction_date": "2026-08-01",
+          "transaction_description": "Amazon Pay"
+        },
+        "decline_detail_mode": true,
+        "decline_type_lock": null,
+        "elapsed_ms": 11238.4,
+        "passed": true,
+        "fail_reasons": [],
+        "known_gap": true
+      },
+      {
+        "id": "decl-broad-013",
+        "scenario_type": "cold_start_broad",
+        "turns": [
+          "show all failed transactions",
+          "the ajio one"
+        ],
+        "quick": false,
+        "note": "broad open then merchant-name narrow",
+        "turn_results": [
+          {
+            "turn": 0,
+            "query": "show all failed transactions",
+            "status": "ready",
+            "message": ""
+          },
+          {
+            "turn": 1,
+            "query": "the ajio one",
+            "status": "clarify",
+            "message": "I couldn't find a match for that among these:\n  1. 2026-08-03 · Amazon India · ₹30275.19\n  2. 2026-08-03 · Amazon India · ₹8137.89\n  3. 2026-08-01 · Disney+ Hotstar · ₹499.0\n  4. 2026-08-01 · Amazon P"
+          }
+        ],
+        "final_status": "clarify",
+        "selected_transaction": null,
+        "decline_detail_mode": false,
+        "decline_type_lock": null,
+        "elapsed_ms": 96.7,
+        "passed": false,
+        "fail_reasons": [
+          "neither selected_transaction nor the narrowed list contains merchant 'ajio' (final status='clarify', selected=None)"
+        ],
+        "known_gap": true
+      },
+      {
+        "id": "decl-broad-014",
+        "scenario_type": "cold_start_broad",
+        "turns": [
+          "why does my card get declined so much lately",
+          "second last one"
+        ],
+        "quick": false,
+        "note": "casual complaint open + reverse ordinal ('second last')",
+        "turn_results": [
+          {
+            "turn": 0,
+            "query": "why does my card get declined so much lately",
+            "status": "ready",
+            "message": ""
+          },
+          {
+            "turn": 1,
+            "query": "second last one",
+            "status": "ready",
+            "message": ""
+          }
+        ],
+        "final_status": "ready",
+        "selected_transaction": {
+          "id": 268,
+          "decline_date": "2026-07-17",
+          "amount": 2268.06,
+          "merchant": "HPCL",
+          "decline_reason": "Do Not Honor",
+          "decline_code": "5",
+          "category": "Do Not Honor",
+          "recommendation": "Please contact the card issuer.",
+          "transaction_date": "2026-07-17",
+          "transaction_description": "HPCL"
+        },
+        "decline_detail_mode": true,
+        "decline_type_lock": null,
+        "elapsed_ms": 35533.5,
+        "passed": true,
+        "fail_reasons": [],
+        "known_gap": true
+      },
+      {
+        "id": "decl-broad-015",
+        "scenario_type": "cold_start_broad",
+        "turns": [
+          "show declines",
+          "authentication ones only"
+        ],
+        "quick": false,
+        "note": "broad list then a TYPE filter follow-up (not a single-record pick) -- system should narrow the list to just that type, not force a single-record selection",
+        "turn_results": [
+          {
+            "turn": 0,
+            "query": "show declines",
+            "status": "ready",
+            "message": ""
+          },
+          {
+            "turn": 1,
+            "query": "authentication ones only",
+            "status": "clarify",
+            "message": "I couldn't find a match for that among these:\n  1. 2026-08-03 · Amazon India · ₹30275.19\n  2. 2026-08-03 · Amazon India · ₹8137.89\n  3. 2026-08-01 · Disney+ Hotstar · ₹499.0\n  4. 2026-08-01 · Amazon P"
+          }
+        ],
+        "final_status": "clarify",
+        "selected_transaction": null,
+        "decline_detail_mode": false,
+        "decline_type_lock": "authentication",
+        "elapsed_ms": 201.9,
+        "passed": true,
+        "fail_reasons": [],
+        "known_gap": true
+      },
+      {
+        "id": "decl-prefilt-001",
+        "scenario_type": "cold_start_prefiltered",
+        "turns": [
+          "why did my amazon transactions decline"
+        ],
+        "quick": true,
+        "note": "single-turn merchant-prefiltered open; detail mode iff exactly one Amazon decline exists, else a narrow clarify listing them",
+        "turn_results": [
+          {
+            "turn": 0,
+            "query": "why did my amazon transactions decline",
+            "status": "clarify",
+            "message": "I found 54 declined Amazon India payments. Which one would you like me to explain?\n  1. 2026-08-03 · Amazon India · ₹8137.89\n  2. 2026-08-03 · Amazon India · ₹30275.19\n  3. 2026-06-18 · Amazon India ·"
+          }
+        ],
+        "final_status": "clarify",
+        "selected_transaction": null,
+        "decline_detail_mode": false,
+        "decline_type_lock": null,
+        "elapsed_ms": 348.4,
+        "passed": true,
+        "fail_reasons": [],
+        "known_gap": true
+      },
+      {
+        "id": "decl-prefilt-002",
+        "scenario_type": "cold_start_prefiltered",
+        "turns": [
+          "why did my swiggy payments keep declining",
+          "the second one"
+        ],
+        "quick": true,
+        "note": "merchant-prefiltered open (multiple Swiggy declines expected) + ordinal follow-up narrow",
+        "turn_results": [
+          {
+            "turn": 0,
+            "query": "why did my swiggy payments keep declining",
+            "status": "clarify",
+            "message": "I found 39 declined Swiggy payments. Which one would you like me to explain?\n  1. 2026-07-30 · Swiggy Instamart · ₹4303.43\n  2. 2026-07-24 · Swiggy · ₹1623.72\n  3. 2026-07-22 · Swiggy · ₹1034.55\n  4. "
+          },
+          {
+            "turn": 1,
+            "query": "the second one",
+            "status": "ready",
+            "message": ""
+          }
+        ],
+        "final_status": "ready",
+        "selected_transaction": {
+          "id": 253,
+          "decline_date": "2026-07-24",
+          "amount": 1623.72,
+          "merchant": "Swiggy",
+          "decline_reason": "Insufficient Credit Limit",
+          "decline_code": "51",
+          "category": "Insufficient Credit Limit",
+          "recommendation": "Reduce amount or make a payment and retry.",
+          "decline_type": "authorization",
+          "transaction_date": "2026-07-24",
+          "transaction_description": "Swiggy"
+        },
+        "decline_detail_mode": true,
+        "decline_type_lock": "authorization",
+        "elapsed_ms": 1782.3,
+        "passed": true,
+        "fail_reasons": [],
+        "known_gap": true
+      },
+      {
+        "id": "decl-prefilt-003",
+        "scenario_type": "cold_start_prefiltered",
+        "turns": [
+          "zomato payment failed, why",
+          "most recent"
+        ],
+        "quick": false,
+        "note": "merchant-prefiltered decline open + superlative narrow",
+        "turn_results": [
+          {
+            "turn": 0,
+            "query": "zomato payment failed, why",
+            "status": "clarify",
+            "message": "I found 24 declined Zomato payments. Which one would you like me to explain?\n  1. 2026-07-26 · Zomato · ₹690.03\n  2. 2026-07-20 · Zomato · ₹558.45\n  3. 2026-07-17 · Zomato · ₹292.9\n  4. 2026-05-08 · Z"
+          },
+          {
+            "turn": 1,
+            "query": "most recent",
+            "status": "clarify",
+            "message": "I couldn't find a match for that among these:\n  1. 2026-07-26 · Zomato · ₹690.03\n  2. 2026-07-20 · Zomato · ₹558.45\n  3. 2026-07-17 · Zomato · ₹292.9\n  4. 2026-05-08 · Zomato · ₹1633.73\n  5. 2026-05-0"
+          }
+        ],
+        "final_status": "clarify",
+        "selected_transaction": null,
+        "decline_detail_mode": false,
+        "decline_type_lock": null,
+        "elapsed_ms": 326.6,
+        "passed": false,
+        "fail_reasons": [
+          "expected detail_mode=True (single decline narrowed), got False"
+        ],
+        "known_gap": true
+      },
+      {
+        "id": "decl-prefilt-004",
+        "scenario_type": "cold_start_prefiltered",
+        "turns": [
+          "mera flipkart ka payment kyun fail hua"
+        ],
+        "quick": true,
+        "note": "hinglish single-turn merchant-prefiltered open",
+        "turn_results": [
+          {
+            "turn": 0,
+            "query": "mera flipkart ka payment kyun fail hua",
+            "status": "clarify",
+            "message": "I found 41 declined Flipkart payments. Which one would you like me to explain?\n  1. 2026-05-12 · Flipkart · ₹34336.05\n  2. 2026-04-26 · Flipkart · ₹18746.51\n  3. 2026-02-02 · Flipkart · ₹27890.65\n  4."
+          }
+        ],
+        "final_status": "clarify",
+        "selected_transaction": null,
+        "decline_detail_mode": false,
+        "decline_type_lock": null,
+        "elapsed_ms": 64051.5,
+        "passed": true,
+        "fail_reasons": [],
+        "known_gap": true
+      },
+      {
+        "id": "decl-prefilt-005",
+        "scenario_type": "cold_start_prefiltered",
+        "turns": [
+          "why did my myntra order not go through",
+          "the 1200 rupee one"
+        ],
+        "quick": false,
+        "note": "merchant-prefiltered open (indirect 'not go through' phrasing) + amount narrow",
+        "turn_results": [
+          {
+            "turn": 0,
+            "query": "why did my myntra order not go through",
+            "status": "clarify",
+            "message": "I found 13 declined Myntra payments. Which one would you like me to explain?\nAuthentication declines:\n  1. 2026-07-22 · Myntra · ₹20504.0\n  2. 2026-05-14 · Myntra · ₹21313.19\n  3. 2026-05-13 · Myntra "
+          },
+          {
+            "turn": 1,
+            "query": "the 1200 rupee one",
+            "status": "clarify",
+            "message": "I couldn't find a match for that among these:\n  1. 2026-07-22 · Myntra · ₹20504.0\n  2. 2026-05-14 · Myntra · ₹21313.19\n  3. 2026-05-13 · Myntra · ₹15349.93\n  4. 2026-04-23 · Myntra · ₹27153.33\n  5. 20"
+          }
+        ],
+        "final_status": "clarify",
+        "selected_transaction": null,
+        "decline_detail_mode": false,
+        "decline_type_lock": null,
+        "elapsed_ms": 2580.7,
+        "passed": true,
+        "fail_reasons": [],
+        "known_gap": true
+      },
+      {
+        "id": "decl-prefilt-006",
+        "scenario_type": "cold_start_prefiltered",
+        "turns": [
+          "all my ola declines"
+        ],
+        "quick": false,
+        "note": "bare merchant+decline noun phrase, no verb -- single turn prefiltered",
+        "turn_results": [
+          {
+            "turn": 0,
+            "query": "all my ola declines",
+            "status": "clarify",
+            "message": "I wasn't able to understand your request clearly. Could you rephrase it? For example: 'Show my last 10 transactions', 'Why was my Swiggy payment declined?', or 'I want to dispute a charge from Amazon'"
+          }
+        ],
+        "final_status": "clarify",
+        "selected_transaction": null,
+        "decline_detail_mode": false,
+        "decline_type_lock": null,
+        "elapsed_ms": 122.5,
+        "passed": false,
+        "fail_reasons": [
+          "neither selected_transaction nor the narrowed list contains merchant 'ola' (final status='clarify', selected=None)"
+        ],
+        "known_gap": true
+      },
+      {
+        "id": "decl-prefilt-007",
+        "scenario_type": "cold_start_prefiltered",
+        "turns": [
+          "uber payment declined why",
+          "3rd one"
+        ],
+        "quick": false,
+        "note": "merchant-prefiltered open + ordinal narrow",
+        "turn_results": [
+          {
+            "turn": 0,
+            "query": "uber payment declined why",
+            "status": "clarify",
+            "message": "I found 20 declined Uber payments. Which one would you like me to explain?\n  1. 2026-07-30 · Uber · ₹1381.39\n  2. 2026-07-08 · Uber · ₹1303.66\n  3. 2026-06-13 · Uber · ₹1020.47\n  4. 2026-04-14 · Uber "
+          },
+          {
+            "turn": 1,
+            "query": "3rd one",
+            "status": "ready",
+            "message": ""
+          }
+        ],
+        "final_status": "ready",
+        "selected_transaction": {
+          "id": 76,
+          "decline_date": "2026-06-13",
+          "amount": 1020.47,
+          "merchant": "Uber",
+          "decline_reason": "ACS Timeout",
+          "acs_status": "U",
+          "decline_code": "R2",
+          "category": "ACS Timeout",
+          "recommendation": "Retry after some time.",
+          "decline_type": "authentication",
+          "transaction_date": "2026-06-13",
+          "transaction_description": "Uber"
+        },
+        "decline_detail_mode": true,
+        "decline_type_lock": "authentication",
+        "elapsed_ms": 2131.7,
+        "passed": true,
+        "fail_reasons": [],
+        "known_gap": true
+      },
+      {
+        "id": "decl-prefilt-008",
+        "scenario_type": "cold_start_prefiltered",
+        "turns": [
+          "bigbasket ka order fail ho gaya, kyun"
+        ],
+        "quick": true,
+        "note": "hinglish single-turn merchant-prefiltered open",
+        "turn_results": [
+          {
+            "turn": 0,
+            "query": "bigbasket ka order fail ho gaya, kyun",
+            "status": "ready",
+            "message": ""
+          }
+        ],
+        "final_status": "ready",
+        "selected_transaction": null,
+        "decline_detail_mode": false,
+        "decline_type_lock": null,
+        "elapsed_ms": 34921.8,
+        "passed": false,
+        "fail_reasons": [
+          "neither selected_transaction nor the narrowed list contains merchant 'bigbasket' (final status='ready', selected=None)"
+        ],
+        "known_gap": true
+      },
+      {
+        "id": "decl-prefilt-009",
+        "scenario_type": "cold_start_prefiltered",
+        "turns": [
+          "why did my starbucks card payment get declined at checkout"
+        ],
+        "quick": false,
+        "note": "full-sentence merchant-prefiltered open, detailed checkout framing",
+        "turn_results": [
+          {
+            "turn": 0,
+            "query": "why did my starbucks card payment get declined at checkout",
+            "status": "clarify",
+            "message": "I found 11 declined Starbucks payments. Which one would you like me to explain?\nAuthentication declines:\n  1. 2026-07-20 · Starbucks · ₹734.68\n  2. 2026-01-10 · Starbucks · ₹966.52\n  3. 2025-12-19 · S"
+          }
+        ],
+        "final_status": "clarify",
+        "selected_transaction": null,
+        "decline_detail_mode": false,
+        "decline_type_lock": null,
+        "elapsed_ms": 10624,
+        "passed": true,
+        "fail_reasons": [],
+        "known_gap": true
+      },
+      {
+        "id": "decl-prefilt-010",
+        "scenario_type": "cold_start_prefiltered",
+        "turns": [
+          "dominos payment kyun decline hua",
+          "kal wala"
+        ],
+        "quick": false,
+        "note": "hinglish merchant-prefiltered open + hinglish relative-date narrow ('yesterday's one')",
+        "turn_results": [
+          {
+            "turn": 0,
+            "query": "dominos payment kyun decline hua",
+            "status": "clarify",
+            "message": "I wasn't able to understand your request clearly. Could you rephrase it? For example: 'Show my last 10 transactions', 'Why was my Swiggy payment declined?', or 'I want to dispute a charge from Amazon'"
+          },
+          {
+            "turn": 1,
+            "query": "kal wala",
+            "status": "clarify",
+            "message": "I wasn't able to understand your request clearly. Could you rephrase it? For example: 'Show my last 10 transactions', 'Why was my Swiggy payment declined?', or 'I want to dispute a charge from Amazon'"
+          }
+        ],
+        "final_status": "clarify",
+        "selected_transaction": null,
+        "decline_detail_mode": false,
+        "decline_type_lock": null,
+        "elapsed_ms": 109.2,
+        "passed": true,
+        "fail_reasons": [],
+        "known_gap": true
+      },
+      {
+        "id": "decl-prefilt-011",
+        "scenario_type": "cold_start_prefiltered",
+        "turns": [
+          "why did my netflix subscription payment fail"
+        ],
+        "quick": false,
+        "note": "single-turn subscription-merchant prefiltered open, likely resolves to a single record without further narrowing",
+        "turn_results": [
+          {
+            "turn": 0,
+            "query": "why did my netflix subscription payment fail",
+            "status": "clarify",
+            "message": "I found 5 declined Netflix payments. Which one would you like me to explain?\nAuthentication declines:\n  1. 2026-06-05 · Netflix · ₹649.0\n\nAuthorization declines:\n  2. 2026-04-29 · Netflix · ₹149.0\n  3"
+          }
+        ],
+        "final_status": "clarify",
+        "selected_transaction": null,
+        "decline_detail_mode": false,
+        "decline_type_lock": null,
+        "elapsed_ms": 405.3,
+        "passed": true,
+        "fail_reasons": [],
+        "known_gap": true
+      },
+      {
+        "id": "decl-prefilt-012",
+        "scenario_type": "cold_start_prefiltered",
+        "turns": [
+          "why is my zepto order showing as declined",
+          "the one from this week"
+        ],
+        "quick": false,
+        "note": "merchant-prefiltered open + relative-date follow-up narrow",
+        "turn_results": [
+          {
+            "turn": 0,
+            "query": "why is my zepto order showing as declined",
+            "status": "clarify",
+            "message": "I found 8 declined Zepto payments. Which one would you like me to explain?\n  1. 2026-05-31 · Zepto · ₹4197.93\n  2. 2026-04-21 · Zepto · ₹3077.94\n  3. 2026-02-28 · Zepto · ₹2436.7\n  4. 2026-02-12 · Zep"
+          },
+          {
+            "turn": 1,
+            "query": "the one from this week",
+            "status": "clarify",
+            "message": "I couldn't find a match for that among these:\n  1. 2026-05-31 · Zepto · ₹4197.93\n  2. 2026-04-21 · Zepto · ₹3077.94\n  3. 2026-02-28 · Zepto · ₹2436.7\n  4. 2026-02-12 · Zepto · ₹1281.96\n  5. 2025-12-13"
+          }
+        ],
+        "final_status": "clarify",
+        "selected_transaction": null,
+        "decline_detail_mode": false,
+        "decline_type_lock": null,
+        "elapsed_ms": 21628.5,
+        "passed": true,
+        "fail_reasons": [],
+        "known_gap": true
+      },
+      {
+        "id": "decl-prefilt-013",
+        "scenario_type": "cold_start_prefiltered",
+        "turns": [
+          "why did my apollo pharmacy transaction not process"
+        ],
+        "quick": false,
+        "note": "qualified merchant avoids ambiguous bare 'apollo'; indirect 'not process' phrasing",
+        "turn_results": [
+          {
+            "turn": 0,
+            "query": "why did my apollo pharmacy transaction not process",
+            "status": "clarify",
+            "message": "I found 4 declined Apollo Pharmacy payments. Which one would you like me to explain?\nAuthentication declines:\n  1. 2025-10-20 · Apollo Pharmacy · ₹5083.98\n  2. 2025-10-05 · Apollo Pharmacy · ₹7307.56\n"
+          }
+        ],
+        "final_status": "clarify",
+        "selected_transaction": null,
+        "decline_detail_mode": false,
+        "decline_type_lock": null,
+        "elapsed_ms": 118393.8,
+        "passed": true,
+        "fail_reasons": [],
+        "known_gap": true
+      },
+      {
+        "id": "decl-prefilt-014",
+        "scenario_type": "cold_start_prefiltered",
+        "turns": [
+          "why did my authentication declines happen on amazon specifically",
+          "the first one"
+        ],
+        "quick": false,
+        "note": "merchant + decline_type prefiltered open, then ordinal narrow within that filtered set",
+        "turn_results": [
+          {
+            "turn": 0,
+            "query": "why did my authentication declines happen on amazon specifically",
+            "status": "clarify",
+            "message": "I found 22 declined Amazon India payments. Which one would you like me to explain?\n  1. 2026-08-03 · Amazon India · ₹8137.89\n  2. 2026-08-03 · Amazon India · ₹30275.19\n  3. 2026-06-18 · Amazon India ·"
+          },
+          {
+            "turn": 1,
+            "query": "the first one",
+            "status": "ready",
+            "message": ""
+          }
+        ],
+        "final_status": "ready",
+        "selected_transaction": {
+          "id": 273,
+          "decline_date": "2026-08-03",
+          "amount": 8137.89,
+          "merchant": "Amazon India",
+          "decline_reason": "OTP Failure",
+          "acs_status": "N",
+          "decline_code": "R1",
+          "category": "OTP Failure",
+          "recommendation": "Retry transaction with correct OTP.",
+          "decline_type": "authentication",
+          "transaction_date": "2026-08-03",
+          "transaction_description": "Amazon India"
+        },
+        "decline_detail_mode": true,
+        "decline_type_lock": "authentication",
+        "elapsed_ms": 1998.7,
+        "passed": true,
+        "fail_reasons": [],
+        "known_gap": true
+      },
+      {
+        "id": "decl-prefilt-015",
+        "scenario_type": "cold_start_prefiltered",
+        "turns": [
+          "insufficient balance declines on my swiggy instamart orders"
+        ],
+        "quick": false,
+        "note": "merchant + semantic decline-type phrase ('insufficient balance' -> authorization) prefiltered open",
+        "turn_results": [
+          {
+            "turn": 0,
+            "query": "insufficient balance declines on my swiggy instamart orders",
+            "status": "clarify",
+            "message": "I found 3 declined Swiggy Instamart payments. Which one would you like me to explain?\n  1. 2026-07-30 · Swiggy Instamart · ₹4303.43\n  2. 2026-06-09 · Swiggy Instamart · ₹3475.12\n  3. 2026-03-12 · Swig"
+          }
+        ],
+        "final_status": "clarify",
+        "selected_transaction": null,
+        "decline_detail_mode": false,
+        "decline_type_lock": "authorization",
+        "elapsed_ms": 227.2,
+        "passed": true,
+        "fail_reasons": [],
+        "known_gap": true
+      }
+    ]
+  }
+}

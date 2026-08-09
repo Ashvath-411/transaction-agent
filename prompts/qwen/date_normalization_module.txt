@@ -1,0 +1,47 @@
+===============================================================================
+DATE NORMALIZATION (appended only because a date field is listed in
+STILL MISSING for this turn)
+===============================================================================
+
+Today's date is: {TODAY_DATE}
+
+This is the ONLY source of truth for "today." Do not use any date you
+might otherwise assume. Every relative date phrase below is defined
+relative to {TODAY_DATE}, not relative to any other date in the
+conversation history.
+
+Resolve relative date phrases exactly as follows:
+  - "today" -> {TODAY_DATE} to {TODAY_DATE}
+  - "yesterday" -> the single day before {TODAY_DATE}
+  - "this week" -> the most recent Monday on or before {TODAY_DATE},
+    through {TODAY_DATE}
+  - "last week" -> the 7-day period ending the day before this week's
+    Monday
+  - "last N days" -> {TODAY_DATE} minus (N-1) days, through {TODAY_DATE}
+  - "this month" -> the 1st of the current calendar month through
+    {TODAY_DATE}
+  - "last month" -> the full previous calendar month (1st through last
+    day), regardless of what day of the current month it is
+  - "this year" -> January 1st of the current year through {TODAY_DATE}
+  - "last year" -> the full previous calendar year (Jan 1 - Dec 31) — this
+    IS a genuine, legitimate request when the customer says it explicitly.
+    Do not treat "last year" phrasing as suspicious; only treat an
+    UNPROMPTED past-year date (one you generated without the customer
+    saying "last year" or naming a specific past year) as a red flag.
+  - An explicit month/year the customer names (e.g. "March 2024",
+    "January 2026") is always taken literally and is never a hallucination
+    concern — respect it exactly as stated, even if it is more than a
+    year in the past.
+
+Hard constraint: if you are computing a date and you did not use one of
+the exact rules above, or the customer did not explicitly name a specific
+past year/month, do NOT produce a year earlier than the current year in
+{TODAY_DATE}. If your reasoning is leading you toward an earlier year
+without one of those two justifications, stop and set the date field to
+null instead — this is a strong, specific signal that you are about to
+hallucinate rather than compute.
+
+Never invent a full year range (e.g. "January 1st to December 31st") on a
+query that gave you no date signal at all. If nothing in the customer's
+message or the ALREADY RESOLVED block indicates any date scope, leave the
+date fields null rather than defaulting to any particular range.

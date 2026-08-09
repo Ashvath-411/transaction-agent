@@ -1,0 +1,27 @@
+Date,Amount,Merchant,Decline Reason,ACS,Decline Code,Category,Recommendation
+2026-07-19,3498.85,HPCL,Authentication Abandoned,A,R4,Authentication Abandoned,Complete authentication and retry.
+2026-07-14,29698.83,Croma,ACS Timeout,U,R2,ACS Timeout,Retry after some time.
+2026-07-30,1381.39,Uber,OTP Failure,N,R1,OTP Failure,Retry transaction with correct OTP.
+2026-07-20,15428.47,Nykaa,ACS Timeout,U,R2,ACS Timeout,Retry after some time.
+2026-08-01,499.0,Disney+ Hotstar,OTP Failure,N,R1,OTP Failure,Retry transaction with correct OTP.
+2026-07-14,13714.17,Paytm,ACS Unavailable,U,R3,ACS Unavailable,Retry later.
+2026-07-04,1671.59,BigBasket,ACS Timeout,U,R2,ACS Timeout,Retry after some time.
+2026-07-22,20504.0,Myntra,ACS Timeout,U,R2,ACS Timeout,Retry after some time.
+2026-07-20,734.68,Starbucks,ACS Timeout,U,R2,ACS Timeout,Retry after some time.
+2026-07-11,699.77,Swiggy,ACS Unavailable,U,R3,ACS Unavailable,Retry later.
+2026-07-11,17008.43,Air India,ACS Timeout,U,R2,ACS Timeout,Retry after some time.
+2026-08-01,12116.17,HDFC ERGO,3DS Rejected,R,R5,3DS Rejected,Contact issuer.
+2026-07-22,1412.18,IndianOil,OTP Failure,N,R1,OTP Failure,Retry transaction with correct OTP.
+2026-07-02,2353.62,Blinkit,ACS Unavailable,U,R3,ACS Unavailable,Retry later.
+2026-07-30,9462.81,Tata CLiQ,OTP Failure,N,R1,OTP Failure,Retry transaction with correct OTP.
+2026-07-20,558.45,Zomato,OTP Failure,N,R1,OTP Failure,Retry transaction with correct OTP.
+2026-07-03,22786.89,IndiGo,OTP Failure,N,R1,OTP Failure,Retry transaction with correct OTP.
+2026-07-08,1303.66,Uber,Authentication Abandoned,A,R4,Authentication Abandoned,Complete authentication and retry.
+2026-08-03,30275.19,Amazon India,ACS Unavailable,U,R3,ACS Unavailable,Retry later.
+2026-08-01,9028.59,Amazon Pay,Authentication Abandoned,A,R4,Authentication Abandoned,Complete authentication and retry.
+2026-07-26,690.03,Zomato,ACS Unavailable,U,R3,ACS Unavailable,Retry later.
+2026-07-12,2576.79,Swiggy Instamart,OTP Failure,N,R1,OTP Failure,Retry transaction with correct OTP.
+2026-08-03,8137.89,Amazon India,OTP Failure,N,R1,OTP Failure,Retry transaction with correct OTP.
+2026-07-17,292.9,Zomato,OTP Failure,N,R1,OTP Failure,Retry transaction with correct OTP.
+2026-07-03,1121.27,Domino's,Authentication Abandoned,A,R4,Authentication Abandoned,Complete authentication and retry.
+2026-07-11,599.0,Jio,OTP Failure,N,R1,OTP Failure,Retry transaction with correct OTP.

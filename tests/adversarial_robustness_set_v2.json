@@ -1,0 +1,398 @@
+{
+  "description": "Adversarial intent-robustness eval v2 — DISJOINT from the corpus by construction: uses held-out merchants (myntra/paytm/rapido/big basket/ola/cred/bookmyshow — never generated into the corpus) AND phrasings structurally different from rag/corpus_generator.py templates, so a hit measures generalization, not memorization. Covers both polarities of recognize/don't-recognize, the 'recognonnize' typo class, and every Part-A regression case. expected_intent 'clarify' = genuinely too ambiguous to route standalone; 'out_of_scope' includes affirmative recognition/ownership statements (must NOT trigger a dispute).",
+  "cases": [
+    {
+      "query": "pull up what i bought on myntra",
+      "expected_intent": "inquire"
+    },
+    {
+      "query": "how much went to paytm this week",
+      "expected_intent": "inquire"
+    },
+    {
+      "query": "any ola rides on my card lately",
+      "expected_intent": "inquire"
+    },
+    {
+      "query": "rundown of my cred payments",
+      "expected_intent": "inquire"
+    },
+    {
+      "query": "bookmyshow spends this month",
+      "expected_intent": "inquire"
+    },
+    {
+      "query": "wot did i drop at big basket",
+      "expected_intent": "inquire"
+    },
+    {
+      "query": "gimme the rapido stuff",
+      "expected_intent": "inquire"
+    },
+    {
+      "query": "where's my money going on groceries",
+      "expected_intent": "inquire"
+    },
+    {
+      "query": "biggest thing i paid for last month",
+      "expected_intent": "inquire"
+    },
+    {
+      "query": "did anything above 3000 hit my card",
+      "expected_intent": "inquire"
+    },
+    {
+      "query": "my paytm history please",
+      "expected_intent": "inquire"
+    },
+    {
+      "query": "show wot i spent on travel",
+      "expected_intent": "inquire"
+    },
+    {
+      "query": "list everything from myntra",
+      "expected_intent": "inquire"
+    },
+    {
+      "query": "how many times did i use ola",
+      "expected_intent": "inquire"
+    },
+    {
+      "query": "spending breakdown for fuel",
+      "expected_intent": "inquire"
+    },
+    {
+      "query": "my paytm payment bounced",
+      "expected_intent": "decline"
+    },
+    {
+      "query": "the ola ride wouldnt charge",
+      "expected_intent": "decline"
+    },
+    {
+      "query": "cred kept rejecting my card",
+      "expected_intent": "decline"
+    },
+    {
+      "query": "couldnt get big basket to accept payment",
+      "expected_intent": "decline"
+    },
+    {
+      "query": "myntra checkout got knocked back",
+      "expected_intent": "decline"
+    },
+    {
+      "query": "why is my card getting turned down",
+      "expected_intent": "decline"
+    },
+    {
+      "query": "the bookmyshow booking wouldnt pay through",
+      "expected_intent": "decline"
+    },
+    {
+      "query": "payment to rapido bounced back",
+      "expected_intent": "decline"
+    },
+    {
+      "query": "card got knocked back at checkout",
+      "expected_intent": "decline"
+    },
+    {
+      "query": "y wont my card work on paytm",
+      "expected_intent": "decline"
+    },
+    {
+      "query": "everything im trying to buy gets refused",
+      "expected_intent": "decline"
+    },
+    {
+      "query": "my transaction bounced twice today",
+      "expected_intent": "decline"
+    },
+    {
+      "query": "declined the paymnt at big basket",
+      "expected_intent": "decline"
+    },
+    {
+      "query": "card keeps getting refused",
+      "expected_intent": "decline"
+    },
+    {
+      "query": "no clue what this myntra charge is",
+      "expected_intent": "dispute"
+    },
+    {
+      "query": "that paytm thing on my card, i never bought that",
+      "expected_intent": "dispute"
+    },
+    {
+      "query": "the ola charge — that was never me",
+      "expected_intent": "dispute"
+    },
+    {
+      "query": "big basket bill i have zero memory of",
+      "expected_intent": "dispute"
+    },
+    {
+      "query": "cred payment i definitely didnt authorise",
+      "expected_intent": "dispute"
+    },
+    {
+      "query": "flag the rapido charge, not mine",
+      "expected_intent": "dispute"
+    },
+    {
+      "query": "somebody's been using my card at bookmyshow",
+      "expected_intent": "dispute"
+    },
+    {
+      "query": "i recognonnize nothing about this charge",
+      "expected_intent": "dispute"
+    },
+    {
+      "query": "dont reconize the paytm one",
+      "expected_intent": "dispute"
+    },
+    {
+      "query": "i dont recognonize this transaction",
+      "expected_intent": "dispute"
+    },
+    {
+      "query": "this myntra charge is bogus, raise it",
+      "expected_intent": "dispute"
+    },
+    {
+      "query": "challenge the ola charge please",
+      "expected_intent": "dispute"
+    },
+    {
+      "query": "get this fraudulent big basket charge off",
+      "expected_intent": "dispute"
+    },
+    {
+      "query": "i wanna contest the cred payment",
+      "expected_intent": "dispute"
+    },
+    {
+      "query": "someone charged my card at rapido without asking",
+      "expected_intent": "dispute"
+    },
+    {
+      "query": "that isnt a charge i made",
+      "expected_intent": "dispute"
+    },
+    {
+      "query": "i never okayed this payment",
+      "expected_intent": "dispute"
+    },
+    {
+      "query": "this one on my statement is a stranger to me",
+      "expected_intent": "dispute"
+    },
+    {
+      "query": "yeah that myntra charge is mine",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "query": "i recognise the paytm one, all good",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "query": "yep i did make the ola payment",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "query": "the big basket charge is legit, that was me",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "query": "i do remember buying from cred",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "query": "that bookmyshow booking was definitely me",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "query": "the rapido charge checks out, i recognise it",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "query": "yes i authorised the myntra payment",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "query": "i know that charge, it's fine",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "query": "that one's legit, i made it",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "query": "bump up my credit limit",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "query": "freeze the card for now",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "query": "convert this to emi",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "query": "how many reward points do i have",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "query": "whats the weather in mumbai",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "query": "write me a poem about credit cards",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "query": "update my billing address please",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "query": "what's my outstanding balance",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "query": "huh?",
+      "expected_intent": "clarify"
+    },
+    {
+      "query": "wat",
+      "expected_intent": "clarify"
+    },
+    {
+      "query": "??",
+      "expected_intent": "clarify"
+    },
+    {
+      "query": "help",
+      "expected_intent": "clarify"
+    },
+    {
+      "query": "idk",
+      "expected_intent": "clarify"
+    },
+    {
+      "query": "hmm",
+      "expected_intent": "clarify"
+    },
+    {
+      "query": "this one",
+      "expected_intent": "clarify"
+    },
+    {
+      "query": "ok sure",
+      "expected_intent": "clarify"
+    },
+    {
+      "query": "uhh",
+      "expected_intent": "clarify"
+    },
+    {
+      "query": "the third",
+      "expected_intent": "clarify"
+    },
+    {
+      "query": "i dont recognize",
+      "expected_intent": "dispute"
+    },
+    {
+      "query": "not mine",
+      "expected_intent": "dispute",
+      "regression": true
+    },
+    {
+      "query": "wasnt me",
+      "expected_intent": "dispute",
+      "regression": true
+    },
+    {
+      "query": "it wasnt me",
+      "expected_intent": "dispute",
+      "regression": true
+    },
+    {
+      "query": "didnt do this",
+      "expected_intent": "dispute"
+    },
+    {
+      "query": "dont know this merchant",
+      "expected_intent": "dispute",
+      "regression": true
+    },
+    {
+      "query": "unauthorised charge",
+      "expected_intent": "dispute"
+    },
+    {
+      "query": "why declined",
+      "expected_intent": "decline"
+    },
+    {
+      "query": "card not working",
+      "expected_intent": "decline",
+      "regression": true
+    },
+    {
+      "query": "cant pay",
+      "expected_intent": "decline",
+      "regression": true
+    },
+    {
+      "query": "my card keeps declining",
+      "expected_intent": "decline",
+      "regression": true
+    },
+    {
+      "query": "show txns",
+      "expected_intent": "inquire"
+    },
+    {
+      "query": "wat did i spend",
+      "expected_intent": "inquire"
+    },
+    {
+      "query": "wat i bought",
+      "expected_intent": "inquire"
+    },
+    {
+      "query": "i recognize the transaction",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "query": "i do recognize this charge",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "query": "i recognise this transaction",
+      "expected_intent": "out_of_scope"
+    },
+    {
+      "query": "the swiggy charge to my card failed",
+      "expected_intent": "decline"
+    },
+    {
+      "query": "i didn't authorize this failed swiggy payment",
+      "expected_intent": "dispute"
+    },
+    {
+      "query": "the payment to flipkart wasn't successful",
+      "expected_intent": "decline",
+      "regression": true
+    },
+    {
+      "query": "the rejected payment to amazon wasn't authorized by me",
+      "expected_intent": "dispute",
+      "regression": true
+    }
+  ]
+}

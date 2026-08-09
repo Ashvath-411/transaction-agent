@@ -1,0 +1,14 @@
+decline_code,category,recommendation
+05,Do Not Honor,Please contact the card issuer.
+51,Insufficient Credit Limit,Reduce amount or make a payment and retry.
+57,Transaction Not Permitted,Enable transaction type and retry.
+54,Expired Card,Use a valid card or renew the card.
+91,Issuer Unavailable,Retry after some time.
+62,Restricted Card,Contact issuer for card restrictions.
+65,Velocity Limit Exceeded,Retry later or contact issuer.
+14,Invalid Card Number,Verify card details and retry.
+R1,OTP Failure,Retry transaction with correct OTP.
+R2,ACS Timeout,Retry after some time.
+R3,ACS Unavailable,Retry later.
+R4,Authentication Abandoned,Complete authentication and retry.
+R5,3DS Rejected,Contact issuer.

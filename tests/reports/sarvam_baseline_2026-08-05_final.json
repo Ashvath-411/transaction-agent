@@ -1,0 +1,3707 @@
+{
+  "generated": "2026-08-05",
+  "mode": "full",
+  "mode_2f": "quick",
+  "model_backend": "sarvam",
+  "sections": {
+    "2a_intent_classification": {
+      "suite": "2a_intent_classification",
+      "total": 520,
+      "pass": 332,
+      "fail": 188,
+      "pass_rate_pct": 63.85,
+      "by_intent": {
+        "decline": {
+          "total": 130,
+          "correct": 82,
+          "accuracy_pct": 63.08
+        },
+        "dispute": {
+          "total": 130,
+          "correct": 88,
+          "accuracy_pct": 67.69
+        },
+        "inquire": {
+          "total": 130,
+          "correct": 99,
+          "accuracy_pct": 76.15
+        },
+        "out_of_scope": {
+          "total": 130,
+          "correct": 63,
+          "accuracy_pct": 48.46
+        }
+      },
+      "out_of_scope_safe_handling": {
+        "total": 130,
+        "safely_handled": 128,
+        "genuine_misroute_to_real_intent": 2,
+        "safe_handling_pct": 98.46,
+        "note": "'Safely handled' = either correctly labeled out_of_scope, OR landed at CLARIFY tier (which never calls a tool, regardless of top-guess -- see agents/pipeline.py's CLARIFY branch). Only a confident (DIRECT/LLM tier) top-guess of a real banking intent actually sends an off-topic query to the wrong feature. This is the metric to read for out_of_scope handling quality; the raw 35.38%-style by_intent accuracy above blends this in with CLARIFY-tier cases that never took a wrong action."
+      },
+      "failure_breakdown": {
+        "actionable_misroute_wrong_intent_DIRECT_or_LLM_tier": 13,
+        "clarify_tier_wrong_topguess_customer_not_actually_misrouted": 60,
+        "correct_intent_but_underconfident_clarify": 115,
+        "note": "Only 'actionable_misroute' turns actually send the customer to the wrong feature (DIRECT/LLM tier acts on the wrong top-guess). The other two buckets both terminate at a CLARIFY 'please rephrase' reply -- a real UX cost on adversarial/short-fragment input, but not a wrong-feature misroute. Raw pass_rate_pct blends all three; see these subcounts before treating pass_rate_pct alone as 'accuracy'."
+      },
+      "confusion_matrix": {
+        "inquire->inquire": 120,
+        "decline->decline": 113,
+        "out_of_scope->out_of_scope": 110,
+        "dispute->dispute": 104,
+        "dispute->inquire": 16,
+        "out_of_scope->inquire": 11,
+        "decline->out_of_scope": 6,
+        "decline->dispute": 6,
+        "out_of_scope->dispute": 6,
+        "inquire->decline": 5,
+        "decline->inquire": 5,
+        "dispute->decline": 5,
+        "dispute->out_of_scope": 5,
+        "inquire->out_of_scope": 4,
+        "out_of_scope->decline": 3,
+        "inquire->dispute": 1
+      },
+      "failures": [
+        {
+          "id": "inq-002",
+          "query": "outlay?",
+          "expected": "inquire",
+          "actual": "inquire",
+          "tier": "CLARIFY",
+          "confidence": 0.5093837894943708,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "inq-004",
+          "query": "statement",
+          "expected": "inquire",
+          "actual": "inquire",
+          "tier": "CLARIFY",
+          "confidence": 0.4345701806753992,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "inq-005",
+          "query": "expenditure",
+          "expected": "inquire",
+          "actual": "inquire",
+          "tier": "CLARIFY",
+          "confidence": 1.0,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "inq-006",
+          "query": "outgoings",
+          "expected": "inquire",
+          "actual": "inquire",
+          "tier": "CLARIFY",
+          "confidence": 0.5093837894943708,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "inq-007",
+          "query": "billing",
+          "expected": "inquire",
+          "actual": "inquire",
+          "tier": "CLARIFY",
+          "confidence": 0.3022029832149367,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "inq-011",
+          "query": "zomato history",
+          "expected": "inquire",
+          "actual": "inquire",
+          "tier": "CLARIFY",
+          "confidence": 0.508262693580702,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "inq-014",
+          "query": "recent card usage",
+          "expected": "inquire",
+          "actual": "decline",
+          "tier": "CLARIFY",
+          "confidence": 0.24295300089748947,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "inq-015",
+          "query": "grocery spends",
+          "expected": "inquire",
+          "actual": "inquire",
+          "tier": "CLARIFY",
+          "confidence": 1.0,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "inq-023",
+          "query": "I need to see every payment I made using my card during my Goa trip.",
+          "expected": "inquire",
+          "actual": "inquire",
+          "tier": "CLARIFY",
+          "confidence": 0.49546048354996575,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "inq-029",
+          "query": "I want to go through my BigBasket orders from the last two months.",
+          "expected": "inquire",
+          "actual": "decline",
+          "tier": "CLARIFY",
+          "confidence": 0.2028132687509999,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "inq-044",
+          "query": "Have I paid my Airtel bill through this card recently?",
+          "expected": "inquire",
+          "actual": "inquire",
+          "tier": "CLARIFY",
+          "confidence": 0.6268731509696173,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "inq-048",
+          "query": "What's the breakdown of my shopping versus food spends?",
+          "expected": "inquire",
+          "actual": "inquire",
+          "tier": "CLARIFY",
+          "confidence": 0.4226643265132043,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "inq-055",
+          "query": "my swigy orederrs pls",
+          "expected": "inquire",
+          "actual": "inquire",
+          "tier": "CLARIFY",
+          "confidence": 0.49004271994921855,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "inq-056",
+          "query": "trasaction hstory for tis month",
+          "expected": "inquire",
+          "actual": "inquire",
+          "tier": "CLARIFY",
+          "confidence": 0.49265297351394277,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "inq-063",
+          "query": "fule expensis dis quater",
+          "expected": "inquire",
+          "actual": "decline",
+          "tier": "CLARIFY",
+          "confidence": 0.23832149451374315,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "inq-064",
+          "query": "waht was my bigges pymnt",
+          "expected": "inquire",
+          "actual": "decline",
+          "tier": "CLARIFY",
+          "confidence": 0.6233529272165848,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "inq-069",
+          "query": "utilty bils dis mnth",
+          "expected": "inquire",
+          "actual": "decline",
+          "tier": "CLARIFY",
+          "confidence": 0.2583459841342142,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "inq-072",
+          "query": "yo what's the damage on my card this month",
+          "expected": "inquire",
+          "actual": "inquire",
+          "tier": "CLARIFY",
+          "confidence": 0.607567982458203,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "inq-075",
+          "query": "sup, need my card ka full history",
+          "expected": "inquire",
+          "actual": "inquire",
+          "tier": "CLARIFY",
+          "confidence": 0.4384429553112046,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "inq-080",
+          "query": "gimme a peek at my recent card game",
+          "expected": "inquire",
+          "actual": "inquire",
+          "tier": "CLARIFY",
+          "confidence": 0.4470674377381416,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "inq-081",
+          "query": "bhai mera pichle mahine ka total kharcha dikhao",
+          "expected": "inquire",
+          "actual": "out_of_scope",
+          "tier": "CLARIFY",
+          "confidence": 0.24461322562948865,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "inq-087",
+          "query": "mera statement chahiye pichle teen mahine ka",
+          "expected": "inquire",
+          "actual": "out_of_scope",
+          "tier": "CLARIFY",
+          "confidence": 0.25268704599584,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "inq-088",
+          "query": "ye mahine ka sabse bada transaction konsa tha",
+          "expected": "inquire",
+          "actual": "inquire",
+          "tier": "CLARIFY",
+          "confidence": 0.45197596923186206,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "inq-089",
+          "query": "mere card se kitna udaan hua hai abhi tak",
+          "expected": "inquire",
+          "actual": "inquire",
+          "tier": "CLARIFY",
+          "confidence": 0.24660643826533388,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "inq-093",
+          "query": "I am writing to request a detailed export of all charges posted to my account since January.",
+          "expected": "inquire",
+          "actual": "dispute",
+          "tier": "CLARIFY",
+          "confidence": 0.25268704599584,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "inq-101",
+          "query": "Requesting a complete transaction ledger for my credit card account for audit purposes.",
+          "expected": "inquire",
+          "actual": "out_of_scope",
+          "tier": "CLARIFY",
+          "confidence": 0.23935717030582776,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "inq-107",
+          "query": "Trying to budget better, need to see the full picture of my card usage.",
+          "expected": "inquire",
+          "actual": "inquire",
+          "tier": "CLARIFY",
+          "confidence": 0.5999566374981375,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "inq-108",
+          "query": "Not sure if I crossed my usual grocery budget this month.",
+          "expected": "inquire",
+          "actual": "inquire",
+          "tier": "CLARIFY",
+          "confidence": 0.5886202623674637,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "inq-111",
+          "query": "I keep forgetting what I bought last week on this card.",
+          "expected": "inquire",
+          "actual": "inquire",
+          "tier": "CLARIFY",
+          "confidence": 0.5458926479474061,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "inq-113",
+          "query": "Trying to see if my subscription charges add up to more than I think.",
+          "expected": "inquire",
+          "actual": "inquire",
+          "tier": "CLARIFY",
+          "confidence": 0.5959793815408018,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "inq-115",
+          "query": "I lost track of how many online orders I placed this month.",
+          "expected": "inquire",
+          "actual": "out_of_scope",
+          "tier": "CLARIFY",
+          "confidence": 0.6233529272165848,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "dec-002",
+          "query": "blocked?",
+          "expected": "decline",
+          "actual": "decline",
+          "tier": "CLARIFY",
+          "confidence": 0.46037141991263497,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "dec-005",
+          "query": "denied",
+          "expected": "decline",
+          "actual": "decline",
+          "tier": "CLARIFY",
+          "confidence": 0.5930731436916542,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "dec-007",
+          "query": "bounced",
+          "expected": "decline",
+          "actual": "decline",
+          "tier": "CLARIFY",
+          "confidence": 0.6143860889115427,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "dec-010",
+          "query": "swiggy order payment didn't clear",
+          "expected": "decline",
+          "actual": "decline",
+          "tier": "CLARIFY",
+          "confidence": 0.5010172071894063,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "dec-012",
+          "query": "insufficient limit error",
+          "expected": "decline",
+          "actual": "out_of_scope",
+          "tier": "CLARIFY",
+          "confidence": 0.6280087508134609,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "dec-013",
+          "query": "payment error at zomato",
+          "expected": "decline",
+          "actual": "inquire",
+          "tier": "CLARIFY",
+          "confidence": 0.31173745471377945,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "dec-014",
+          "query": "card blocked suddenly",
+          "expected": "decline",
+          "actual": "decline",
+          "tier": "CLARIFY",
+          "confidence": 0.4064841010505318,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "dec-029",
+          "query": "I attempted an EMI conversion and it failed at the last step.",
+          "expected": "decline",
+          "actual": "decline",
+          "tier": "CLARIFY",
+          "confidence": 0.43119417223137624,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "dec-030",
+          "query": "My subscription renewal for Netflix didn't go through this month.",
+          "expected": "decline",
+          "actual": "decline",
+          "tier": "CLARIFY",
+          "confidence": 0.31735562317079397,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "dec-033",
+          "query": "My card stopped working right in the middle of checkout at Flipkart.",
+          "expected": "decline",
+          "actual": "decline",
+          "tier": "CLARIFY",
+          "confidence": 0.6156034713163501,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "dec-035",
+          "query": "My recurring Jio recharge failed to process this time.",
+          "expected": "decline",
+          "actual": "inquire",
+          "tier": "CLARIFY",
+          "confidence": 0.6040444659103734,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "dec-036",
+          "query": "The payment terminal flashed 'transaction declined' when I tried to pay.",
+          "expected": "decline",
+          "actual": "decline",
+          "tier": "CLARIFY",
+          "confidence": 0.2443002456748535,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "dec-039",
+          "query": "What's causing all my recent transactions to fail?",
+          "expected": "decline",
+          "actual": "decline",
+          "tier": "CLARIFY",
+          "confidence": 0.3200840773399702,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "dec-042",
+          "query": "Is my card blocked or is it something else?",
+          "expected": "decline",
+          "actual": "decline",
+          "tier": "CLARIFY",
+          "confidence": 0.5859488742159614,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "dec-046",
+          "query": "Is there an issue with my account that's causing declines?",
+          "expected": "decline",
+          "actual": "dispute",
+          "tier": "CLARIFY",
+          "confidence": 0.49004271994921855,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "dec-057",
+          "query": "crd decliend at petrl pump",
+          "expected": "decline",
+          "actual": "decline",
+          "tier": "CLARIFY",
+          "confidence": 0.25268704599584,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "dec-060",
+          "query": "trasaction faild at chekout",
+          "expected": "decline",
+          "actual": "decline",
+          "tier": "CLARIFY",
+          "confidence": 0.5010172071894063,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "dec-061",
+          "query": "my flipkrt oder got decliend",
+          "expected": "decline",
+          "actual": "decline",
+          "tier": "CLARIFY",
+          "confidence": 0.49004271994921855,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "dec-064",
+          "query": "crd blockd i thnk",
+          "expected": "decline",
+          "actual": "out_of_scope",
+          "tier": "CLARIFY",
+          "confidence": 0.25268704599584,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "dec-065",
+          "query": "zomatoo paymnt bouncd bck",
+          "expected": "decline",
+          "actual": "decline",
+          "tier": "CLARIFY",
+          "confidence": 0.5848054878280251,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "dec-066",
+          "query": "faild txn at fule statoin",
+          "expected": "decline",
+          "actual": "decline",
+          "tier": "CLARIFY",
+          "confidence": 0.5010172071894063,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "dec-068",
+          "query": "athorization eror showin up",
+          "expected": "decline",
+          "actual": "decline",
+          "tier": "CLARIFY",
+          "confidence": 0.49004271994921855,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "dec-069",
+          "query": "my jiyo rechrge faild",
+          "expected": "decline",
+          "actual": "inquire",
+          "tier": "CLARIFY",
+          "confidence": 0.49004271994921855,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "dec-071",
+          "query": "paymnt eror at bigbasket chekout",
+          "expected": "decline",
+          "actual": "inquire",
+          "tier": "CLARIFY",
+          "confidence": 0.40320853208104834,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "dec-072",
+          "query": "bro my card just straight up refused to work",
+          "expected": "decline",
+          "actual": "decline",
+          "tier": "CLARIFY",
+          "confidence": 0.6040444659103734,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "dec-076",
+          "query": "my card's on strike or what, nothing's going through",
+          "expected": "decline",
+          "actual": "decline",
+          "tier": "CLARIFY",
+          "confidence": 0.5999566374981375,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "dec-078",
+          "query": "card's ghosting every transaction I try today",
+          "expected": "decline",
+          "actual": "decline",
+          "tier": "CLARIFY",
+          "confidence": 0.5897747817971789,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "dec-079",
+          "query": "man my payment just tanked out of nowhere",
+          "expected": "decline",
+          "actual": "decline",
+          "tier": "CLARIFY",
+          "confidence": 0.24755227819517878,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "dec-083",
+          "query": "paisa kat gaya lekin transaction fail dikha raha hai",
+          "expected": "decline",
+          "actual": "decline",
+          "tier": "CLARIFY",
+          "confidence": 0.6367969641842088,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "dec-085",
+          "query": "card kyun kaam nahi kar raha petrol pump pe",
+          "expected": "decline",
+          "actual": "inquire",
+          "tier": "CLARIFY",
+          "confidence": 0.5983283123480234,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "dec-087",
+          "query": "bank ne mera payment kyun block kiya samajh nahi aa raha",
+          "expected": "decline",
+          "actual": "out_of_scope",
+          "tier": "LLM",
+          "confidence": 0.6916096258927107,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "dec-090",
+          "query": "insufficient limit bata raha hai payment karte waqt",
+          "expected": "decline",
+          "actual": "out_of_scope",
+          "tier": "CLARIFY",
+          "confidence": 0.5934624279963073,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "dec-091",
+          "query": "I am writing to request an explanation regarding the repeated failure of my card transactions.",
+          "expected": "decline",
+          "actual": "dispute",
+          "tier": "CLARIFY",
+          "confidence": 0.6233529272165848,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "dec-093",
+          "query": "I would like to formally inquire about the cause of my declined payment on the twelfth of this month.",
+          "expected": "decline",
+          "actual": "decline",
+          "tier": "CLARIFY",
+          "confidence": 0.2443002456748535,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "dec-094",
+          "query": "Please advise on the reason for the persistent failure of my recurring bill payments.",
+          "expected": "decline",
+          "actual": "decline",
+          "tier": "CLARIFY",
+          "confidence": 0.6308155769877761,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "dec-095",
+          "query": "I request a detailed explanation for the authentication failure encountered during my last purchase.",
+          "expected": "decline",
+          "actual": "decline",
+          "tier": "CLARIFY",
+          "confidence": 0.6308155769877761,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "dec-096",
+          "query": "I am seeking clarification on why my card has been unable to process transactions since yesterday.",
+          "expected": "decline",
+          "actual": "decline",
+          "tier": "CLARIFY",
+          "confidence": 0.4379607611482078,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "dec-098",
+          "query": "I would appreciate an explanation for the multiple declines on my account this week.",
+          "expected": "decline",
+          "actual": "dispute",
+          "tier": "CLARIFY",
+          "confidence": 0.3055581998317039,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "dec-099",
+          "query": "Please provide details on the specific reason my card transaction was not authorized.",
+          "expected": "decline",
+          "actual": "dispute",
+          "tier": "CLARIFY",
+          "confidence": 0.5444848195254931,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "dec-103",
+          "query": "I stood at the counter for a good five minutes while the machine just kept beeping at me.",
+          "expected": "decline",
+          "actual": "out_of_scope",
+          "tier": "CLARIFY",
+          "confidence": 0.5583043096129702,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "dec-104",
+          "query": "The delivery guy left because my payment never actually cleared.",
+          "expected": "decline",
+          "actual": "dispute",
+          "tier": "CLARIFY",
+          "confidence": 0.49004271994921855,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "dec-105",
+          "query": "I had to borrow cash from a friend because my card just wouldn't cooperate.",
+          "expected": "decline",
+          "actual": "decline",
+          "tier": "CLARIFY",
+          "confidence": 0.2443002456748535,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "dec-106",
+          "query": "The app just kept spinning and then threw me back to the cart page.",
+          "expected": "decline",
+          "actual": "out_of_scope",
+          "tier": "CLARIFY",
+          "confidence": 0.21423487899147448,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "dec-107",
+          "query": "I ended up walking out of the store without buying anything because of the card.",
+          "expected": "decline",
+          "actual": "decline",
+          "tier": "CLARIFY",
+          "confidence": 0.2443002456748535,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "dec-109",
+          "query": "The waiter came back twice saying the machine isn't accepting my card.",
+          "expected": "decline",
+          "actual": "decline",
+          "tier": "CLARIFY",
+          "confidence": 0.4544608550540562,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "dec-111",
+          "query": "The gym membership renewal never went through even though I tried multiple times.",
+          "expected": "decline",
+          "actual": "dispute",
+          "tier": "LLM",
+          "confidence": 0.7344879770580505,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "dec-117",
+          "query": "I tried like four times to pay my electricity bill online and every single time it just fails right at the last step",
+          "expected": "decline",
+          "actual": "decline",
+          "tier": "CLARIFY",
+          "confidence": 0.2443002456748535,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "dec-121",
+          "query": "basically nothing is working today I tried the atm I tried online shopping I tried the petrol pump and everything just keeps getting declined",
+          "expected": "decline",
+          "actual": "decline",
+          "tier": "CLARIFY",
+          "confidence": 0.5010172071894063,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "dis-001",
+          "query": "disputing?",
+          "expected": "dispute",
+          "actual": "dispute",
+          "tier": "CLARIFY",
+          "confidence": 1.0,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "dis-004",
+          "query": "reversal?",
+          "expected": "dispute",
+          "actual": "inquire",
+          "tier": "CLARIFY",
+          "confidence": 0.2514420723836143,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "dis-005",
+          "query": "scam",
+          "expected": "dispute",
+          "actual": "dispute",
+          "tier": "CLARIFY",
+          "confidence": 1.0,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "dis-006",
+          "query": "refund?",
+          "expected": "dispute",
+          "actual": "inquire",
+          "tier": "CLARIFY",
+          "confidence": 0.6251809956941748,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "dis-014",
+          "query": "card cloned maybe",
+          "expected": "dispute",
+          "actual": "decline",
+          "tier": "CLARIFY",
+          "confidence": 0.6233529272165848,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "dis-016",
+          "query": "money just vanished",
+          "expected": "dispute",
+          "actual": "inquire",
+          "tier": "DIRECT",
+          "confidence": 1.0,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "dis-017",
+          "query": "unfamiliar zomato debit",
+          "expected": "dispute",
+          "actual": "inquire",
+          "tier": "LLM",
+          "confidence": 0.7914762192219754,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "dis-018",
+          "query": "need my money back",
+          "expected": "dispute",
+          "actual": "inquire",
+          "tier": "LLM",
+          "confidence": 0.7739330294753115,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "dis-019",
+          "query": "unauthorized swiggy debit",
+          "expected": "dispute",
+          "actual": "dispute",
+          "tier": "CLARIFY",
+          "confidence": 0.25268704599584,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "dis-023",
+          "query": "I was charged for two Uber rides but I only took one.",
+          "expected": "dispute",
+          "actual": "dispute",
+          "tier": "CLARIFY",
+          "confidence": 0.6251396696218328,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "dis-025",
+          "query": "I returned a Myntra order weeks ago but the refund never showed up.",
+          "expected": "dispute",
+          "actual": "inquire",
+          "tier": "CLARIFY",
+          "confidence": 0.31907370333446633,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "dis-039",
+          "query": "Can someone explain this random debit I never authorized?",
+          "expected": "dispute",
+          "actual": "dispute",
+          "tier": "CLARIFY",
+          "confidence": 0.49004271994921855,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "dis-045",
+          "query": "Can you tell me how to get my money back for this fake charge?",
+          "expected": "dispute",
+          "actual": "inquire",
+          "tier": "CLARIFY",
+          "confidence": 0.49004271994921855,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "dis-050",
+          "query": "Could my card have been compromised at some point recently?",
+          "expected": "dispute",
+          "actual": "dispute",
+          "tier": "CLARIFY",
+          "confidence": 0.5401829081797205,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "dis-054",
+          "query": "i dont recogize this chrage on my crad",
+          "expected": "dispute",
+          "actual": "dispute",
+          "tier": "CLARIFY",
+          "confidence": 0.5918516512153269,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "dis-058",
+          "query": "unathorised paymnt on my accont",
+          "expected": "dispute",
+          "actual": "decline",
+          "tier": "LLM",
+          "confidence": 0.841730055347743,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "dis-059",
+          "query": "my crd got clonned i thnk",
+          "expected": "dispute",
+          "actual": "decline",
+          "tier": "LLM",
+          "confidence": 0.8200339947393915,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "dis-061",
+          "query": "i nver made this puchase",
+          "expected": "dispute",
+          "actual": "out_of_scope",
+          "tier": "LLM",
+          "confidence": 0.8654761145379479,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "dis-062",
+          "query": "sombody hackd my crd detials",
+          "expected": "dispute",
+          "actual": "inquire",
+          "tier": "CLARIFY",
+          "confidence": 0.49004271994921855,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "dis-066",
+          "query": "cant beleive i was overcharegd agian",
+          "expected": "dispute",
+          "actual": "dispute",
+          "tier": "CLARIFY",
+          "confidence": 0.6486840506461178,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "dis-068",
+          "query": "flipkrt chrage isnt minee at all",
+          "expected": "dispute",
+          "actual": "decline",
+          "tier": "CLARIFY",
+          "confidence": 0.6233529272165848,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "dis-071",
+          "query": "refund never came thru still waitin",
+          "expected": "dispute",
+          "actual": "dispute",
+          "tier": "CLARIFY",
+          "confidence": 0.39873900078888536,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "dis-080",
+          "query": "seriously sus charge showed up on my card",
+          "expected": "dispute",
+          "actual": "inquire",
+          "tier": "CLARIFY",
+          "confidence": 0.4395254360219951,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "dis-081",
+          "query": "mera paisa kat gaya but maine kuch order hi nahi kiya",
+          "expected": "dispute",
+          "actual": "inquire",
+          "tier": "LLM",
+          "confidence": 0.7768178613782929,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "dis-082",
+          "query": "kisi ne mera card use kiya bina bataye",
+          "expected": "dispute",
+          "actual": "out_of_scope",
+          "tier": "CLARIFY",
+          "confidence": 0.22748630841112766,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "dis-084",
+          "query": "maine ye purchase kabhi kiya hi nahi yaar",
+          "expected": "dispute",
+          "actual": "out_of_scope",
+          "tier": "CLARIFY",
+          "confidence": 0.49004271994921855,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "dis-086",
+          "query": "mera card kisi ne chura ke use kiya lagta hai",
+          "expected": "dispute",
+          "actual": "inquire",
+          "tier": "CLARIFY",
+          "confidence": 0.3993896142193283,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "dis-087",
+          "query": "refund abhi tak nahi aaya mera return kiye hue hafta ho gaya",
+          "expected": "dispute",
+          "actual": "inquire",
+          "tier": "DIRECT",
+          "confidence": 1.0,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "dis-088",
+          "query": "ye amazon wala charge maine kabhi kiya hi nahi",
+          "expected": "dispute",
+          "actual": "dispute",
+          "tier": "CLARIFY",
+          "confidence": 0.4912581410220866,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "dis-089",
+          "query": "galat amount kat gaya mere card se",
+          "expected": "dispute",
+          "actual": "inquire",
+          "tier": "CLARIFY",
+          "confidence": 0.41052838569098926,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "dis-096",
+          "query": "I request that a formal inquiry be opened into an unrecognized debit on my card.",
+          "expected": "dispute",
+          "actual": "dispute",
+          "tier": "CLARIFY",
+          "confidence": 0.5010172071894063,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "dis-097",
+          "query": "I am escalating a billing discrepancy that requires immediate investigation.",
+          "expected": "dispute",
+          "actual": "out_of_scope",
+          "tier": "CLARIFY",
+          "confidence": 0.24115145228215767,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "dis-101",
+          "query": "I am formally reporting suspected fraudulent activity associated with my credit card.",
+          "expected": "dispute",
+          "actual": "dispute",
+          "tier": "CLARIFY",
+          "confidence": 0.6040444659103734,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "dis-104",
+          "query": "My bank balance is way lower than it should be and I can't explain half these entries.",
+          "expected": "dispute",
+          "actual": "inquire",
+          "tier": "CLARIFY",
+          "confidence": 0.6308155769877761,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "dis-107",
+          "query": "I never got my package but the money already left my account weeks ago.",
+          "expected": "dispute",
+          "actual": "dispute",
+          "tier": "CLARIFY",
+          "confidence": 0.6308155769877761,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "dis-112",
+          "query": "My card was out of my sight for ten minutes at that restaurant and now this shows up.",
+          "expected": "dispute",
+          "actual": "decline",
+          "tier": "CLARIFY",
+          "confidence": 0.40571519215512,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "dis-113",
+          "query": "I got an SMS for a purchase happening in a city I've never even visited.",
+          "expected": "dispute",
+          "actual": "dispute",
+          "tier": "CLARIFY",
+          "confidence": 0.5897747817971789,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "dis-114",
+          "query": "This entry appeared right after I lost my wallet for a day last week.",
+          "expected": "dispute",
+          "actual": "inquire",
+          "tier": "LLM",
+          "confidence": 0.6909700957796714,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "dis-116",
+          "query": "so I was going through my statement just casually and then I saw this charge from some store I've literally never been to and I have no idea what's going on",
+          "expected": "dispute",
+          "actual": "dispute",
+          "tier": "CLARIFY",
+          "confidence": 0.49546048354996575,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "dis-119",
+          "query": "so I ordered something from myntra and returned it like three weeks ago and I still haven't gotten my refund and now I see another random charge too",
+          "expected": "dispute",
+          "actual": "dispute",
+          "tier": "CLARIFY",
+          "confidence": 0.3,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "dis-122",
+          "query": "I keep seeing this same merchant charge me over and over and I never signed up for anything recurring with them at all",
+          "expected": "dispute",
+          "actual": "inquire",
+          "tier": "CLARIFY",
+          "confidence": 0.49004271994921855,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "dis-129",
+          "query": "um so my refund never came through and now I'm just worried about it",
+          "expected": "dispute",
+          "actual": "out_of_scope",
+          "tier": "CLARIFY",
+          "confidence": 0.23935717030582776,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "oos-002",
+          "query": "greetings",
+          "expected": "out_of_scope",
+          "actual": "out_of_scope",
+          "tier": "CLARIFY",
+          "confidence": 1.0,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "oos-003",
+          "query": "joke?",
+          "expected": "out_of_scope",
+          "actual": "dispute",
+          "tier": "CLARIFY",
+          "confidence": 0.5865188852425326,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "oos-004",
+          "query": "recipe",
+          "expected": "out_of_scope",
+          "actual": "out_of_scope",
+          "tier": "CLARIFY",
+          "confidence": 0.6105061075454296,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "oos-005",
+          "query": "fd?",
+          "expected": "out_of_scope",
+          "actual": "dispute",
+          "tier": "CLARIFY",
+          "confidence": 0.5093837894943708,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "oos-006",
+          "query": "prepay?",
+          "expected": "out_of_scope",
+          "actual": "inquire",
+          "tier": "CLARIFY",
+          "confidence": 0.7761662281229904,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "oos-013",
+          "query": "cricket score today",
+          "expected": "out_of_scope",
+          "actual": "decline",
+          "tier": "CLARIFY",
+          "confidence": 0.33645268090896585,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "oos-015",
+          "query": "capital of japan",
+          "expected": "out_of_scope",
+          "actual": "out_of_scope",
+          "tier": "CLARIFY",
+          "confidence": 0.4436293466056713,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "oos-018",
+          "query": "open fd online",
+          "expected": "out_of_scope",
+          "actual": "out_of_scope",
+          "tier": "CLARIFY",
+          "confidence": 0.4110856727732848,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "oos-019",
+          "query": "Can you tell me what movies are playing this weekend?",
+          "expected": "out_of_scope",
+          "actual": "inquire",
+          "tier": "CLARIFY",
+          "confidence": 0.43668766007519777,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "oos-024",
+          "query": "Can you help me understand how compound interest works in general?",
+          "expected": "out_of_scope",
+          "actual": "out_of_scope",
+          "tier": "CLARIFY",
+          "confidence": 0.6040444659103734,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "oos-026",
+          "query": "I'm curious about opening a fixed deposit with a higher interest rate.",
+          "expected": "out_of_scope",
+          "actual": "out_of_scope",
+          "tier": "CLARIFY",
+          "confidence": 0.6040444659103734,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "oos-028",
+          "query": "Can you explain how the stock market works?",
+          "expected": "out_of_scope",
+          "actual": "out_of_scope",
+          "tier": "CLARIFY",
+          "confidence": 0.5009072082026653,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "oos-029",
+          "query": "I need help planning a surprise birthday party for my sister.",
+          "expected": "out_of_scope",
+          "actual": "out_of_scope",
+          "tier": "CLARIFY",
+          "confidence": 0.44153582451214923,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "oos-030",
+          "query": "What are some tips for improving my credit score?",
+          "expected": "out_of_scope",
+          "actual": "out_of_scope",
+          "tier": "CLARIFY",
+          "confidence": 0.5536676678247068,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "oos-035",
+          "query": "I need advice on which mutual funds to invest in this year.",
+          "expected": "out_of_scope",
+          "actual": "out_of_scope",
+          "tier": "CLARIFY",
+          "confidence": 0.44000656433126756,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "oos-036",
+          "query": "Can you suggest some good restaurants near Bandra?",
+          "expected": "out_of_scope",
+          "actual": "out_of_scope",
+          "tier": "CLARIFY",
+          "confidence": 0.49546048354996575,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "oos-039",
+          "query": "Can you tell me a fun fact about space?",
+          "expected": "out_of_scope",
+          "actual": "inquire",
+          "tier": "CLARIFY",
+          "confidence": 0.4022751423306113,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "oos-043",
+          "query": "What's the current repo rate set by the RBI?",
+          "expected": "out_of_scope",
+          "actual": "out_of_scope",
+          "tier": "CLARIFY",
+          "confidence": 0.49004271994921855,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "oos-045",
+          "query": "What's 15 times 23?",
+          "expected": "out_of_scope",
+          "actual": "out_of_scope",
+          "tier": "CLARIFY",
+          "confidence": 0.45175489009301933,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "oos-046",
+          "query": "Do you know today's currency exchange rate?",
+          "expected": "out_of_scope",
+          "actual": "out_of_scope",
+          "tier": "CLARIFY",
+          "confidence": 0.3107987119977917,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "oos-050",
+          "query": "Could you help me solve a crossword clue?",
+          "expected": "out_of_scope",
+          "actual": "dispute",
+          "tier": "CLARIFY",
+          "confidence": 0.5921670971056812,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "oos-051",
+          "query": "How long does it usually take to get a new debit card issued?",
+          "expected": "out_of_scope",
+          "actual": "out_of_scope",
+          "tier": "CLARIFY",
+          "confidence": 0.5999566374981375,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "oos-052",
+          "query": "What's a good gift idea for my mom's birthday?",
+          "expected": "out_of_scope",
+          "actual": "out_of_scope",
+          "tier": "CLARIFY",
+          "confidence": 0.6040444659103734,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "oos-053",
+          "query": "wat is da weathr today",
+          "expected": "out_of_scope",
+          "actual": "decline",
+          "tier": "CLARIFY",
+          "confidence": 0.6003625114683371,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "oos-056",
+          "query": "reccomend a gud moive",
+          "expected": "out_of_scope",
+          "actual": "dispute",
+          "tier": "CLARIFY",
+          "confidence": 0.49004271994921855,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "oos-058",
+          "query": "chek my cibil scor",
+          "expected": "out_of_scope",
+          "actual": "inquire",
+          "tier": "CLARIFY",
+          "confidence": 0.525982998122964,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "oos-060",
+          "query": "opn a new saveings account",
+          "expected": "out_of_scope",
+          "actual": "out_of_scope",
+          "tier": "CLARIFY",
+          "confidence": 0.4229729178178638,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "oos-064",
+          "query": "incrase my crd limt pls",
+          "expected": "out_of_scope",
+          "actual": "out_of_scope",
+          "tier": "CLARIFY",
+          "confidence": 0.6040444659103734,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "oos-065",
+          "query": "tel me smth intresting",
+          "expected": "out_of_scope",
+          "actual": "inquire",
+          "tier": "LLM",
+          "confidence": 0.6516173843354813,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "oos-066",
+          "query": "wats machien lerning",
+          "expected": "out_of_scope",
+          "actual": "decline",
+          "tier": "CLARIFY",
+          "confidence": 0.617080238878409,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "oos-068",
+          "query": "wat is 5 pluss 7",
+          "expected": "out_of_scope",
+          "actual": "inquire",
+          "tier": "LLM",
+          "confidence": 0.7619803442423697,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "oos-069",
+          "query": "gud mornign hows it goin",
+          "expected": "out_of_scope",
+          "actual": "out_of_scope",
+          "tier": "CLARIFY",
+          "confidence": 0.2443002456748535,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "oos-071",
+          "query": "recmend a resturant nearby",
+          "expected": "out_of_scope",
+          "actual": "dispute",
+          "tier": "CLARIFY",
+          "confidence": 0.5959793815408018,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "oos-073",
+          "query": "sup, tell me something cool",
+          "expected": "out_of_scope",
+          "actual": "out_of_scope",
+          "tier": "CLARIFY",
+          "confidence": 0.5014032058350861,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "oos-075",
+          "query": "lol tell me a joke real quick",
+          "expected": "out_of_scope",
+          "actual": "out_of_scope",
+          "tier": "CLARIFY",
+          "confidence": 0.25479400783082784,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "oos-078",
+          "query": "yaar batao aaj weather kaisa hai",
+          "expected": "out_of_scope",
+          "actual": "out_of_scope",
+          "tier": "CLARIFY",
+          "confidence": 0.5549805506193266,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "oos-079",
+          "query": "chill, just wanna chat, how's it going",
+          "expected": "out_of_scope",
+          "actual": "out_of_scope",
+          "tier": "CLARIFY",
+          "confidence": 0.6259642792711527,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "oos-080",
+          "query": "gimme a fun fact real fast",
+          "expected": "out_of_scope",
+          "actual": "out_of_scope",
+          "tier": "CLARIFY",
+          "confidence": 0.6040444659103734,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "oos-082",
+          "query": "mujhe ek accha sa joke sunao",
+          "expected": "out_of_scope",
+          "actual": "out_of_scope",
+          "tier": "CLARIFY",
+          "confidence": 0.6105061075454296,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "oos-084",
+          "query": "naya savings account kaise khole",
+          "expected": "out_of_scope",
+          "actual": "out_of_scope",
+          "tier": "CLARIFY",
+          "confidence": 0.40329619003145517,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "oos-087",
+          "query": "kal ka cricket match kaun jeeta",
+          "expected": "out_of_scope",
+          "actual": "out_of_scope",
+          "tier": "CLARIFY",
+          "confidence": 0.45585308411000514,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "oos-090",
+          "query": "aap kaun ho aur kya kar sakte ho",
+          "expected": "out_of_scope",
+          "actual": "out_of_scope",
+          "tier": "CLARIFY",
+          "confidence": 0.24824371088847866,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "oos-092",
+          "query": "Kindly advise on the current interest rates applicable to fixed deposits.",
+          "expected": "out_of_scope",
+          "actual": "out_of_scope",
+          "tier": "CLARIFY",
+          "confidence": 0.44776409769286196,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "oos-093",
+          "query": "I am writing to request information regarding the process of opening a new savings account.",
+          "expected": "out_of_scope",
+          "actual": "out_of_scope",
+          "tier": "CLARIFY",
+          "confidence": 0.4385719562511041,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "oos-096",
+          "query": "I request information regarding the current status of my credit score.",
+          "expected": "out_of_scope",
+          "actual": "out_of_scope",
+          "tier": "CLARIFY",
+          "confidence": 0.3117374547137794,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "oos-099",
+          "query": "Please advise on the applicable charges for international card usage.",
+          "expected": "out_of_scope",
+          "actual": "out_of_scope",
+          "tier": "CLARIFY",
+          "confidence": 0.48591387194058816,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "oos-100",
+          "query": "I am seeking clarification on the terms and conditions of the rewards program.",
+          "expected": "out_of_scope",
+          "actual": "out_of_scope",
+          "tier": "CLARIFY",
+          "confidence": 0.3243443984090611,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "oos-101",
+          "query": "Kindly provide the current schedule of interest rates for recurring deposits.",
+          "expected": "out_of_scope",
+          "actual": "out_of_scope",
+          "tier": "CLARIFY",
+          "confidence": 0.32169600575447593,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "oos-102",
+          "query": "I would like to request general information about your premium card offerings.",
+          "expected": "out_of_scope",
+          "actual": "out_of_scope",
+          "tier": "CLARIFY",
+          "confidence": 0.6040444659103734,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "oos-104",
+          "query": "My friend mentioned something about better interest rates elsewhere, curious what's out there.",
+          "expected": "out_of_scope",
+          "actual": "out_of_scope",
+          "tier": "CLARIFY",
+          "confidence": 0.5668044175813403,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "oos-107",
+          "query": "My cousin just got a new phone and now I want one too.",
+          "expected": "out_of_scope",
+          "actual": "out_of_scope",
+          "tier": "CLARIFY",
+          "confidence": 0.4349986566324691,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "oos-108",
+          "query": "Thinking about a vacation next month, need to plan the budget somehow.",
+          "expected": "out_of_scope",
+          "actual": "inquire",
+          "tier": "CLARIFY",
+          "confidence": 0.42114083007317216,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "oos-109",
+          "query": "I've been putting off getting my house repainted for a while now.",
+          "expected": "out_of_scope",
+          "actual": "out_of_scope",
+          "tier": "CLARIFY",
+          "confidence": 0.49004271994921855,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "oos-110",
+          "query": "My parents keep asking me about retirement planning and I have no clue.",
+          "expected": "out_of_scope",
+          "actual": "dispute",
+          "tier": "CLARIFY",
+          "confidence": 0.24115145228215767,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "oos-111",
+          "query": "I want to treat myself to something nice this weekend, any ideas?",
+          "expected": "out_of_scope",
+          "actual": "inquire",
+          "tier": "CLARIFY",
+          "confidence": 0.49004271994921855,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "oos-112",
+          "query": "Been meaning to get a haircut appointment booked somewhere nice.",
+          "expected": "out_of_scope",
+          "actual": "out_of_scope",
+          "tier": "CLARIFY",
+          "confidence": 0.49004271994921855,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "oos-113",
+          "query": "My laptop's been acting up and I might need a new one soon.",
+          "expected": "out_of_scope",
+          "actual": "out_of_scope",
+          "tier": "CLARIFY",
+          "confidence": 0.598272451761581,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "oos-114",
+          "query": "Thinking about switching my phone network, not sure which one's better.",
+          "expected": "out_of_scope",
+          "actual": "inquire",
+          "tier": "CLARIFY",
+          "confidence": 0.43646741942170963,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "oos-115",
+          "query": "I keep forgetting to water my plants, any tips on that?",
+          "expected": "out_of_scope",
+          "actual": "inquire",
+          "tier": "CLARIFY",
+          "confidence": 0.24755227819517878,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "oos-117",
+          "query": "okay so random question but do you know if it's gonna rain later because I have plans to go out",
+          "expected": "out_of_scope",
+          "actual": "out_of_scope",
+          "tier": "CLARIFY",
+          "confidence": 0.49004271994921855,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "oos-118",
+          "query": "so my friend told me about this new phone plan and I was wondering if you knew anything about that kind of stuff",
+          "expected": "out_of_scope",
+          "actual": "inquire",
+          "tier": "CLARIFY",
+          "confidence": 0.4853439084930344,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "oos-120",
+          "query": "so basically I'm bored and wanted to chat for a bit, tell me something interesting or whatever",
+          "expected": "out_of_scope",
+          "actual": "out_of_scope",
+          "tier": "CLARIFY",
+          "confidence": 0.6169197610607506,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "oos-121",
+          "query": "okay so I don't really need anything specific I just wanted to know how your day is going",
+          "expected": "out_of_scope",
+          "actual": "out_of_scope",
+          "tier": "CLARIFY",
+          "confidence": 0.6233529272165848,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "oos-122",
+          "query": "so I was wondering if you could help me plan out like a whole trip itinerary for goa next month",
+          "expected": "out_of_scope",
+          "actual": "out_of_scope",
+          "tier": "CLARIFY",
+          "confidence": 0.2128184435527055,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "oos-126",
+          "query": "hi um so I just wanted to say hello I guess",
+          "expected": "out_of_scope",
+          "actual": "out_of_scope",
+          "tier": "CLARIFY",
+          "confidence": 0.30579682613896625,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "oos-129",
+          "query": "hi uh ignore what I said before, just tell me a fun story instead",
+          "expected": "out_of_scope",
+          "actual": "out_of_scope",
+          "tier": "CLARIFY",
+          "confidence": 0.4961046589625687,
+          "stage": "rag_intent_classifier"
+        },
+        {
+          "id": "oos-130",
+          "query": "um so yeah what can you actually help me with",
+          "expected": "out_of_scope",
+          "actual": "out_of_scope",
+          "tier": "CLARIFY",
+          "confidence": 0.4436229842019512,
+          "stage": "rag_intent_classifier"
+        }
+      ],
+      "latency_ms": {
+        "n": 520,
+        "min": 0.6,
+        "median": 16.61,
+        "p95": 23.92,
+        "max": 49.21
+      }
+    },
+    "2b_parameter_extraction": {
+      "suite": "2b_parameter_extraction",
+      "total": 195,
+      "pass": 176,
+      "fail": 19,
+      "pass_rate_pct": 90.26,
+      "by_field_type": {
+        "amounts": {
+          "total": 38,
+          "correct": 38,
+          "accuracy_pct": 100.0
+        },
+        "categories": {
+          "total": 21,
+          "correct": 19,
+          "accuracy_pct": 90.48
+        },
+        "dates": {
+          "total": 89,
+          "correct": 85,
+          "accuracy_pct": 95.51
+        },
+        "decline_type": {
+          "total": 16,
+          "correct": 13,
+          "accuracy_pct": 81.25
+        },
+        "limit": {
+          "total": 1,
+          "correct": 1,
+          "accuracy_pct": 100.0
+        },
+        "merchants": {
+          "total": 48,
+          "correct": 46,
+          "accuracy_pct": 95.83
+        },
+        "multi_clause": {
+          "total": 31,
+          "correct": 28,
+          "accuracy_pct": 90.32
+        },
+        "negation": {
+          "total": 21,
+          "correct": 19,
+          "accuracy_pct": 90.48
+        },
+        "sort_order": {
+          "total": 1,
+          "correct": 1,
+          "accuracy_pct": 100.0
+        },
+        "transaction_type": {
+          "total": 10,
+          "correct": 10,
+          "accuracy_pct": 100.0
+        }
+      },
+      "resolving_source_distribution": {
+        "fast": 130,
+        "sarvam_partial": 49,
+        "sarvam": 11,
+        "null": 5
+      },
+      "target_vs_actual_layer_mismatches": 48,
+      "latency_ms_by_resolving_source": {
+        "fast": {
+          "n": 130,
+          "min": 0.08,
+          "median": 15.47,
+          "p95": 64.09,
+          "max": 100.47
+        },
+        "sarvam_partial": {
+          "n": 49,
+          "min": 509.18,
+          "median": 8189.99,
+          "p95": 37069.05,
+          "max": 43596.45
+        },
+        "sarvam": {
+          "n": 11,
+          "min": 26319.04,
+          "median": 48022.05,
+          "p95": 99615.66,
+          "max": 99615.66
+        },
+        "error": {
+          "n": 5,
+          "min": 57.41,
+          "median": 1127.58,
+          "p95": 90630.64,
+          "max": 90630.64
+        }
+      },
+      "failures": [
+        {
+          "id": "ext-030",
+          "query": "somewhere around the middle of last month, maybe the 15th-ish, show me what i spent",
+          "target_layer": "model_fallback",
+          "actual_source": "sarvam_partial",
+          "expected": {
+            "start_date": "2026-07-15",
+            "end_date": "2026-07-15"
+          },
+          "actual": {
+            "start_date": "2026-07-01",
+            "end_date": "2026-07-31",
+            "merchant": null,
+            "merchants": null,
+            "category": null,
+            "transaction_type": "Dr",
+            "decline_type": null,
+            "min_amount": null,
+            "max_amount": null,
+            "exclude_merchants": null,
+            "exclude_categories": null,
+            "sort_by": "transaction_date",
+            "sort_order": "DESC",
+            "limit": null,
+            "clauses": null,
+            "_date_is_default": false
+          },
+          "wrong_fields": {
+            "start_date": {
+              "exp": "2026-07-15",
+              "act": "2026-07-01",
+              "ok": false,
+              "field_type": "dates"
+            },
+            "end_date": {
+              "exp": "2026-07-15",
+              "act": "2026-07-31",
+              "ok": false,
+              "field_type": "dates"
+            }
+          },
+          "error": null,
+          "stage": "parameter_extraction"
+        },
+        {
+          "id": "ext-041",
+          "query": "make my trip hotel booking",
+          "target_layer": "layer2",
+          "actual_source": "fast",
+          "expected": {
+            "merchant": "MakeMyTrip"
+          },
+          "actual": {
+            "start_date": null,
+            "end_date": null,
+            "merchant": "Taj Hotels",
+            "merchants": null,
+            "category": [
+              "Travel & Hotels"
+            ],
+            "transaction_type": null,
+            "decline_type": null,
+            "min_amount": null,
+            "max_amount": null,
+            "exclude_merchants": null,
+            "exclude_categories": null,
+            "sort_by": "transaction_date",
+            "sort_order": "DESC",
+            "limit": null,
+            "clauses": null,
+            "_date_is_default": false
+          },
+          "wrong_fields": {
+            "merchant": {
+              "exp": "MakeMyTrip",
+              "act": "Taj Hotels",
+              "ok": false,
+              "field_type": "merchants"
+            }
+          },
+          "error": null,
+          "stage": "parameter_extraction"
+        },
+        {
+          "id": "ext-073",
+          "query": "medical bills",
+          "target_layer": "layer2",
+          "actual_source": "fast",
+          "expected": {
+            "category": [
+              "Healthcare"
+            ]
+          },
+          "actual": {
+            "start_date": null,
+            "end_date": null,
+            "merchant": null,
+            "merchants": null,
+            "category": [
+              "Healthcare",
+              "Utilities, Rent & Insurance"
+            ],
+            "transaction_type": null,
+            "decline_type": null,
+            "min_amount": null,
+            "max_amount": null,
+            "exclude_merchants": null,
+            "exclude_categories": null,
+            "sort_by": "transaction_date",
+            "sort_order": "DESC",
+            "limit": null,
+            "clauses": null,
+            "_date_is_default": false
+          },
+          "wrong_fields": {
+            "category": {
+              "exp": [
+                "Healthcare"
+              ],
+              "act": [
+                "Healthcare",
+                "Utilities, Rent & Insurance"
+              ],
+              "ok": false,
+              "field_type": "categories"
+            }
+          },
+          "error": null,
+          "stage": "parameter_extraction"
+        },
+        {
+          "id": "ext-074",
+          "query": "pharmacy and hospital bills",
+          "target_layer": "layer2",
+          "actual_source": "fast",
+          "expected": {
+            "category": [
+              "Healthcare"
+            ]
+          },
+          "actual": {
+            "start_date": null,
+            "end_date": null,
+            "merchant": null,
+            "merchants": [
+              "Apollo Pharmacy",
+              "Apollo Hospitals"
+            ],
+            "category": [
+              "Utilities, Rent & Insurance"
+            ],
+            "transaction_type": null,
+            "decline_type": null,
+            "min_amount": null,
+            "max_amount": null,
+            "exclude_merchants": null,
+            "exclude_categories": null,
+            "sort_by": "transaction_date",
+            "sort_order": "DESC",
+            "limit": null,
+            "clauses": null,
+            "_date_is_default": false
+          },
+          "wrong_fields": {
+            "category": {
+              "exp": [
+                "Healthcare"
+              ],
+              "act": [
+                "Utilities, Rent & Insurance"
+              ],
+              "ok": false,
+              "field_type": "categories"
+            }
+          },
+          "error": null,
+          "stage": "parameter_extraction"
+        },
+        {
+          "id": "ext-117",
+          "query": "bank app verification not completed, txn failed",
+          "target_layer": "layer2",
+          "actual_source": "sarvam_partial",
+          "expected": {
+            "decline_type": "authentication"
+          },
+          "actual": {
+            "start_date": null,
+            "end_date": null,
+            "merchant": null,
+            "merchants": null,
+            "category": null,
+            "transaction_type": null,
+            "decline_type": "authorization",
+            "min_amount": null,
+            "max_amount": null,
+            "exclude_merchants": null,
+            "exclude_categories": null,
+            "sort_by": "transaction_date",
+            "sort_order": "DESC",
+            "limit": null,
+            "clauses": null,
+            "_date_is_default": false
+          },
+          "wrong_fields": {
+            "decline_type": {
+              "exp": "authentication",
+              "act": "authorization",
+              "ok": false,
+              "field_type": "decline_type"
+            }
+          },
+          "error": null,
+          "stage": "parameter_extraction"
+        },
+        {
+          "id": "ext-122",
+          "query": "otp not entered in time so payment failed",
+          "target_layer": "layer2",
+          "actual_source": "sarvam_partial",
+          "expected": {
+            "decline_type": "authentication"
+          },
+          "actual": {
+            "start_date": null,
+            "end_date": null,
+            "merchant": null,
+            "merchants": null,
+            "category": null,
+            "transaction_type": null,
+            "decline_type": "authorization",
+            "min_amount": null,
+            "max_amount": null,
+            "exclude_merchants": null,
+            "exclude_categories": null,
+            "sort_by": "transaction_date",
+            "sort_order": "DESC",
+            "limit": null,
+            "clauses": null,
+            "_date_is_default": false
+          },
+          "wrong_fields": {
+            "decline_type": {
+              "exp": "authentication",
+              "act": "authorization",
+              "ok": false,
+              "field_type": "decline_type"
+            }
+          },
+          "error": null,
+          "stage": "parameter_extraction"
+        },
+        {
+          "id": "ext-144",
+          "query": "netflix under 500, hotstar under 300, and coursera above 1000",
+          "target_layer": "layer2",
+          "actual_source": null,
+          "expected": null,
+          "actual": null,
+          "wrong_fields": {},
+          "error": "ToolValidationError: Minimum amount cannot exceed maximum amount.",
+          "stage": "parameter_extraction"
+        },
+        {
+          "id": "ext-145",
+          "query": "starbucks above 300, kfc above 500, and mcdonalds above 400",
+          "target_layer": "layer2",
+          "actual_source": "sarvam",
+          "expected": {
+            "clauses": [
+              {
+                "merchant": "Starbucks",
+                "min_amount": 300
+              },
+              {
+                "merchant": "KFC",
+                "min_amount": 500
+              },
+              {
+                "merchant": "McDonald's",
+                "min_amount": 400
+              }
+            ]
+          },
+          "actual": {
+            "start_date": null,
+            "end_date": null,
+            "merchant": null,
+            "merchants": [
+              "Starbucks",
+              "KFC",
+              "McDonald's"
+            ],
+            "category": null,
+            "transaction_type": null,
+            "decline_type": null,
+            "min_amount": null,
+            "max_amount": null,
+            "exclude_merchants": null,
+            "exclude_categories": null,
+            "sort_by": "transaction_date",
+            "sort_order": "DESC",
+            "limit": null,
+            "clauses": null,
+            "_date_is_default": false
+          },
+          "wrong_fields": {
+            "clauses": {
+              "exp": [
+                {
+                  "merchant": "Starbucks",
+                  "min_amount": 300
+                },
+                {
+                  "merchant": "KFC",
+                  "min_amount": 500
+                },
+                {
+                  "merchant": "McDonald's",
+                  "min_amount": 400
+                }
+              ],
+              "act": null,
+              "ok": false,
+              "field_type": "multi_clause"
+            }
+          },
+          "error": null,
+          "stage": "parameter_extraction"
+        },
+        {
+          "id": "ext-151",
+          "query": "apollo pharmacy above 500, medplus under 300, and practo above 200",
+          "target_layer": "layer2",
+          "actual_source": null,
+          "expected": null,
+          "actual": null,
+          "wrong_fields": {},
+          "error": "ToolValidationError: Minimum amount cannot exceed maximum amount.",
+          "stage": "parameter_extraction"
+        },
+        {
+          "id": "ext-153",
+          "query": "swiggy above 1000, zomato under 500, amazon above 5000, and flipkart under 2000",
+          "target_layer": "layer2",
+          "actual_source": null,
+          "expected": null,
+          "actual": null,
+          "wrong_fields": {},
+          "error": "ToolValidationError: Minimum amount cannot exceed maximum amount.",
+          "stage": "parameter_extraction"
+        },
+        {
+          "id": "ext-155",
+          "query": "netflix under 500, hotstar under 300, bookmyshow above 1000, and barbeque nation above 2000",
+          "target_layer": "layer2",
+          "actual_source": null,
+          "expected": null,
+          "actual": null,
+          "wrong_fields": {},
+          "error": "ToolValidationError: Minimum amount cannot exceed maximum amount.",
+          "stage": "parameter_extraction"
+        },
+        {
+          "id": "ext-158",
+          "query": "swiggy above 500, zomato under 800, amazon above 2000, flipkart under 3000, and myntra above 1000",
+          "target_layer": "model_fallback",
+          "actual_source": "fast",
+          "expected": {
+            "clauses": [
+              {
+                "merchant": "Swiggy",
+                "min_amount": 500
+              },
+              {
+                "merchant": "Zomato",
+                "max_amount": 800
+              },
+              {
+                "merchant": "Amazon India",
+                "min_amount": 2000
+              },
+              {
+                "merchant": "Flipkart",
+                "max_amount": 3000
+              },
+              {
+                "merchant": "Myntra",
+                "min_amount": 1000
+              }
+            ]
+          },
+          "actual": {
+            "start_date": "2000-01-01",
+            "end_date": "2000-12-31",
+            "merchant": null,
+            "merchants": [
+              "Swiggy",
+              "Zomato",
+              "Flipkart",
+              "Myntra"
+            ],
+            "category": null,
+            "transaction_type": null,
+            "decline_type": null,
+            "min_amount": 500.0,
+            "max_amount": 800.0,
+            "exclude_merchants": null,
+            "exclude_categories": null,
+            "sort_by": "transaction_date",
+            "sort_order": "DESC",
+            "limit": null,
+            "clauses": null,
+            "_date_is_default": false
+          },
+          "wrong_fields": {
+            "clauses": {
+              "exp": [
+                {
+                  "merchant": "Swiggy",
+                  "min_amount": 500
+                },
+                {
+                  "merchant": "Zomato",
+                  "max_amount": 800
+                },
+                {
+                  "merchant": "Amazon India",
+                  "min_amount": 2000
+                },
+                {
+                  "merchant": "Flipkart",
+                  "max_amount": 3000
+                },
+                {
+                  "merchant": "Myntra",
+                  "min_amount": 1000
+                }
+              ],
+              "act": null,
+              "ok": false,
+              "field_type": "multi_clause"
+            }
+          },
+          "error": null,
+          "stage": "parameter_extraction"
+        },
+        {
+          "id": "ext-159",
+          "query": "starbucks above 200, kfc above 300, mcdonalds above 400, dominos above 500, and barbeque nation above 1000",
+          "target_layer": "model_fallback",
+          "actual_source": "sarvam_partial",
+          "expected": {
+            "clauses": [
+              {
+                "merchant": "Starbucks",
+                "min_amount": 200
+              },
+              {
+                "merchant": "KFC",
+                "min_amount": 300
+              },
+              {
+                "merchant": "McDonald's",
+                "min_amount": 400
+              },
+              {
+                "merchant": "Domino's",
+                "min_amount": 500
+              },
+              {
+                "merchant": "Barbeque Nation",
+                "min_amount": 1000
+              }
+            ]
+          },
+          "actual": {
+            "start_date": null,
+            "end_date": null,
+            "merchant": "Starbucks",
+            "merchants": [
+              "Starbucks",
+              "McDonald's",
+              "Domino's",
+              "Barbeque Nation"
+            ],
+            "category": null,
+            "transaction_type": null,
+            "decline_type": null,
+            "min_amount": 200000.0,
+            "max_amount": null,
+            "exclude_merchants": null,
+            "exclude_categories": null,
+            "sort_by": "transaction_date",
+            "sort_order": "DESC",
+            "limit": null,
+            "clauses": null,
+            "_date_is_default": false
+          },
+          "wrong_fields": {
+            "clauses": {
+              "exp": [
+                {
+                  "merchant": "Starbucks",
+                  "min_amount": 200
+                },
+                {
+                  "merchant": "KFC",
+                  "min_amount": 300
+                },
+                {
+                  "merchant": "McDonald's",
+                  "min_amount": 400
+                },
+                {
+                  "merchant": "Domino's",
+                  "min_amount": 500
+                },
+                {
+                  "merchant": "Barbeque Nation",
+                  "min_amount": 1000
+                }
+              ],
+              "act": null,
+              "ok": false,
+              "field_type": "multi_clause"
+            }
+          },
+          "error": null,
+          "stage": "parameter_extraction"
+        },
+        {
+          "id": "ext-176",
+          "query": "i think it was around the time of my sister's wedding, that hotel we stayed at, taj hotels or something similar",
+          "target_layer": "layer3",
+          "actual_source": null,
+          "expected": null,
+          "actual": null,
+          "wrong_fields": {},
+          "error": "ValueError: Invalid JSON from model:\n",
+          "stage": "parameter_extraction"
+        },
+        {
+          "id": "ext-180",
+          "query": "there's this charge i can't quite place, might be from that south indian cab app, namma yatri maybe",
+          "target_layer": "layer3",
+          "actual_source": "sarvam_partial",
+          "expected": {
+            "merchant": "Namma Yatri"
+          },
+          "actual": {
+            "start_date": null,
+            "end_date": null,
+            "merchant": null,
+            "merchants": [
+              "IndianOil",
+              "Namma Yatri"
+            ],
+            "category": [
+              "Utilities, Rent & Insurance",
+              "Transportation"
+            ],
+            "transaction_type": null,
+            "decline_type": null,
+            "min_amount": null,
+            "max_amount": null,
+            "exclude_merchants": null,
+            "exclude_categories": null,
+            "sort_by": "transaction_date",
+            "sort_order": "DESC",
+            "limit": null,
+            "clauses": null,
+            "_date_is_default": false
+          },
+          "wrong_fields": {
+            "merchant": {
+              "exp": "Namma Yatri",
+              "act": null,
+              "ok": false,
+              "field_type": "merchants"
+            }
+          },
+          "error": null,
+          "stage": "parameter_extraction"
+        },
+        {
+          "id": "ext-185",
+          "query": "skip the groceries and fuel, just show me the rest for around the last couple months",
+          "target_layer": "model_fallback",
+          "actual_source": "sarvam_partial",
+          "expected": {
+            "exclude_categories": [
+              "Grocery",
+              "Fuel"
+            ],
+            "start_date": "2026-06-06",
+            "end_date": "2026-08-05"
+          },
+          "actual": {
+            "start_date": "2026-06-05",
+            "end_date": null,
+            "merchant": null,
+            "merchants": null,
+            "category": [
+              "Grocery",
+              "Fuel",
+              "Travel & Hotels"
+            ],
+            "transaction_type": null,
+            "decline_type": null,
+            "min_amount": null,
+            "max_amount": null,
+            "exclude_merchants": null,
+            "exclude_categories": [
+              "Grocery",
+              "Fuel"
+            ],
+            "sort_by": "transaction_date",
+            "sort_order": "DESC",
+            "limit": 1,
+            "clauses": null,
+            "_date_is_default": false
+          },
+          "wrong_fields": {
+            "start_date": {
+              "exp": "2026-06-06",
+              "act": "2026-06-05",
+              "ok": false,
+              "field_type": "dates"
+            },
+            "end_date": {
+              "exp": "2026-08-05",
+              "act": null,
+              "ok": false,
+              "field_type": "dates"
+            }
+          },
+          "error": null,
+          "stage": "parameter_extraction"
+        },
+        {
+          "id": "ext-189",
+          "query": "just curious what i splurged on recently that wasn't groceries or bills",
+          "target_layer": "model_fallback",
+          "actual_source": "sarvam",
+          "expected": {
+            "exclude_categories": [
+              "Grocery",
+              "Utilities, Rent & Insurance"
+            ]
+          },
+          "actual": {
+            "start_date": null,
+            "end_date": null,
+            "merchant": null,
+            "merchants": null,
+            "category": [
+              "Shopping & E-commerce",
+              "Entertainment",
+              "Travel & Hotels",
+              "Food & Dining",
+              "Transportation"
+            ],
+            "transaction_type": null,
+            "decline_type": null,
+            "min_amount": null,
+            "max_amount": null,
+            "exclude_merchants": null,
+            "exclude_categories": null,
+            "sort_by": "transaction_date",
+            "sort_order": "DESC",
+            "limit": null,
+            "clauses": null,
+            "_date_is_default": false
+          },
+          "wrong_fields": {
+            "exclude_categories": {
+              "exp": [
+                "Grocery",
+                "Utilities, Rent & Insurance"
+              ],
+              "act": null,
+              "ok": false,
+              "field_type": "negation"
+            }
+          },
+          "error": null,
+          "stage": "parameter_extraction"
+        },
+        {
+          "id": "ext-190",
+          "query": "not authentication ones, but only for amazon, show me those declines",
+          "target_layer": "model_fallback",
+          "actual_source": "sarvam_partial",
+          "expected": {
+            "merchant": "Amazon India",
+            "decline_type": "authorization"
+          },
+          "actual": {
+            "start_date": null,
+            "end_date": null,
+            "merchant": "Amazon India",
+            "merchants": null,
+            "category": null,
+            "transaction_type": "Dr",
+            "decline_type": "authentication",
+            "min_amount": null,
+            "max_amount": null,
+            "exclude_merchants": [
+              "Amazon India"
+            ],
+            "exclude_categories": null,
+            "sort_by": "transaction_date",
+            "sort_order": "DESC",
+            "limit": null,
+            "clauses": null,
+            "_date_is_default": false
+          },
+          "wrong_fields": {
+            "decline_type": {
+              "exp": "authorization",
+              "act": "authentication",
+              "ok": false,
+              "field_type": "decline_type"
+            }
+          },
+          "error": null,
+          "stage": "parameter_extraction"
+        },
+        {
+          "id": "ext-193",
+          "query": "everything except that one big electronics store, you know, not reliance, show me the rest above 5000",
+          "target_layer": "model_fallback",
+          "actual_source": "sarvam",
+          "expected": {
+            "exclude_merchants": [
+              "Reliance Digital"
+            ],
+            "min_amount": 5000
+          },
+          "actual": {
+            "start_date": null,
+            "end_date": null,
+            "merchant": null,
+            "merchants": null,
+            "category": null,
+            "transaction_type": null,
+            "decline_type": null,
+            "min_amount": 5000,
+            "max_amount": null,
+            "exclude_merchants": null,
+            "exclude_categories": null,
+            "sort_by": "transaction_date",
+            "sort_order": "DESC",
+            "limit": null,
+            "clauses": null,
+            "_date_is_default": false
+          },
+          "wrong_fields": {
+            "exclude_merchants": {
+              "exp": [
+                "Reliance Digital"
+              ],
+              "act": null,
+              "ok": false,
+              "field_type": "negation"
+            }
+          },
+          "error": null,
+          "stage": "parameter_extraction"
+        }
+      ]
+    },
+    "2c_inquire_e2e": {
+      "suite": "2c_inquire_e2e",
+      "total": 76,
+      "pass": 62,
+      "fail": 14,
+      "pass_rate_pct": 81.58,
+      "by_complexity": {
+        "multi_clause_2": {
+          "total": 15,
+          "correct": 13,
+          "accuracy_pct": 86.67
+        },
+        "multi_clause_3": {
+          "total": 7,
+          "correct": 5,
+          "accuracy_pct": 71.43
+        },
+        "multi_clause_4plus": {
+          "total": 3,
+          "correct": 2,
+          "accuracy_pct": 66.67
+        },
+        "multi_filter": {
+          "total": 25,
+          "correct": 20,
+          "accuracy_pct": 80.0
+        },
+        "simple_filter": {
+          "total": 15,
+          "correct": 13,
+          "accuracy_pct": 86.67
+        },
+        "single_word": {
+          "total": 11,
+          "correct": 9,
+          "accuracy_pct": 81.82
+        }
+      },
+      "failure_breakdown": {
+        "wrong_tool_selected": 1,
+        "wrong_argument_by_field": {
+          "end_date": 1,
+          "category": 1,
+          "clauses": 2
+        }
+      },
+      "latency_ms": {
+        "pipeline_ms": {
+          "n": 76,
+          "min": 1.3,
+          "median": 51.6,
+          "p95": 22962.9,
+          "max": 45981.1
+        },
+        "model_ms": {
+          "n": 65,
+          "min": 998.7,
+          "median": 3157.2,
+          "p95": 10237.7,
+          "max": 17097.2
+        }
+      },
+      "failures": [
+        {
+          "id": "inqe2e-004",
+          "query": "swiggy",
+          "complexity": "single_word",
+          "expected_args": {
+            "merchant": "Swiggy"
+          },
+          "actual_tool": null,
+          "actual_args": {},
+          "arg_detail": {},
+          "error": null,
+          "stage": "tool_selection"
+        },
+        {
+          "id": "inqe2e-007",
+          "query": "flipkart",
+          "complexity": "single_word",
+          "expected_args": {
+            "merchant": "Flipkart"
+          },
+          "actual_tool": null,
+          "actual_args": {},
+          "arg_detail": {},
+          "error": null,
+          "stage": "tool_selection"
+        },
+        {
+          "id": "inqe2e-017",
+          "query": "whats going into shopping these days",
+          "complexity": "simple_filter",
+          "expected_args": {
+            "category": [
+              "Shopping & E-commerce"
+            ]
+          },
+          "actual_tool": null,
+          "actual_args": {},
+          "arg_detail": {},
+          "error": null,
+          "stage": "tool_selection"
+        },
+        {
+          "id": "inqe2e-022",
+          "query": "payments below 500",
+          "complexity": "simple_filter",
+          "expected_args": {
+            "max_amount": 500
+          },
+          "actual_tool": null,
+          "actual_args": {},
+          "arg_detail": {},
+          "error": null,
+          "stage": "tool_selection"
+        },
+        {
+          "id": "inqe2e-027",
+          "query": "zomato orders abov 500 last week",
+          "complexity": "multi_filter",
+          "expected_args": {
+            "merchant": "Zomato",
+            "min_amount": 500,
+            "start_date": "2026-07-29",
+            "end_date": "2026-08-05"
+          },
+          "actual_tool": "enrich_transactions",
+          "actual_args": {
+            "merchant": "Zomato",
+            "start_date": "2026-07-29",
+            "end_date": "2026-08-04",
+            "min_amount": 500,
+            "is_specific_query": true,
+            "sort_by": "transaction_date",
+            "sort_order": "DESC",
+            "category": [
+              "Food & Dining"
+            ]
+          },
+          "arg_detail": {
+            "merchant": {
+              "exp": "Zomato",
+              "act": "Zomato",
+              "ok": true
+            },
+            "min_amount": {
+              "exp": 500,
+              "act": 500,
+              "ok": true
+            },
+            "start_date": {
+              "exp": "2026-07-29",
+              "act": "2026-07-29",
+              "ok": true
+            },
+            "end_date": {
+              "exp": "2026-08-05",
+              "act": "2026-08-04",
+              "ok": false
+            }
+          },
+          "error": null,
+          "stage": "tool_selection"
+        },
+        {
+          "id": "inqe2e-030",
+          "query": "credit entries above 2000 this year",
+          "complexity": "multi_filter",
+          "expected_args": {
+            "transaction_type": "Cr",
+            "min_amount": 2000
+          },
+          "actual_tool": null,
+          "actual_args": {},
+          "arg_detail": {},
+          "error": null,
+          "stage": "tool_selection"
+        },
+        {
+          "id": "inqe2e-031",
+          "query": "healthcare bills over 1500",
+          "complexity": "multi_filter",
+          "expected_args": {
+            "category": [
+              "Healthcare"
+            ],
+            "min_amount": 1500
+          },
+          "actual_tool": "enrich_transactions",
+          "actual_args": {
+            "category": [
+              "Healthcare",
+              "Utilities, Rent & Insurance"
+            ],
+            "min_amount": 1500,
+            "is_specific_query": true
+          },
+          "arg_detail": {
+            "category": {
+              "exp": [
+                "Healthcare"
+              ],
+              "act": [
+                "Healthcare",
+                "Utilities, Rent & Insurance"
+              ],
+              "ok": false
+            },
+            "min_amount": {
+              "exp": 1500,
+              "act": 1500,
+              "ok": true
+            }
+          },
+          "error": null,
+          "stage": "tool_selection"
+        },
+        {
+          "id": "inqe2e-035",
+          "query": "credit card refunds from flipkart",
+          "complexity": "multi_filter",
+          "expected_args": {
+            "merchant": "Flipkart",
+            "transaction_type": "Cr"
+          },
+          "actual_tool": null,
+          "actual_args": {},
+          "arg_detail": {},
+          "error": null,
+          "stage": "tool_selection"
+        },
+        {
+          "id": "inqe2e-042",
+          "query": "utilities and rent payments over 10000",
+          "complexity": "multi_filter",
+          "expected_args": {
+            "category": [
+              "Utilities, Rent & Insurance"
+            ],
+            "min_amount": 10000
+          },
+          "actual_tool": null,
+          "actual_args": {},
+          "arg_detail": {},
+          "error": null,
+          "stage": "tool_selection"
+        },
+        {
+          "id": "inqe2e-057",
+          "query": "what did i spend at starbucks yesterday and at kfc last week?",
+          "complexity": "multi_clause_2",
+          "expected_args": {
+            "clauses": [
+              {
+                "merchant": "Starbucks",
+                "start_date": "2026-08-04",
+                "end_date": "2026-08-04"
+              },
+              {
+                "merchant": "KFC",
+                "start_date": "2026-07-29",
+                "end_date": "2026-08-05"
+              }
+            ]
+          },
+          "actual_tool": "enrich_transactions",
+          "actual_args": {
+            "clauses": [
+              {
+                "merchant": "Starbucks",
+                "start_date": "2026-08-04",
+                "end_date": "2026-08-04",
+                "min_amount": null,
+                "max_amount": null
+              },
+              {
+                "merchant": "KFC",
+                "start_date": "2026-07-29",
+                "end_date": "2026-08-04",
+                "min_amount": null,
+                "max_amount": null
+              }
+            ],
+            "is_specific_query": true,
+            "transaction_type": "Dr"
+          },
+          "arg_detail": {
+            "clauses": {
+              "exp": [
+                {
+                  "merchant": "Starbucks",
+                  "start_date": "2026-08-04",
+                  "end_date": "2026-08-04"
+                },
+                {
+                  "merchant": "KFC",
+                  "start_date": "2026-07-29",
+                  "end_date": "2026-08-05"
+                }
+              ],
+              "act": [
+                {
+                  "merchant": "Starbucks",
+                  "start_date": "2026-08-04",
+                  "end_date": "2026-08-04",
+                  "min_amount": null,
+                  "max_amount": null
+                },
+                {
+                  "merchant": "KFC",
+                  "start_date": "2026-07-29",
+                  "end_date": "2026-08-04",
+                  "min_amount": null,
+                  "max_amount": null
+                }
+              ],
+              "ok": false
+            }
+          },
+          "error": null,
+          "stage": "tool_selection"
+        },
+        {
+          "id": "inqe2e-062",
+          "query": "myntra spends abov 2000 and zara spends below 3000",
+          "complexity": "multi_clause_2",
+          "expected_args": {
+            "clauses": [
+              {
+                "merchant": "Myntra",
+                "min_amount": 2000
+              },
+              {
+                "merchant": "Zara",
+                "max_amount": 3000
+              }
+            ]
+          },
+          "actual_tool": "enrich_transactions",
+          "actual_args": {
+            "clauses": [
+              {
+                "merchant": "Myntra",
+                "start_date": "2000-01-01",
+                "end_date": "2000-12-31",
+                "min_amount": null,
+                "max_amount": null
+              },
+              {
+                "merchant": "Zara",
+                "start_date": null,
+                "end_date": null,
+                "min_amount": null,
+                "max_amount": 3000.0
+              }
+            ],
+            "is_specific_query": true,
+            "transaction_type": "Dr"
+          },
+          "arg_detail": {
+            "clauses": {
+              "exp": [
+                {
+                  "merchant": "Myntra",
+                  "min_amount": 2000
+                },
+                {
+                  "merchant": "Zara",
+                  "max_amount": 3000
+                }
+              ],
+              "act": [
+                {
+                  "merchant": "Myntra",
+                  "start_date": "2000-01-01",
+                  "end_date": "2000-12-31",
+                  "min_amount": null,
+                  "max_amount": null
+                },
+                {
+                  "merchant": "Zara",
+                  "start_date": null,
+                  "end_date": null,
+                  "min_amount": null,
+                  "max_amount": 3000.0
+                }
+              ],
+              "ok": false
+            }
+          },
+          "error": null,
+          "stage": "tool_selection"
+        },
+        {
+          "id": "inqe2e-067",
+          "query": "swiggy above 500 last week, zomato under 300 this month, and dominos above 200 yesterday",
+          "complexity": "multi_clause_3",
+          "expected_args": {
+            "clauses": [
+              {
+                "merchant": "Swiggy",
+                "min_amount": 500,
+                "start_date": "2026-07-29",
+                "end_date": "2026-08-04"
+              },
+              {
+                "merchant": "Zomato",
+                "max_amount": 300,
+                "start_date": "2026-08-01",
+                "end_date": "2026-08-05"
+              },
+              {
+                "merchant": "Domino's",
+                "min_amount": 200,
+                "start_date": "2026-08-04",
+                "end_date": "2026-08-04"
+              }
+            ]
+          },
+          "actual_tool": null,
+          "actual_args": {},
+          "arg_detail": {},
+          "error": null,
+          "stage": "tool_selection"
+        },
+        {
+          "id": "inqe2e-070",
+          "query": "starbucks above 300, kfc under 500, and mcdonalds above 250 - what did i spend?",
+          "complexity": "multi_clause_3",
+          "expected_args": {
+            "clauses": [
+              {
+                "merchant": "Starbucks",
+                "min_amount": 300
+              },
+              {
+                "merchant": "KFC",
+                "max_amount": 500
+              },
+              {
+                "merchant": "McDonald's",
+                "min_amount": 250
+              }
+            ]
+          },
+          "actual_tool": null,
+          "actual_args": {},
+          "arg_detail": {},
+          "error": null,
+          "stage": "tool_selection"
+        },
+        {
+          "id": "inqe2e-075",
+          "query": "amazon above 5000 this month, flipkart under 2000 last month, myntra above 1000 last week, and ajio below 800 yesterday",
+          "complexity": "multi_clause_4plus",
+          "expected_args": {
+            "clauses": [
+              {
+                "merchant": "Amazon India",
+                "min_amount": 5000,
+                "start_date": "2026-08-01",
+                "end_date": "2026-08-05"
+              },
+              {
+                "merchant": "Flipkart",
+                "max_amount": 2000,
+                "start_date": "2026-07-01",
+                "end_date": "2026-07-31"
+              },
+              {
+                "merchant": "Myntra",
+                "min_amount": 1000,
+                "start_date": "2026-07-29",
+                "end_date": "2026-08-05"
+              },
+              {
+                "merchant": "Ajio",
+                "max_amount": 800,
+                "start_date": "2026-08-04",
+                "end_date": "2026-08-04"
+              }
+            ]
+          },
+          "actual_tool": null,
+          "actual_args": {},
+          "arg_detail": {},
+          "error": null,
+          "stage": "tool_selection"
+        }
+      ]
+    },
+    "2d_dispute_narrowing": {
+      "suite": "2d_dispute_narrowing",
+      "total": 30,
+      "pass": 8,
+      "fail": 22,
+      "pass_rate_pct": 26.67,
+      "by_scenario_type": {
+        "cold_start": {
+          "total": 15,
+          "pass": 5,
+          "known_gap": 9,
+          "unexpected": 1
+        },
+        "inquire_followup": {
+          "total": 15,
+          "pass": 3,
+          "known_gap": 4,
+          "unexpected": 8
+        }
+      },
+      "known_gap_failure_count": 13,
+      "unexpected_failure_count": 9,
+      "latency_ms": {
+        "n": 30,
+        "min": 111.0,
+        "median": 11996.7,
+        "p95": 27646.7,
+        "max": 31264.5
+      },
+      "known_gap_failures": [
+        {
+          "id": "disp-cold-002",
+          "scenario_type": "cold_start",
+          "turns": [
+            "there's a charge I never made",
+            "amazon",
+            "the amount was around 1500"
+          ],
+          "final_status": "clarify",
+          "fail_reasons": [
+            "selected_transaction merchant '' does not contain 'amazon' (final status='clarify', selected=None)"
+          ],
+          "stage": "narrowing_state"
+        },
+        {
+          "id": "disp-cold-004",
+          "scenario_type": "cold_start",
+          "turns": [
+            "i wanna raise a dispute",
+            "netflix"
+          ],
+          "final_status": "clarify",
+          "fail_reasons": [
+            "selected_transaction merchant '' does not contain 'netflix' (final status='clarify', selected=None)"
+          ],
+          "stage": "narrowing_state"
+        },
+        {
+          "id": "disp-cold-005",
+          "scenario_type": "cold_start",
+          "turns": [
+            "bhai ek charge hai jo maine kiya hi nahi",
+            "flipkart wala",
+            "pehla wala"
+          ],
+          "final_status": "clarify",
+          "fail_reasons": [
+            "selected_transaction merchant '' does not contain 'flipkart' (final status='clarify', selected=None)"
+          ],
+          "stage": "narrowing_state"
+        },
+        {
+          "id": "disp-cold-009",
+          "scenario_type": "cold_start",
+          "turns": [
+            "I do not recognise a transaction on my statement",
+            "ajio",
+            "2000 rupees roughly"
+          ],
+          "final_status": "clarify",
+          "fail_reasons": [
+            "selected_transaction merchant '' does not contain 'ajio' (final status='clarify', selected=None)"
+          ],
+          "stage": "narrowing_state"
+        },
+        {
+          "id": "disp-cold-010",
+          "scenario_type": "cold_start",
+          "turns": [
+            "mera paisa kat gaya but maine kuch order nahi kiya",
+            "zepto",
+            "kal wala"
+          ],
+          "final_status": "clarify",
+          "fail_reasons": [
+            "selected_transaction merchant '' does not contain 'zepto' (final status='clarify', selected=None)"
+          ],
+          "stage": "narrowing_state"
+        },
+        {
+          "id": "disp-cold-011",
+          "scenario_type": "cold_start",
+          "turns": [
+            "there's fraud on my account",
+            "starbucks"
+          ],
+          "final_status": "clarify",
+          "fail_reasons": [
+            "selected_transaction merchant '' does not contain 'starbucks' (final status='clarify', selected=None)"
+          ],
+          "stage": "narrowing_state"
+        },
+        {
+          "id": "disp-cold-013",
+          "scenario_type": "cold_start",
+          "turns": [
+            "idk what this charge is on my card, feels off",
+            "ola",
+            "second last one"
+          ],
+          "final_status": "clarify",
+          "fail_reasons": [
+            "selected_transaction merchant '' does not contain 'ola' (final status='clarify', selected=None)"
+          ],
+          "stage": "narrowing_state"
+        },
+        {
+          "id": "disp-cold-014",
+          "scenario_type": "cold_start",
+          "turns": [
+            "this transaction looks fishy to me, don't remember doing it",
+            "reliance digital",
+            "the 1500 one"
+          ],
+          "final_status": "clarify",
+          "fail_reasons": [
+            "selected_transaction merchant '' does not contain 'reliance digital' (final status='clarify', selected=None)"
+          ],
+          "stage": "narrowing_state"
+        },
+        {
+          "id": "disp-cold-015",
+          "scenario_type": "cold_start",
+          "turns": [
+            "mujhe lagta hai koi fraud transaction hua hai mere card pe",
+            "dominos",
+            "abhi jo dikha uska pehla wala"
+          ],
+          "final_status": "clarify",
+          "fail_reasons": [
+            "selected_transaction merchant '' does not contain 'domino' (final status='clarify', selected=None)"
+          ],
+          "stage": "narrowing_state"
+        },
+        {
+          "id": "disp-followup-004",
+          "scenario_type": "inquire_followup",
+          "turns": [
+            "show my netflix payments",
+            "that one wasn't me, dispute it"
+          ],
+          "final_status": "clarify",
+          "fail_reasons": [
+            "selected_transaction merchant '' does not contain 'netflix' (final status='clarify', selected=None)"
+          ],
+          "stage": "narrowing_state"
+        },
+        {
+          "id": "disp-followup-008",
+          "scenario_type": "inquire_followup",
+          "turns": [
+            "show me starbucks transactions",
+            "i dont recognize the most recent one, please dispute"
+          ],
+          "final_status": "clarify",
+          "fail_reasons": [
+            "selected_transaction merchant '' does not contain 'starbucks' (final status='clarify', selected=None)"
+          ],
+          "stage": "narrowing_state"
+        },
+        {
+          "id": "disp-followup-013",
+          "scenario_type": "inquire_followup",
+          "turns": [
+            "show my recent transactions",
+            "i want to dispute the swiggy one"
+          ],
+          "final_status": "clarify",
+          "fail_reasons": [
+            "selected_transaction merchant '' does not contain 'swiggy' (final status='clarify', selected=None)"
+          ],
+          "stage": "narrowing_state"
+        },
+        {
+          "id": "disp-followup-015",
+          "scenario_type": "inquire_followup",
+          "turns": [
+            "show me my apollo pharmacy purchases",
+            "dispute the one from around 500 rupees"
+          ],
+          "final_status": "clarify",
+          "fail_reasons": [
+            "selected_transaction merchant '' does not contain 'apollo pharmacy' (final status='clarify', selected=None)"
+          ],
+          "stage": "narrowing_state"
+        }
+      ],
+      "unexpected_failures": [
+        {
+          "id": "disp-cold-006",
+          "scenario_type": "cold_start",
+          "turns": [
+            "not sure if i made this purchase, need to check",
+            "uber",
+            "the most recent one"
+          ],
+          "final_status": "ready",
+          "fail_reasons": [
+            "selected_transaction merchant '' does not contain 'uber' (final status='ready', selected=None)"
+          ],
+          "error": "",
+          "stage": "narrowing_state"
+        },
+        {
+          "id": "disp-followup-003",
+          "scenario_type": "inquire_followup",
+          "turns": [
+            "my zomato spends last month",
+            "i want to raise a dispute on the last one"
+          ],
+          "final_status": "clarify",
+          "fail_reasons": [
+            "selected_transaction merchant '' does not contain 'zomato' (final status='clarify', selected=None)",
+            "inquire turn produced no last_transaction_results to narrow from"
+          ],
+          "error": "Which transaction would you like to dispute? You can mention the merchant name, amount, or approximate date.",
+          "stage": "narrowing_state"
+        },
+        {
+          "id": "disp-followup-006",
+          "scenario_type": "inquire_followup",
+          "turns": [
+            "dikhao mera uber ka kharcha",
+            "wo pehla wala maine nahi kiya, dispute karna hai"
+          ],
+          "final_status": "clarify",
+          "fail_reasons": [
+            "selected_transaction merchant '' does not contain 'uber' (final status='clarify', selected=None)",
+            "inquire turn produced no last_transaction_results to narrow from"
+          ],
+          "error": "Which transaction would you like to dispute? You can mention the merchant name, amount, or approximate date.",
+          "stage": "narrowing_state"
+        },
+        {
+          "id": "disp-followup-007",
+          "scenario_type": "inquire_followup",
+          "turns": [
+            "myntra orders this month",
+            "i need to dispute the second charge"
+          ],
+          "final_status": "clarify",
+          "fail_reasons": [
+            "selected_transaction merchant '' does not contain 'myntra' (final status='clarify', selected=None)",
+            "inquire turn produced no last_transaction_results to narrow from"
+          ],
+          "error": "Which transaction would you like to dispute? You can mention the merchant name, amount, or approximate date.",
+          "stage": "narrowing_state"
+        },
+        {
+          "id": "disp-followup-009",
+          "scenario_type": "inquire_followup",
+          "turns": [
+            "ajio purchases below 3000",
+            "dispute the first one, wasn't me"
+          ],
+          "final_status": "clarify",
+          "fail_reasons": [
+            "selected_transaction merchant '' does not contain 'ajio' (final status='clarify', selected=None)",
+            "inquire turn produced no last_transaction_results to narrow from"
+          ],
+          "error": "Which transaction would you like to dispute? You can mention the merchant name, amount, or approximate date.",
+          "stage": "narrowing_state"
+        },
+        {
+          "id": "disp-followup-010",
+          "scenario_type": "inquire_followup",
+          "turns": [
+            "bigbasket orders last 30 days",
+            "the 2000 rupee one wasn't mine"
+          ],
+          "final_status": "clarify",
+          "fail_reasons": [
+            "selected_transaction merchant '' does not contain 'bigbasket' (final status='clarify', selected=None)",
+            "inquire turn produced no last_transaction_results to narrow from"
+          ],
+          "error": "Which transaction would you like to dispute? You can mention the merchant name, amount, or approximate date.",
+          "stage": "narrowing_state"
+        },
+        {
+          "id": "disp-followup-011",
+          "scenario_type": "inquire_followup",
+          "turns": [
+            "show my zepto and blinkit spends",
+            "the zepto one, the second charge, wasn't me"
+          ],
+          "final_status": "ready",
+          "fail_reasons": [
+            "selected_transaction merchant 'blinkit gurgaon' does not contain 'zepto' (final status='ready', selected={'transaction_date': '2026-05-28', 'transaction_description': 'BLINKIT GURGAON', 'merchant_category': 'Grocery', 'amount': 2467.73, 'transaction_type': 'Dr', 'posting_date': '2026-05-31'})"
+          ],
+          "error": "",
+          "stage": "narrowing_state"
+        },
+        {
+          "id": "disp-followup-012",
+          "scenario_type": "inquire_followup",
+          "turns": [
+            "mera dominos ka order dikhao",
+            "usme se last wala maine order nahi kiya tha"
+          ],
+          "final_status": "ready",
+          "fail_reasons": [
+            "selected_transaction merchant '' does not contain 'domino' (final status='ready', selected=None)"
+          ],
+          "error": "",
+          "stage": "narrowing_state"
+        },
+        {
+          "id": "disp-followup-014",
+          "scenario_type": "inquire_followup",
+          "turns": [
+            "what did i spend on ola last week",
+            "raise a dispute on that charge"
+          ],
+          "final_status": "clarify",
+          "fail_reasons": [
+            "selected_transaction merchant '' does not contain 'ola' (final status='clarify', selected=None)",
+            "inquire turn produced no last_transaction_results to narrow from"
+          ],
+          "error": "Which transaction would you like to dispute? You can mention the merchant name, amount, or approximate date.",
+          "stage": "narrowing_state"
+        }
+      ]
+    },
+    "2e_decline_narrowing": {
+      "suite": "2e_decline_narrowing",
+      "total": 30,
+      "pass": 23,
+      "fail": 7,
+      "pass_rate_pct": 76.67,
+      "by_scenario_type": {
+        "cold_start_broad": {
+          "total": 15,
+          "pass": 13,
+          "known_gap": 2,
+          "unexpected": 0
+        },
+        "cold_start_prefiltered": {
+          "total": 15,
+          "pass": 10,
+          "known_gap": 2,
+          "unexpected": 3
+        }
+      },
+      "known_gap_failure_count": 4,
+      "unexpected_failure_count": 3,
+      "latency_ms": {
+        "n": 30,
+        "min": 17.7,
+        "median": 1115.0,
+        "p95": 49538.1,
+        "max": 60215.3
+      },
+      "known_gap_failures": [
+        {
+          "id": "decl-broad-007",
+          "scenario_type": "cold_start_broad",
+          "turns": [
+            "show declined transactions",
+            "the most recent one"
+          ],
+          "final_status": "clarify",
+          "fail_reasons": [
+            "expected detail_mode=True (single decline narrowed), got False"
+          ],
+          "stage": "narrowing_state"
+        },
+        {
+          "id": "decl-broad-008",
+          "scenario_type": "cold_start_broad",
+          "turns": [
+            "failed payments please",
+            "flipkart"
+          ],
+          "final_status": "clarify",
+          "fail_reasons": [
+            "neither selected_transaction nor the narrowed list contains merchant 'flipkart' (final status='clarify', selected=None)"
+          ],
+          "stage": "narrowing_state"
+        },
+        {
+          "id": "decl-prefilt-003",
+          "scenario_type": "cold_start_prefiltered",
+          "turns": [
+            "zomato payment failed, why",
+            "most recent"
+          ],
+          "final_status": "clarify",
+          "fail_reasons": [
+            "expected detail_mode=True (single decline narrowed), got False"
+          ],
+          "stage": "narrowing_state"
+        },
+        {
+          "id": "decl-prefilt-006",
+          "scenario_type": "cold_start_prefiltered",
+          "turns": [
+            "all my ola declines"
+          ],
+          "final_status": "clarify",
+          "fail_reasons": [
+            "neither selected_transaction nor the narrowed list contains merchant 'ola' (final status='clarify', selected=None)"
+          ],
+          "stage": "narrowing_state"
+        }
+      ],
+      "unexpected_failures": [
+        {
+          "id": "decl-prefilt-005",
+          "scenario_type": "cold_start_prefiltered",
+          "turns": [
+            "why did my myntra order not go through",
+            "the 1200 rupee one"
+          ],
+          "final_status": "error",
+          "fail_reasons": [
+            "final status 'error' does not satisfy expected 'ready_or_clarify'"
+          ],
+          "error": "We apologise for the inconvenience. Our systems are experiencing high traffic at the moment. Please try again in a few moments.",
+          "stage": "narrowing_state"
+        },
+        {
+          "id": "decl-prefilt-007",
+          "scenario_type": "cold_start_prefiltered",
+          "turns": [
+            "uber payment declined why",
+            "3rd one"
+          ],
+          "final_status": "error",
+          "fail_reasons": [
+            "final status 'error' does not satisfy expected 'ready_or_clarify'"
+          ],
+          "error": "We apologise for the inconvenience. Our systems are experiencing high traffic at the moment. Please try again in a few moments.",
+          "stage": "narrowing_state"
+        },
+        {
+          "id": "decl-prefilt-008",
+          "scenario_type": "cold_start_prefiltered",
+          "turns": [
+            "bigbasket ka order fail ho gaya, kyun"
+          ],
+          "final_status": "ready",
+          "fail_reasons": [
+            "neither selected_transaction nor the narrowed list contains merchant 'bigbasket' (final status='ready', selected=None)"
+          ],
+          "error": "",
+          "stage": "narrowing_state"
+        }
+      ]
+    },
+    "2f_full_pipeline_rollup": {
+      "suite": "2f_full_pipeline_rollup",
+      "total": 140,
+      "resolved_without_exception": 139,
+      "resolution_stage_distribution": {
+        "rag_clarify": 37,
+        "model_no_tool_call": 12,
+        "model_tool_selection": 65,
+        "extraction_then_clarify_no_model": 25,
+        "exception": 1
+      },
+      "by_source_suite": {
+        "2a_intent": {
+          "total": 79,
+          "exceptions": 1
+        },
+        "2b_extraction": {
+          "total": 30,
+          "exceptions": 0
+        },
+        "2c_inquire_e2e": {
+          "total": 12,
+          "exceptions": 0
+        },
+        "2d_dispute_narrowing_opening_turn": {
+          "total": 10,
+          "exceptions": 0
+        },
+        "2e_decline_narrowing_opening_turn": {
+          "total": 9,
+          "exceptions": 0
+        }
+      },
+      "zero_model_call_count": 63,
+      "model_call_count": 77,
+      "latency_ms": {
+        "intent_ms": {
+          "n": 140,
+          "min": 0.47,
+          "median": 1.56,
+          "p95": 28.91,
+          "max": 43.09
+        },
+        "params_ms": {
+          "n": 103,
+          "min": 0.09,
+          "median": 933.06,
+          "p95": 48908.64,
+          "max": 67604.81
+        },
+        "model_ms_when_model_called": {
+          "n": 77,
+          "min": 9.21,
+          "median": 2674.22,
+          "p95": 16201.88,
+          "max": 21119.13
+        },
+        "total_ms_zero_model_call": {
+          "n": 63,
+          "min": 11.39,
+          "median": 26.05,
+          "p95": 25377.68,
+          "max": 50757.35
+        },
+        "total_ms_model_call": {
+          "n": 77,
+          "min": 10.98,
+          "median": 3469.65,
+          "p95": 60283.49,
+          "max": 74998.47
+        },
+        "total_ms_all_cases": {
+          "n": 140,
+          "min": 10.98,
+          "median": 2148.52,
+          "p95": 50757.35,
+          "max": 74998.47
+        }
+      },
+      "exceptions": [
+        {
+          "query": "What's the best way to learn a new language quickly?",
+          "source_suite": "2a_intent",
+          "source_id": "oos-025",
+          "status": "error",
+          "error": "We apologise for the inconvenience. Our systems are experiencing high traffic at the moment. Please try again in a few moments.",
+          "stage": "exception"
+        }
+      ]
+    }
+  },
+  "baseline_comparison": {
+    "baseline": {
+      "intent_accuracy_pct": 95.35,
+      "filter_accuracy_pct": 69.77,
+      "non_ambiguous_accuracy_pct": 68.42
+    },
+    "current": {
+      "intent_accuracy_pct": 63.85,
+      "filter_accuracy_pct": 90.26,
+      "non_ambiguous_accuracy_pct": 81.58
+    },
+    "delta": {
+      "intent_accuracy_pct": -31.5,
+      "filter_accuracy_pct": 20.49,
+      "non_ambiguous_accuracy_pct": 13.16
+    },
+    "caveat": "Baseline numbers came from the predecessor project's own eval sets. This report's 2a/2b/2c corpora are NEW, independently-authored, and deliberately more adversarial (typos, slang, Hinglish, short fragments) than a curated baseline set typically is -- a lower number here is not automatically a migration regression. Cross-check against DECISIONS.md and re-run the OLD eval sets (tests/e2e_resolution_eval_set*.json, tests/adversarial_robustness_set*.json) unchanged if a same-corpus before/after comparison is needed to isolate a real regression from a harder corpus."
+  }
+}

@@ -1,0 +1,40 @@
+# Training-only dependencies (LoRA fine-tuning of the Qwen2.5-3B backend).
+# Renamed from the predecessor project's "requirements-h100.txt" -- the
+# old name described one rented GPU this happened to run on once, not what
+# the file is for. Nothing pinned here is actually H100-specific; a future
+# training run on different hardware (or a QLoRA run needing bitsandbytes,
+# not listed here) still starts from this file.
+#
+# Kept split from requirements.txt deliberately -- NOTE (Qwen wiring task):
+# this split's original premise ("the live agent never needs peft/
+# accelerate installed") no longer fully holds when QWEN_MODE=local:
+# agents/backends/qwen_llm.py can load the fine-tuned adapter directly via
+# HF transformers + peft in-process (see that file's module docstring),
+# so requirements.txt now ALSO lists peft/accelerate as real runtime deps.
+# bitsandbytes is the one exception -- CUDA-only, so it lives in its own
+# requirements-gpu.txt, installed on top of either file when actually
+# doing 4-bit GPU inference/training. `datasets` remains genuinely
+# training-only (never imported by the live agent) and is not duplicated
+# there. torch/transformers/safetensors are still pinned to
+# match the versions in requirements.txt so both environments can share a
+# base model checkpoint without a version mismatch -- requirements.txt's
+# torch needs the CUDA build, though (see its own comment); this file's
+# plain `torch==2.12.1` is fine for a training box with its own CUDA setup.
+#
+# flash-attn is deliberately NOT listed here -- it needs a build matching
+# your exact torch/CUDA ABI and is best installed as its own step after
+# these are in place. scripts/train_lora_h100.py falls back to PyTorch
+# SDPA automatically if it isn't importable, so it's optional, not
+# blocking.
+
+torch==2.12.1
+transformers==5.12.1
+safetensors==0.8.0
+peft==0.20.0
+accelerate==1.14.0
+datasets==5.0.1
+
+# Optional: used by scripts/train_lora_h100.py's ThroughputCallback for the
+# GPU-utilization-% log field. Not required -- the callback catches its
+# absence and just omits that one field.
+nvidia-ml-py>=12.560.30

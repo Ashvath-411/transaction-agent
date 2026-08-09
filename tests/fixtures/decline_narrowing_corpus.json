@@ -1,0 +1,270 @@
+{
+  "description": "Decline narrowing scenarios (2e). Two scenario_type buckets: cold_start_broad ('show my declines'/'recent declines' -> full list, then a follow-up filter like 'why did the 2nd one decline' or 'why did the amazon one decline' narrows to one specific decline) and cold_start_prefiltered ('why did my amazon transactions decline' -> narrowed list directly, continuing to narrow further if still ambiguous, e.g. multiple Amazon declines). Per the migration brief, EXPECTED TO PARTIALLY FAIL against current code (KNOWN dispute/decline state handling is piecemeal, no named state machine) -- built to the full spec regardless. Every case drives agents.pipeline.run_pre_pipeline directly, turn by turn, over one shared state dict (deterministic, zero model calls -- mirrors tests/test_decline_flow_eval.py's harness style).",
+  "cases": [
+    {
+      "id": "decl-broad-001",
+      "scenario_type": "cold_start_broad",
+      "turns": ["show my declines", "why did the 2nd one decline"],
+      "expect_final_status": "ready_or_clarify",
+      "expect_final_detail_mode": true,
+      "quick": true,
+      "note": "broad list then ordinal narrow-to-detail"
+    },
+    {
+      "id": "decl-broad-002",
+      "scenario_type": "cold_start_broad",
+      "turns": ["recent declines", "why did the amazon one decline"],
+      "expect_final_status": "ready_or_clarify",
+      "expect_final_detail_mode": "if_single_match",
+      "expect_selected_merchant_contains": "amazon",
+      "quick": true,
+      "note": "broad list then merchant-named narrow; detail mode only if exactly one Amazon decline in the shown list"
+    },
+    {
+      "id": "decl-broad-003",
+      "scenario_type": "cold_start_broad",
+      "turns": ["show my declined payments", "the swiggy one"],
+      "expect_final_status": "ready_or_clarify",
+      "expect_selected_merchant_contains": "swiggy",
+      "quick": false,
+      "note": "bare merchant-name narrowing after a broad list"
+    },
+    {
+      "id": "decl-broad-004",
+      "scenario_type": "cold_start_broad",
+      "turns": ["why do my payments keep failing", "the first one"],
+      "expect_final_status": "ready_or_clarify",
+      "expect_final_detail_mode": true,
+      "quick": false,
+      "note": "implicit-signal open (no explicit 'decline' keyword) then ordinal"
+    },
+    {
+      "id": "decl-broad-005",
+      "scenario_type": "cold_start_broad",
+      "turns": ["mere kitne payments fail hue hai", "3rd wala kyun fail hua"],
+      "expect_final_status": "ready_or_clarify",
+      "expect_final_detail_mode": true,
+      "quick": true,
+      "note": "hinglish broad open ('how many of my payments failed') then hinglish ordinal narrow"
+    },
+    {
+      "id": "decl-broad-006",
+      "scenario_type": "cold_start_broad",
+      "turns": ["list all my declines", "why was the 2000 rupee one declined"],
+      "expect_final_status": "ready_or_clarify",
+      "quick": false,
+      "note": "broad list then amount-value narrow"
+    },
+    {
+      "id": "decl-broad-007",
+      "scenario_type": "cold_start_broad",
+      "turns": ["show declined transactions", "the most recent one"],
+      "expect_final_status": "ready_or_clarify",
+      "expect_final_detail_mode": true,
+      "quick": false,
+      "note": "broad list then superlative ordinal narrow"
+    },
+    {
+      "id": "decl-broad-008",
+      "scenario_type": "cold_start_broad",
+      "turns": ["failed payments please", "flipkart"],
+      "expect_final_status": "ready_or_clarify",
+      "expect_selected_merchant_contains": "flipkart",
+      "quick": false,
+      "note": "bare 'failed payments' open, bare merchant follow-up"
+    },
+    {
+      "id": "decl-broad-009",
+      "scenario_type": "cold_start_broad",
+      "turns": ["kal se meri kai transactions decline ho rahi hai, dikhao", "zomato wala"],
+      "expect_final_status": "ready_or_clarify",
+      "expect_selected_merchant_contains": "zomato",
+      "quick": true,
+      "note": "hinglish complaint-style open + hinglish merchant reference"
+    },
+    {
+      "id": "decl-broad-010",
+      "scenario_type": "cold_start_broad",
+      "turns": ["can you show me all my card declines", "the last one on the list"],
+      "expect_final_status": "ready_or_clarify",
+      "quick": false,
+      "note": "formal open + positional reference to end of list"
+    },
+    {
+      "id": "decl-broad-011",
+      "scenario_type": "cold_start_broad",
+      "turns": ["my card keeps getting rejected, show me why", "netflix"],
+      "expect_final_status": "ready_or_clarify",
+      "expect_selected_merchant_contains": "netflix",
+      "quick": false,
+      "note": "frustrated-tone implicit open + merchant follow-up"
+    },
+    {
+      "id": "decl-broad-012",
+      "scenario_type": "cold_start_broad",
+      "turns": ["declines list karo", "4th wala"],
+      "expect_final_status": "ready_or_clarify",
+      "expect_final_detail_mode": true,
+      "quick": true,
+      "note": "hinglish 'list the declines' + hinglish ordinal ('4th wala')"
+    },
+    {
+      "id": "decl-broad-013",
+      "scenario_type": "cold_start_broad",
+      "turns": ["show all failed transactions", "the ajio one"],
+      "expect_final_status": "ready_or_clarify",
+      "expect_selected_merchant_contains": "ajio",
+      "quick": false,
+      "note": "broad open then merchant-name narrow"
+    },
+    {
+      "id": "decl-broad-014",
+      "scenario_type": "cold_start_broad",
+      "turns": ["why does my card get declined so much lately", "second last one"],
+      "expect_final_status": "ready_or_clarify",
+      "quick": false,
+      "note": "casual complaint open + reverse ordinal ('second last')"
+    },
+    {
+      "id": "decl-broad-015",
+      "scenario_type": "cold_start_broad",
+      "turns": ["show declines", "authentication ones only"],
+      "expect_final_status": "ready_or_clarify",
+      "expect_final_type_lock": "authentication",
+      "quick": false,
+      "note": "broad list then a TYPE filter follow-up (not a single-record pick) -- system should narrow the list to just that type, not force a single-record selection"
+    },
+    {
+      "id": "decl-prefilt-001",
+      "scenario_type": "cold_start_prefiltered",
+      "turns": ["why did my amazon transactions decline"],
+      "expect_final_status": "ready_or_clarify",
+      "expect_selected_merchant_contains": "amazon",
+      "quick": true,
+      "note": "single-turn merchant-prefiltered open; detail mode iff exactly one Amazon decline exists, else a narrow clarify listing them"
+    },
+    {
+      "id": "decl-prefilt-002",
+      "scenario_type": "cold_start_prefiltered",
+      "turns": ["why did my swiggy payments keep declining", "the second one"],
+      "expect_final_status": "ready_or_clarify",
+      "expect_final_detail_mode": true,
+      "quick": true,
+      "note": "merchant-prefiltered open (multiple Swiggy declines expected) + ordinal follow-up narrow"
+    },
+    {
+      "id": "decl-prefilt-003",
+      "scenario_type": "cold_start_prefiltered",
+      "turns": ["zomato payment failed, why", "most recent"],
+      "expect_final_status": "ready_or_clarify",
+      "expect_final_detail_mode": true,
+      "quick": false,
+      "note": "merchant-prefiltered decline open + superlative narrow"
+    },
+    {
+      "id": "decl-prefilt-004",
+      "scenario_type": "cold_start_prefiltered",
+      "turns": ["mera flipkart ka payment kyun fail hua"],
+      "expect_final_status": "ready_or_clarify",
+      "expect_selected_merchant_contains": "flipkart",
+      "quick": true,
+      "note": "hinglish single-turn merchant-prefiltered open"
+    },
+    {
+      "id": "decl-prefilt-005",
+      "scenario_type": "cold_start_prefiltered",
+      "turns": ["why did my myntra order not go through", "the 1200 rupee one"],
+      "expect_final_status": "ready_or_clarify",
+      "quick": false,
+      "note": "merchant-prefiltered open (indirect 'not go through' phrasing) + amount narrow"
+    },
+    {
+      "id": "decl-prefilt-006",
+      "scenario_type": "cold_start_prefiltered",
+      "turns": ["all my ola declines"],
+      "expect_final_status": "ready_or_clarify",
+      "expect_selected_merchant_contains": "ola",
+      "quick": false,
+      "note": "bare merchant+decline noun phrase, no verb -- single turn prefiltered"
+    },
+    {
+      "id": "decl-prefilt-007",
+      "scenario_type": "cold_start_prefiltered",
+      "turns": ["uber payment declined why", "3rd one"],
+      "expect_final_status": "ready_or_clarify",
+      "quick": false,
+      "note": "merchant-prefiltered open + ordinal narrow"
+    },
+    {
+      "id": "decl-prefilt-008",
+      "scenario_type": "cold_start_prefiltered",
+      "turns": ["bigbasket ka order fail ho gaya, kyun"],
+      "expect_final_status": "ready_or_clarify",
+      "expect_selected_merchant_contains": "bigbasket",
+      "quick": true,
+      "note": "hinglish single-turn merchant-prefiltered open"
+    },
+    {
+      "id": "decl-prefilt-009",
+      "scenario_type": "cold_start_prefiltered",
+      "turns": ["why did my starbucks card payment get declined at checkout"],
+      "expect_final_status": "ready_or_clarify",
+      "expect_selected_merchant_contains": "starbucks",
+      "quick": false,
+      "note": "full-sentence merchant-prefiltered open, detailed checkout framing"
+    },
+    {
+      "id": "decl-prefilt-010",
+      "scenario_type": "cold_start_prefiltered",
+      "turns": ["dominos payment kyun decline hua", "kal wala"],
+      "expect_final_status": "ready_or_clarify",
+      "quick": false,
+      "note": "hinglish merchant-prefiltered open + hinglish relative-date narrow ('yesterday's one')"
+    },
+    {
+      "id": "decl-prefilt-011",
+      "scenario_type": "cold_start_prefiltered",
+      "turns": ["why did my netflix subscription payment fail"],
+      "expect_final_status": "ready_or_clarify",
+      "expect_selected_merchant_contains": "netflix",
+      "quick": false,
+      "note": "single-turn subscription-merchant prefiltered open, likely resolves to a single record without further narrowing"
+    },
+    {
+      "id": "decl-prefilt-012",
+      "scenario_type": "cold_start_prefiltered",
+      "turns": ["why is my zepto order showing as declined", "the one from this week"],
+      "expect_final_status": "ready_or_clarify",
+      "quick": false,
+      "note": "merchant-prefiltered open + relative-date follow-up narrow"
+    },
+    {
+      "id": "decl-prefilt-013",
+      "scenario_type": "cold_start_prefiltered",
+      "turns": ["why did my apollo pharmacy transaction not process"],
+      "expect_final_status": "ready_or_clarify",
+      "expect_selected_merchant_contains": "apollo pharmacy",
+      "quick": false,
+      "note": "qualified merchant avoids ambiguous bare 'apollo'; indirect 'not process' phrasing"
+    },
+    {
+      "id": "decl-prefilt-014",
+      "scenario_type": "cold_start_prefiltered",
+      "turns": ["why did my authentication declines happen on amazon specifically", "the first one"],
+      "expect_final_status": "ready_or_clarify",
+      "expect_final_type_lock": "authentication",
+      "quick": false,
+      "note": "merchant + decline_type prefiltered open, then ordinal narrow within that filtered set"
+    },
+    {
+      "id": "decl-prefilt-015",
+      "scenario_type": "cold_start_prefiltered",
+      "turns": ["insufficient balance declines on my swiggy instamart orders"],
+      "expect_final_status": "ready_or_clarify",
+      "expect_selected_merchant_contains": "swiggy",
+      "expect_final_type_lock": "authorization",
+      "quick": false,
+      "note": "merchant + semantic decline-type phrase ('insufficient balance' -> authorization) prefiltered open"
+    }
+  ]
+}

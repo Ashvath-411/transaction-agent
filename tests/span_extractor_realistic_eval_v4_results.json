@@ -1,0 +1,1896 @@
+{
+  "model": "C:\\Users\\ashva\\Documents\\HDFC_SLM_agent\\data\\span_extractor_model",
+  "dataset": "tests\\span_extractor_realistic_eval_v4.jsonl",
+  "max_length": 64,
+  "eval_examples": 230,
+  "gold_spans": 370,
+  "predicted_spans": 407,
+  "correct_spans": 313,
+  "precision": 0.769041769041769,
+  "recall": 0.845945945945946,
+  "f1": 0.8056628056628057,
+  "exact_query_match": 0.7086956521739131,
+  "per_label": {
+    "DECLINE_TYPE": {
+      "gold": 12,
+      "predicted": 1,
+      "correct": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "MERCHANT": {
+      "gold": 115,
+      "predicted": 127,
+      "correct": 98,
+      "precision": 0.7716535433070866,
+      "recall": 0.8521739130434782,
+      "f1": 0.8099173553719009
+    },
+    "AMOUNT": {
+      "gold": 68,
+      "predicted": 76,
+      "correct": 60,
+      "precision": 0.7894736842105263,
+      "recall": 0.8823529411764706,
+      "f1": 0.8333333333333333
+    },
+    "DATE": {
+      "gold": 84,
+      "predicted": 100,
+      "correct": 81,
+      "precision": 0.81,
+      "recall": 0.9642857142857143,
+      "f1": 0.8804347826086957
+    },
+    "EXCLUDE_MERCHANT": {
+      "gold": 35,
+      "predicted": 51,
+      "correct": 35,
+      "precision": 0.6862745098039216,
+      "recall": 1.0,
+      "f1": 0.813953488372093
+    },
+    "CATEGORY": {
+      "gold": 40,
+      "predicted": 34,
+      "correct": 25,
+      "precision": 0.7352941176470589,
+      "recall": 0.625,
+      "f1": 0.6756756756756757
+    },
+    "EXCLUDE_CATEGORY": {
+      "gold": 16,
+      "predicted": 18,
+      "correct": 14,
+      "precision": 0.7777777777777778,
+      "recall": 0.875,
+      "f1": 0.823529411764706
+    }
+  },
+  "failures": [
+    {
+      "text": "authentication transaction failures",
+      "gold": [
+        [
+          "DECLINE_TYPE",
+          0,
+          14
+        ]
+      ],
+      "predicted": [
+        [
+          "MERCHANT",
+          0,
+          14
+        ]
+      ]
+    },
+    {
+      "text": "what did I spend at Airtel yesterday",
+      "gold": [
+        [
+          "DATE",
+          27,
+          36
+        ],
+        [
+          "MERCHANT",
+          20,
+          26
+        ]
+      ],
+      "predicted": [
+        [
+          "DATE",
+          27,
+          36
+        ],
+        [
+          "EXCLUDE_MERCHANT",
+          20,
+          26
+        ]
+      ]
+    },
+    {
+      "text": "Zomato transactions at least 1500",
+      "gold": [
+        [
+          "AMOUNT",
+          20,
+          33
+        ],
+        [
+          "MERCHANT",
+          0,
+          6
+        ]
+      ],
+      "predicted": [
+        [
+          "AMOUNT",
+          20,
+          22
+        ],
+        [
+          "AMOUNT",
+          23,
+          33
+        ],
+        [
+          "MERCHANT",
+          0,
+          6
+        ]
+      ]
+    },
+    {
+      "text": "what did I spend at Starbucks lately",
+      "gold": [
+        [
+          "MERCHANT",
+          20,
+          29
+        ]
+      ],
+      "predicted": [
+        [
+          "DATE",
+          30,
+          36
+        ],
+        [
+          "MERCHANT",
+          20,
+          29
+        ]
+      ]
+    },
+    {
+      "text": "show me CRED spends for last year",
+      "gold": [
+        [
+          "DATE",
+          24,
+          33
+        ],
+        [
+          "MERCHANT",
+          8,
+          12
+        ]
+      ],
+      "predicted": [
+        [
+          "DATE",
+          20,
+          23
+        ],
+        [
+          "DATE",
+          24,
+          33
+        ],
+        [
+          "MERCHANT",
+          8,
+          12
+        ]
+      ]
+    },
+    {
+      "text": "otp failed declines this week",
+      "gold": [
+        [
+          "DATE",
+          20,
+          29
+        ],
+        [
+          "DECLINE_TYPE",
+          0,
+          10
+        ]
+      ],
+      "predicted": [
+        [
+          "DATE",
+          20,
+          29
+        ],
+        [
+          "MERCHANT",
+          0,
+          3
+        ]
+      ]
+    },
+    {
+      "text": "what did I spend at BigBasket lately",
+      "gold": [
+        [
+          "MERCHANT",
+          20,
+          29
+        ]
+      ],
+      "predicted": [
+        [
+          "DATE",
+          30,
+          36
+        ],
+        [
+          "EXCLUDE_MERCHANT",
+          20,
+          29
+        ]
+      ]
+    },
+    {
+      "text": "what did I spend at Nykaa lately",
+      "gold": [
+        [
+          "MERCHANT",
+          20,
+          25
+        ]
+      ],
+      "predicted": [
+        [
+          "DATE",
+          26,
+          32
+        ],
+        [
+          "MERCHANT",
+          20,
+          25
+        ]
+      ]
+    },
+    {
+      "text": "otp failed declines",
+      "gold": [
+        [
+          "DECLINE_TYPE",
+          0,
+          10
+        ]
+      ],
+      "predicted": [
+        [
+          "MERCHANT",
+          0,
+          3
+        ]
+      ]
+    },
+    {
+      "text": "entertainment spends at most 1500",
+      "gold": [
+        [
+          "AMOUNT",
+          21,
+          33
+        ],
+        [
+          "CATEGORY",
+          0,
+          13
+        ]
+      ],
+      "predicted": [
+        [
+          "AMOUNT",
+          21,
+          23
+        ],
+        [
+          "AMOUNT",
+          24,
+          33
+        ],
+        [
+          "CATEGORY",
+          0,
+          13
+        ]
+      ]
+    },
+    {
+      "text": "what did I spend at Netflix last week",
+      "gold": [
+        [
+          "DATE",
+          28,
+          37
+        ],
+        [
+          "MERCHANT",
+          20,
+          27
+        ]
+      ],
+      "predicted": [
+        [
+          "DATE",
+          17,
+          19
+        ],
+        [
+          "DATE",
+          28,
+          37
+        ],
+        [
+          "MERCHANT",
+          20,
+          27
+        ]
+      ]
+    },
+    {
+      "text": "Ola transactions this quarter under 2000",
+      "gold": [
+        [
+          "AMOUNT",
+          30,
+          40
+        ],
+        [
+          "DATE",
+          17,
+          29
+        ],
+        [
+          "MERCHANT",
+          0,
+          3
+        ]
+      ],
+      "predicted": [
+        [
+          "AMOUNT",
+          17,
+          21
+        ],
+        [
+          "AMOUNT",
+          30,
+          40
+        ],
+        [
+          "DATE",
+          22,
+          29
+        ],
+        [
+          "MERCHANT",
+          0,
+          3
+        ]
+      ]
+    },
+    {
+      "text": "transactions excluding food and dining",
+      "gold": [
+        [
+          "EXCLUDE_CATEGORY",
+          23,
+          38
+        ]
+      ],
+      "predicted": [
+        [
+          "EXCLUDE_CATEGORY",
+          23,
+          27
+        ],
+        [
+          "EXCLUDE_CATEGORY",
+          32,
+          38
+        ]
+      ]
+    },
+    {
+      "text": "transportation transactions over 1000",
+      "gold": [
+        [
+          "AMOUNT",
+          28,
+          37
+        ],
+        [
+          "CATEGORY",
+          0,
+          14
+        ]
+      ],
+      "predicted": [
+        [
+          "AMOUNT",
+          28,
+          37
+        ],
+        [
+          "MERCHANT",
+          0,
+          14
+        ]
+      ]
+    },
+    {
+      "text": "food and dining spends except Bookmyshow",
+      "gold": [
+        [
+          "CATEGORY",
+          0,
+          15
+        ],
+        [
+          "EXCLUDE_MERCHANT",
+          30,
+          40
+        ]
+      ],
+      "predicted": [
+        [
+          "CATEGORY",
+          0,
+          4
+        ],
+        [
+          "CATEGORY",
+          9,
+          15
+        ],
+        [
+          "EXCLUDE_MERCHANT",
+          30,
+          40
+        ]
+      ]
+    },
+    {
+      "text": "authentication declines this quarter",
+      "gold": [
+        [
+          "DATE",
+          24,
+          36
+        ],
+        [
+          "DECLINE_TYPE",
+          0,
+          14
+        ]
+      ],
+      "predicted": [
+        [
+          "DATE",
+          24,
+          36
+        ],
+        [
+          "MERCHANT",
+          0,
+          14
+        ]
+      ]
+    },
+    {
+      "text": "what did I spend at PhonePe yesterday",
+      "gold": [
+        [
+          "DATE",
+          28,
+          37
+        ],
+        [
+          "MERCHANT",
+          20,
+          27
+        ]
+      ],
+      "predicted": [
+        [
+          "DATE",
+          28,
+          37
+        ],
+        [
+          "EXCLUDE_MERCHANT",
+          20,
+          27
+        ]
+      ]
+    },
+    {
+      "text": "utilities spends except Ajio",
+      "gold": [
+        [
+          "CATEGORY",
+          0,
+          9
+        ],
+        [
+          "EXCLUDE_MERCHANT",
+          24,
+          28
+        ]
+      ],
+      "predicted": [
+        [
+          "EXCLUDE_MERCHANT",
+          24,
+          28
+        ],
+        [
+          "MERCHANT",
+          0,
+          9
+        ]
+      ]
+    },
+    {
+      "text": "insufficient funds declines this week",
+      "gold": [
+        [
+          "DATE",
+          28,
+          37
+        ],
+        [
+          "DECLINE_TYPE",
+          0,
+          18
+        ]
+      ],
+      "predicted": [
+        [
+          "DATE",
+          28,
+          37
+        ],
+        [
+          "MERCHANT",
+          0,
+          18
+        ]
+      ]
+    },
+    {
+      "text": "what did I spend at BigBasket yesterday",
+      "gold": [
+        [
+          "DATE",
+          30,
+          39
+        ],
+        [
+          "MERCHANT",
+          20,
+          29
+        ]
+      ],
+      "predicted": [
+        [
+          "DATE",
+          30,
+          39
+        ],
+        [
+          "EXCLUDE_MERCHANT",
+          20,
+          29
+        ]
+      ]
+    },
+    {
+      "text": "grocery transactions below 5000",
+      "gold": [
+        [
+          "AMOUNT",
+          21,
+          31
+        ],
+        [
+          "CATEGORY",
+          0,
+          7
+        ]
+      ],
+      "predicted": [
+        [
+          "AMOUNT",
+          21,
+          31
+        ],
+        [
+          "MERCHANT",
+          0,
+          7
+        ]
+      ]
+    },
+    {
+      "text": "what did I spend at Dominos last week",
+      "gold": [
+        [
+          "DATE",
+          28,
+          37
+        ],
+        [
+          "MERCHANT",
+          20,
+          27
+        ]
+      ],
+      "predicted": [
+        [
+          "DATE",
+          28,
+          37
+        ],
+        [
+          "EXCLUDE_MERCHANT",
+          20,
+          27
+        ]
+      ]
+    },
+    {
+      "text": "grocery spends this year",
+      "gold": [
+        [
+          "CATEGORY",
+          0,
+          7
+        ],
+        [
+          "DATE",
+          15,
+          24
+        ]
+      ],
+      "predicted": [
+        [
+          "DATE",
+          15,
+          24
+        ],
+        [
+          "MERCHANT",
+          0,
+          7
+        ]
+      ]
+    },
+    {
+      "text": "what did I spend at Zepto yesterday",
+      "gold": [
+        [
+          "DATE",
+          26,
+          35
+        ],
+        [
+          "MERCHANT",
+          20,
+          25
+        ]
+      ],
+      "predicted": [
+        [
+          "DATE",
+          26,
+          35
+        ],
+        [
+          "EXCLUDE_MERCHANT",
+          20,
+          22
+        ],
+        [
+          "MERCHANT",
+          22,
+          25
+        ]
+      ]
+    },
+    {
+      "text": "what did I spend at Uber last week",
+      "gold": [
+        [
+          "DATE",
+          25,
+          34
+        ],
+        [
+          "MERCHANT",
+          20,
+          24
+        ]
+      ],
+      "predicted": [
+        [
+          "DATE",
+          17,
+          19
+        ],
+        [
+          "DATE",
+          25,
+          34
+        ],
+        [
+          "MERCHANT",
+          20,
+          24
+        ]
+      ]
+    },
+    {
+      "text": "fuel spends at least 1500",
+      "gold": [
+        [
+          "AMOUNT",
+          12,
+          25
+        ],
+        [
+          "CATEGORY",
+          0,
+          4
+        ]
+      ],
+      "predicted": [
+        [
+          "AMOUNT",
+          12,
+          25
+        ],
+        [
+          "MERCHANT",
+          0,
+          4
+        ]
+      ]
+    },
+    {
+      "text": "insufficient funds transaction failures",
+      "gold": [
+        [
+          "DECLINE_TYPE",
+          0,
+          18
+        ]
+      ],
+      "predicted": [
+        [
+          "MERCHANT",
+          0,
+          18
+        ]
+      ]
+    },
+    {
+      "text": "purchases at most 1500",
+      "gold": [
+        [
+          "AMOUNT",
+          10,
+          22
+        ]
+      ],
+      "predicted": [
+        [
+          "AMOUNT",
+          10,
+          12
+        ],
+        [
+          "AMOUNT",
+          13,
+          22
+        ]
+      ]
+    },
+    {
+      "text": "what did I spend at KFC yesterday",
+      "gold": [
+        [
+          "DATE",
+          24,
+          33
+        ],
+        [
+          "MERCHANT",
+          20,
+          23
+        ]
+      ],
+      "predicted": [
+        [
+          "DATE",
+          24,
+          33
+        ],
+        [
+          "EXCLUDE_MERCHANT",
+          20,
+          23
+        ]
+      ]
+    },
+    {
+      "text": "what did I spend at Blinkit yesterday",
+      "gold": [
+        [
+          "DATE",
+          28,
+          37
+        ],
+        [
+          "MERCHANT",
+          20,
+          27
+        ]
+      ],
+      "predicted": [
+        [
+          "DATE",
+          28,
+          37
+        ],
+        [
+          "EXCLUDE_MERCHANT",
+          20,
+          25
+        ],
+        [
+          "MERCHANT",
+          25,
+          27
+        ]
+      ]
+    },
+    {
+      "text": "what did I spend at Zomato lately",
+      "gold": [
+        [
+          "MERCHANT",
+          20,
+          26
+        ]
+      ],
+      "predicted": [
+        [
+          "DATE",
+          27,
+          33
+        ],
+        [
+          "EXCLUDE_MERCHANT",
+          20,
+          21
+        ],
+        [
+          "MERCHANT",
+          21,
+          26
+        ]
+      ]
+    },
+    {
+      "text": "food and dining expenses last quarter",
+      "gold": [
+        [
+          "CATEGORY",
+          0,
+          15
+        ],
+        [
+          "DATE",
+          25,
+          37
+        ]
+      ],
+      "predicted": [
+        [
+          "CATEGORY",
+          0,
+          4
+        ],
+        [
+          "CATEGORY",
+          9,
+          15
+        ],
+        [
+          "DATE",
+          25,
+          37
+        ]
+      ]
+    },
+    {
+      "text": "show my verification failed declines",
+      "gold": [
+        [
+          "DECLINE_TYPE",
+          8,
+          27
+        ]
+      ],
+      "predicted": [
+        [
+          "DECLINE_TYPE",
+          21,
+          27
+        ]
+      ]
+    },
+    {
+      "text": "what did I spend at Ola lately",
+      "gold": [
+        [
+          "MERCHANT",
+          20,
+          23
+        ]
+      ],
+      "predicted": [
+        [
+          "DATE",
+          24,
+          30
+        ],
+        [
+          "EXCLUDE_MERCHANT",
+          20,
+          22
+        ],
+        [
+          "MERCHANT",
+          22,
+          23
+        ]
+      ]
+    },
+    {
+      "text": "show me Blinkit spends for last year",
+      "gold": [
+        [
+          "DATE",
+          27,
+          36
+        ],
+        [
+          "MERCHANT",
+          8,
+          15
+        ]
+      ],
+      "predicted": [
+        [
+          "DATE",
+          23,
+          26
+        ],
+        [
+          "DATE",
+          27,
+          36
+        ],
+        [
+          "MERCHANT",
+          8,
+          15
+        ]
+      ]
+    },
+    {
+      "text": "what did I spend at MakeMyTrip this month",
+      "gold": [
+        [
+          "DATE",
+          31,
+          41
+        ],
+        [
+          "MERCHANT",
+          20,
+          30
+        ]
+      ],
+      "predicted": [
+        [
+          "DATE",
+          31,
+          41
+        ],
+        [
+          "EXCLUDE_MERCHANT",
+          20,
+          26
+        ],
+        [
+          "MERCHANT",
+          26,
+          30
+        ]
+      ]
+    },
+    {
+      "text": "what did I spend at BYJUS lately",
+      "gold": [
+        [
+          "MERCHANT",
+          20,
+          25
+        ]
+      ],
+      "predicted": [
+        [
+          "DATE",
+          26,
+          32
+        ],
+        [
+          "EXCLUDE_MERCHANT",
+          20,
+          22
+        ],
+        [
+          "MERCHANT",
+          22,
+          25
+        ]
+      ]
+    },
+    {
+      "text": "what did I spend at CRED lately",
+      "gold": [
+        [
+          "MERCHANT",
+          20,
+          24
+        ]
+      ],
+      "predicted": [
+        [
+          "DATE",
+          25,
+          31
+        ],
+        [
+          "MERCHANT",
+          20,
+          24
+        ]
+      ]
+    },
+    {
+      "text": "Zepto purchases this quarter",
+      "gold": [
+        [
+          "DATE",
+          16,
+          28
+        ],
+        [
+          "MERCHANT",
+          0,
+          5
+        ]
+      ],
+      "predicted": [
+        [
+          "DATE",
+          16,
+          20
+        ],
+        [
+          "MERCHANT",
+          0,
+          5
+        ]
+      ]
+    },
+    {
+      "text": "show me MakeMyTrip spends for 22 june",
+      "gold": [
+        [
+          "DATE",
+          30,
+          37
+        ],
+        [
+          "MERCHANT",
+          8,
+          18
+        ]
+      ],
+      "predicted": [
+        [
+          "DATE",
+          26,
+          37
+        ],
+        [
+          "MERCHANT",
+          8,
+          18
+        ]
+      ]
+    },
+    {
+      "text": "what did I spend at Flipkart lately",
+      "gold": [
+        [
+          "MERCHANT",
+          20,
+          28
+        ]
+      ],
+      "predicted": [
+        [
+          "EXCLUDE_MERCHANT",
+          20,
+          24
+        ],
+        [
+          "MERCHANT",
+          24,
+          28
+        ]
+      ]
+    },
+    {
+      "text": "show me BYJUS spends at most 1500",
+      "gold": [
+        [
+          "AMOUNT",
+          21,
+          33
+        ],
+        [
+          "MERCHANT",
+          8,
+          13
+        ]
+      ],
+      "predicted": [
+        [
+          "AMOUNT",
+          21,
+          23
+        ],
+        [
+          "AMOUNT",
+          24,
+          33
+        ],
+        [
+          "MERCHANT",
+          8,
+          13
+        ]
+      ]
+    },
+    {
+      "text": "Uber transactions this month at most 1500",
+      "gold": [
+        [
+          "AMOUNT",
+          29,
+          41
+        ],
+        [
+          "DATE",
+          18,
+          28
+        ],
+        [
+          "MERCHANT",
+          0,
+          4
+        ]
+      ],
+      "predicted": [
+        [
+          "AMOUNT",
+          29,
+          31
+        ],
+        [
+          "AMOUNT",
+          32,
+          41
+        ],
+        [
+          "DATE",
+          18,
+          28
+        ],
+        [
+          "MERCHANT",
+          0,
+          4
+        ]
+      ]
+    },
+    {
+      "text": "grocery transactions",
+      "gold": [
+        [
+          "CATEGORY",
+          0,
+          7
+        ]
+      ],
+      "predicted": [
+        [
+          "MERCHANT",
+          0,
+          7
+        ]
+      ]
+    },
+    {
+      "text": "travel transactions under 500",
+      "gold": [
+        [
+          "AMOUNT",
+          20,
+          29
+        ],
+        [
+          "CATEGORY",
+          0,
+          6
+        ]
+      ],
+      "predicted": [
+        [
+          "AMOUNT",
+          20,
+          29
+        ],
+        [
+          "MERCHANT",
+          0,
+          6
+        ]
+      ]
+    },
+    {
+      "text": "show my authorization declines",
+      "gold": [
+        [
+          "DECLINE_TYPE",
+          8,
+          21
+        ]
+      ],
+      "predicted": [
+        [
+          "MERCHANT",
+          8,
+          21
+        ]
+      ]
+    },
+    {
+      "text": "show me Swiggy spends for last year",
+      "gold": [
+        [
+          "DATE",
+          26,
+          35
+        ],
+        [
+          "MERCHANT",
+          8,
+          14
+        ]
+      ],
+      "predicted": [
+        [
+          "DATE",
+          22,
+          25
+        ],
+        [
+          "DATE",
+          26,
+          35
+        ],
+        [
+          "MERCHANT",
+          8,
+          14
+        ]
+      ]
+    },
+    {
+      "text": "Flipkart transactions last week at most 1500",
+      "gold": [
+        [
+          "AMOUNT",
+          32,
+          44
+        ],
+        [
+          "DATE",
+          22,
+          31
+        ],
+        [
+          "MERCHANT",
+          0,
+          8
+        ]
+      ],
+      "predicted": [
+        [
+          "AMOUNT",
+          32,
+          34
+        ],
+        [
+          "AMOUNT",
+          35,
+          44
+        ],
+        [
+          "DATE",
+          22,
+          31
+        ],
+        [
+          "MERCHANT",
+          0,
+          8
+        ]
+      ]
+    },
+    {
+      "text": "what did I spend at Bookmyshow yesterday",
+      "gold": [
+        [
+          "DATE",
+          31,
+          40
+        ],
+        [
+          "MERCHANT",
+          20,
+          30
+        ]
+      ],
+      "predicted": [
+        [
+          "DATE",
+          31,
+          40
+        ],
+        [
+          "EXCLUDE_MERCHANT",
+          20,
+          30
+        ]
+      ]
+    },
+    {
+      "text": "what did I spend at Ajio lately",
+      "gold": [
+        [
+          "MERCHANT",
+          20,
+          24
+        ]
+      ],
+      "predicted": [
+        [
+          "DATE",
+          25,
+          31
+        ],
+        [
+          "EXCLUDE_MERCHANT",
+          20,
+          22
+        ],
+        [
+          "MERCHANT",
+          22,
+          24
+        ]
+      ]
+    },
+    {
+      "text": "what did I spend at Ola yesterday",
+      "gold": [
+        [
+          "DATE",
+          24,
+          33
+        ],
+        [
+          "MERCHANT",
+          20,
+          23
+        ]
+      ],
+      "predicted": [
+        [
+          "DATE",
+          24,
+          33
+        ],
+        [
+          "EXCLUDE_MERCHANT",
+          20,
+          22
+        ],
+        [
+          "MERCHANT",
+          22,
+          23
+        ]
+      ]
+    },
+    {
+      "text": "show my limit exceeded declines",
+      "gold": [
+        [
+          "DECLINE_TYPE",
+          8,
+          22
+        ]
+      ],
+      "predicted": []
+    },
+    {
+      "text": "what did I spend at Coursera 22 june",
+      "gold": [
+        [
+          "DATE",
+          29,
+          36
+        ],
+        [
+          "MERCHANT",
+          20,
+          28
+        ]
+      ],
+      "predicted": [
+        [
+          "DATE",
+          17,
+          19
+        ],
+        [
+          "DATE",
+          29,
+          36
+        ],
+        [
+          "MERCHANT",
+          20,
+          28
+        ]
+      ]
+    },
+    {
+      "text": "verification failed declines yesterday",
+      "gold": [
+        [
+          "DATE",
+          29,
+          38
+        ],
+        [
+          "DECLINE_TYPE",
+          0,
+          19
+        ]
+      ],
+      "predicted": [
+        [
+          "DATE",
+          29,
+          38
+        ]
+      ]
+    },
+    {
+      "text": "healthcare spends over 5000",
+      "gold": [
+        [
+          "AMOUNT",
+          18,
+          27
+        ],
+        [
+          "CATEGORY",
+          0,
+          10
+        ]
+      ],
+      "predicted": [
+        [
+          "AMOUNT",
+          18,
+          27
+        ],
+        [
+          "MERCHANT",
+          0,
+          10
+        ]
+      ]
+    },
+    {
+      "text": "grocery spends except Hotstar",
+      "gold": [
+        [
+          "CATEGORY",
+          0,
+          7
+        ],
+        [
+          "EXCLUDE_MERCHANT",
+          22,
+          29
+        ]
+      ],
+      "predicted": [
+        [
+          "EXCLUDE_MERCHANT",
+          22,
+          29
+        ],
+        [
+          "MERCHANT",
+          0,
+          7
+        ]
+      ]
+    },
+    {
+      "text": "limit exceeded declines this week",
+      "gold": [
+        [
+          "DATE",
+          24,
+          33
+        ],
+        [
+          "DECLINE_TYPE",
+          0,
+          14
+        ]
+      ],
+      "predicted": [
+        [
+          "DATE",
+          24,
+          33
+        ]
+      ]
+    },
+    {
+      "text": "transactions at most 1500 excluding food and dining",
+      "gold": [
+        [
+          "AMOUNT",
+          13,
+          25
+        ],
+        [
+          "EXCLUDE_CATEGORY",
+          36,
+          51
+        ]
+      ],
+      "predicted": [
+        [
+          "AMOUNT",
+          16,
+          25
+        ],
+        [
+          "EXCLUDE_CATEGORY",
+          36,
+          40
+        ],
+        [
+          "EXCLUDE_CATEGORY",
+          45,
+          51
+        ]
+      ]
+    },
+    {
+      "text": "Netflix transactions 22 june at most 1500",
+      "gold": [
+        [
+          "AMOUNT",
+          29,
+          41
+        ],
+        [
+          "DATE",
+          21,
+          28
+        ],
+        [
+          "MERCHANT",
+          0,
+          7
+        ]
+      ],
+      "predicted": [
+        [
+          "AMOUNT",
+          29,
+          31
+        ],
+        [
+          "AMOUNT",
+          32,
+          41
+        ],
+        [
+          "DATE",
+          21,
+          28
+        ],
+        [
+          "MERCHANT",
+          0,
+          7
+        ]
+      ]
+    },
+    {
+      "text": "show my food and dining spends",
+      "gold": [
+        [
+          "CATEGORY",
+          8,
+          23
+        ]
+      ],
+      "predicted": [
+        [
+          "CATEGORY",
+          8,
+          12
+        ],
+        [
+          "CATEGORY",
+          17,
+          23
+        ]
+      ]
+    },
+    {
+      "text": "show me Netflix spends for last week",
+      "gold": [
+        [
+          "DATE",
+          27,
+          36
+        ],
+        [
+          "MERCHANT",
+          8,
+          15
+        ]
+      ],
+      "predicted": [
+        [
+          "DATE",
+          23,
+          26
+        ],
+        [
+          "DATE",
+          27,
+          36
+        ],
+        [
+          "MERCHANT",
+          8,
+          15
+        ]
+      ]
+    },
+    {
+      "text": "pull up my Hotstar spends",
+      "gold": [
+        [
+          "MERCHANT",
+          11,
+          18
+        ]
+      ],
+      "predicted": [
+        [
+          "CATEGORY",
+          11,
+          14
+        ],
+        [
+          "MERCHANT",
+          14,
+          18
+        ]
+      ]
+    },
+    {
+      "text": "education transactions below 5000",
+      "gold": [
+        [
+          "AMOUNT",
+          23,
+          33
+        ],
+        [
+          "CATEGORY",
+          0,
+          9
+        ]
+      ],
+      "predicted": [
+        [
+          "AMOUNT",
+          23,
+          33
+        ],
+        [
+          "MERCHANT",
+          0,
+          9
+        ]
+      ]
+    },
+    {
+      "text": "what did I spend at Amazon lately",
+      "gold": [
+        [
+          "MERCHANT",
+          20,
+          26
+        ]
+      ],
+      "predicted": [
+        [
+          "DATE",
+          27,
+          33
+        ],
+        [
+          "MERCHANT",
+          20,
+          26
+        ]
+      ]
+    },
+    {
+      "text": "utilities transactions over 1000",
+      "gold": [
+        [
+          "AMOUNT",
+          23,
+          32
+        ],
+        [
+          "CATEGORY",
+          0,
+          9
+        ]
+      ],
+      "predicted": [
+        [
+          "AMOUNT",
+          23,
+          32
+        ],
+        [
+          "MERCHANT",
+          0,
+          9
+        ]
+      ]
+    },
+    {
+      "text": "food and dining spends above 10000",
+      "gold": [
+        [
+          "AMOUNT",
+          23,
+          34
+        ],
+        [
+          "CATEGORY",
+          0,
+          15
+        ]
+      ],
+      "predicted": [
+        [
+          "AMOUNT",
+          23,
+          34
+        ],
+        [
+          "CATEGORY",
+          0,
+          4
+        ],
+        [
+          "CATEGORY",
+          9,
+          15
+        ]
+      ]
+    },
+    {
+      "text": "authorization declines last week",
+      "gold": [
+        [
+          "DATE",
+          23,
+          32
+        ],
+        [
+          "DECLINE_TYPE",
+          0,
+          13
+        ]
+      ],
+      "predicted": [
+        [
+          "DATE",
+          23,
+          32
+        ],
+        [
+          "MERCHANT",
+          0,
+          13
+        ]
+      ]
+    }
+  ]
+}

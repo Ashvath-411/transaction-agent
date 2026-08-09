@@ -1,0 +1,277 @@
+Date,Amount,Merchant,Decline Reason,ACS,Decline Code,Category,Recommendation
+2025-11-13,4234.69,Blinkit,OTP Failure,N,R1,OTP Failure,Retry transaction with correct OTP.
+2025-08-17,20345.84,HDFC ERGO,Authentication Abandoned,A,R4,Authentication Abandoned,Complete authentication and retry.
+2025-10-12,1340.42,IndianOil,OTP Failure,N,R1,OTP Failure,Retry transaction with correct OTP.
+2025-11-11,1331.66,Zomato,ACS Timeout,U,R2,ACS Timeout,Retry after some time.
+2025-11-11,15619.3,Amazon India,3DS Rejected,R,R5,3DS Rejected,Contact issuer.
+2025-11-25,26477.11,Amazon India,ACS Unavailable,U,R3,ACS Unavailable,Retry later.
+2025-11-14,38363.59,Ajio,ACS Timeout,U,R2,ACS Timeout,Retry after some time.
+2025-07-11,250.0,BookMyShow,ACS Timeout,U,R2,ACS Timeout,Retry after some time.
+2025-10-04,410.88,Starbucks,ACS Unavailable,U,R3,ACS Unavailable,Retry later.
+2026-05-25,305.64,Barbeque Nation,OTP Failure,N,R1,OTP Failure,Retry transaction with correct OTP.
+2025-08-06,38452.44,MakeMyTrip,ACS Timeout,U,R2,ACS Timeout,Retry after some time.
+2025-07-12,600.0,BookMyShow,ACS Timeout,U,R2,ACS Timeout,Retry after some time.
+2026-02-02,12335.48,Paytm,ACS Timeout,U,R2,ACS Timeout,Retry after some time.
+2025-09-20,24887.48,Flipkart,ACS Unavailable,U,R3,ACS Unavailable,Retry later.
+2025-07-28,574.25,Swiggy,Authentication Abandoned,A,R4,Authentication Abandoned,Complete authentication and retry.
+2026-04-22,934.99,Swiggy,ACS Timeout,U,R2,ACS Timeout,Retry after some time.
+2026-01-02,11744.01,Flipkart,ACS Timeout,U,R2,ACS Timeout,Retry after some time.
+2026-02-22,16071.63,Nykaa,ACS Timeout,U,R2,ACS Timeout,Retry after some time.
+2025-12-17,897.06,Zomato,ACS Unavailable,U,R3,ACS Unavailable,Retry later.
+2025-11-08,29152.23,Ajio,Authentication Abandoned,A,R4,Authentication Abandoned,Complete authentication and retry.
+2025-09-01,1489.14,Barbeque Nation,Authentication Abandoned,A,R4,Authentication Abandoned,Complete authentication and retry.
+2025-12-28,1075.24,Ola,ACS Timeout,U,R2,ACS Timeout,Retry after some time.
+2025-12-14,1606.53,HPCL,OTP Failure,N,R1,OTP Failure,Retry transaction with correct OTP.
+2025-12-23,508.74,Zomato,Authentication Abandoned,A,R4,Authentication Abandoned,Complete authentication and retry.
+2025-11-20,862.61,Zomato,OTP Failure,N,R1,OTP Failure,Retry transaction with correct OTP.
+2025-08-28,1260.88,Swiggy,ACS Timeout,U,R2,ACS Timeout,Retry after some time.
+2025-11-12,1499.0,Disney+ Hotstar,ACS Unavailable,U,R3,ACS Unavailable,Retry later.
+2025-12-15,5329.5,Paytm,OTP Failure,N,R1,OTP Failure,Retry transaction with correct OTP.
+2026-03-09,250.67,Rapido,OTP Failure,N,R1,OTP Failure,Retry transaction with correct OTP.
+2026-04-26,18746.51,Flipkart,Authentication Abandoned,A,R4,Authentication Abandoned,Complete authentication and retry.
+2025-11-12,16053.92,Flipkart,OTP Failure,N,R1,OTP Failure,Retry transaction with correct OTP.
+2025-08-28,4004.68,BigBasket,OTP Failure,N,R1,OTP Failure,Retry transaction with correct OTP.
+2025-12-12,377.53,Swiggy,OTP Failure,N,R1,OTP Failure,Retry transaction with correct OTP.
+2025-11-06,30996.2,Flipkart,ACS Timeout,U,R2,ACS Timeout,Retry after some time.
+2026-04-16,2092.68,Swiggy Instamart,ACS Unavailable,U,R3,ACS Unavailable,Retry later.
+2025-12-22,1035.77,Zomato,Authentication Abandoned,A,R4,Authentication Abandoned,Complete authentication and retry.
+2026-06-02,1478.85,Domino's,ACS Timeout,U,R2,ACS Timeout,Retry after some time.
+2025-12-26,399.0,Jio,Authentication Abandoned,A,R4,Authentication Abandoned,Complete authentication and retry.
+2026-03-19,2319.69,Blinkit,ACS Timeout,U,R2,ACS Timeout,Retry after some time.
+2025-10-25,2148.21,HDFC ERGO,ACS Timeout,U,R2,ACS Timeout,Retry after some time.
+2026-02-05,600.39,Ola,3DS Rejected,R,R5,3DS Rejected,Contact issuer.
+2025-09-25,760.69,Rapido,ACS Timeout,U,R2,ACS Timeout,Retry after some time.
+2025-10-28,22075.76,Tata CLiQ,OTP Failure,N,R1,OTP Failure,Retry transaction with correct OTP.
+2025-10-06,639.75,Swiggy,3DS Rejected,R,R5,3DS Rejected,Contact issuer.
+2025-11-06,5015.58,Amazon India,ACS Timeout,U,R2,ACS Timeout,Retry after some time.
+2025-11-26,14829.0,Flipkart,ACS Timeout,U,R2,ACS Timeout,Retry after some time.
+2026-02-23,29071.32,Yatra,OTP Failure,N,R1,OTP Failure,Retry transaction with correct OTP.
+2026-04-28,1730.67,BigBasket,ACS Timeout,U,R2,ACS Timeout,Retry after some time.
+2025-10-09,2355.74,Blinkit,OTP Failure,N,R1,OTP Failure,Retry transaction with correct OTP.
+2025-07-27,1697.31,Blinkit,Authentication Abandoned,A,R4,Authentication Abandoned,Complete authentication and retry.
+2026-03-13,502.86,Swiggy,ACS Unavailable,U,R3,ACS Unavailable,Retry later.
+2025-11-21,2358.94,Blinkit,OTP Failure,N,R1,OTP Failure,Retry transaction with correct OTP.
+2025-08-12,43209.39,Nykaa,3DS Rejected,R,R5,3DS Rejected,Contact issuer.
+2025-08-23,27009.86,Reliance Digital,ACS Timeout,U,R2,ACS Timeout,Retry after some time.
+2025-10-07,6124.73,Unacademy,OTP Failure,N,R1,OTP Failure,Retry transaction with correct OTP.
+2025-10-24,2362.88,Blinkit,OTP Failure,N,R1,OTP Failure,Retry transaction with correct OTP.
+2026-01-14,1632.79,Zomato,ACS Unavailable,U,R3,ACS Unavailable,Retry later.
+2025-11-11,560.02,Namma Yatri,ACS Unavailable,U,R3,ACS Unavailable,Retry later.
+2026-04-18,3008.58,IndiGo,Authentication Abandoned,A,R4,Authentication Abandoned,Complete authentication and retry.
+2025-11-26,2818.48,DMart,ACS Unavailable,U,R3,ACS Unavailable,Retry later.
+2025-07-28,2310.39,Zepto,OTP Failure,N,R1,OTP Failure,Retry transaction with correct OTP.
+2026-04-23,800.0,BookMyShow,ACS Timeout,U,R2,ACS Timeout,Retry after some time.
+2025-07-04,1227.38,IndianOil,OTP Failure,N,R1,OTP Failure,Retry transaction with correct OTP.
+2026-06-15,1111.73,Swiggy,OTP Failure,N,R1,OTP Failure,Retry transaction with correct OTP.
+2025-08-09,1148.81,Uber,Authentication Abandoned,A,R4,Authentication Abandoned,Complete authentication and retry.
+2026-02-02,27890.65,Flipkart,ACS Timeout,U,R2,ACS Timeout,Retry after some time.
+2025-08-03,3571.81,Blinkit,3DS Rejected,R,R5,3DS Rejected,Contact issuer.
+2025-07-23,2732.78,Zepto,ACS Timeout,U,R2,ACS Timeout,Retry after some time.
+2025-12-28,1495.31,Blinkit,ACS Timeout,U,R2,ACS Timeout,Retry after some time.
+2025-12-22,2293.81,BigBasket,OTP Failure,N,R1,OTP Failure,Retry transaction with correct OTP.
+2025-11-19,1625.02,Zomato,ACS Timeout,U,R2,ACS Timeout,Retry after some time.
+2025-11-29,27016.17,Reliance Digital,ACS Timeout,U,R2,ACS Timeout,Retry after some time.
+2025-11-18,833.25,Swiggy,Authentication Abandoned,A,R4,Authentication Abandoned,Complete authentication and retry.
+2025-09-06,45990.03,Amazon India,OTP Failure,N,R1,OTP Failure,Retry transaction with correct OTP.
+2025-11-10,7471.56,Myntra,3DS Rejected,R,R5,3DS Rejected,Contact issuer.
+2026-06-13,1020.47,Uber,ACS Timeout,U,R2,ACS Timeout,Retry after some time.
+2026-02-23,1356.82,Swiggy,OTP Failure,N,R1,OTP Failure,Retry transaction with correct OTP.
+2026-05-19,2595.56,HPCL,OTP Failure,N,R1,OTP Failure,Retry transaction with correct OTP.
+2026-05-13,199.0,Jio,ACS Timeout,U,R2,ACS Timeout,Retry after some time.
+2025-11-02,686.24,Domino's,ACS Unavailable,U,R3,ACS Unavailable,Retry later.
+2025-11-13,394.02,Uber,ACS Unavailable,U,R3,ACS Unavailable,Retry later.
+2025-07-23,9999.34,Amazon Pay,ACS Timeout,U,R2,ACS Timeout,Retry after some time.
+2026-05-05,1607.36,Zomato,ACS Unavailable,U,R3,ACS Unavailable,Retry later.
+2025-10-20,14135.89,Paytm,ACS Timeout,U,R2,ACS Timeout,Retry after some time.
+2026-04-22,1573.41,BigBasket,Authentication Abandoned,A,R4,Authentication Abandoned,Complete authentication and retry.
+2025-10-02,481.52,Starbucks,ACS Timeout,U,R2,ACS Timeout,Retry after some time.
+2025-12-24,3658.46,Zepto,ACS Unavailable,U,R3,ACS Unavailable,Retry later.
+2026-01-01,21501.6,Amazon Pay,ACS Timeout,U,R2,ACS Timeout,Retry after some time.
+2026-02-24,3392.38,Swiggy Instamart,OTP Failure,N,R1,OTP Failure,Retry transaction with correct OTP.
+2026-03-15,1477.86,HPCL,OTP Failure,N,R1,OTP Failure,Retry transaction with correct OTP.
+2025-07-06,24288.69,Amazon India,ACS Timeout,U,R2,ACS Timeout,Retry after some time.
+2025-08-14,712.25,Zomato,3DS Rejected,R,R5,3DS Rejected,Contact issuer.
+2025-10-21,13810.08,Tata CLiQ,Authentication Abandoned,A,R4,Authentication Abandoned,Complete authentication and retry.
+2026-01-07,17893.86,Myntra,OTP Failure,N,R1,OTP Failure,Retry transaction with correct OTP.
+2025-10-18,462.38,McDonald's,OTP Failure,N,R1,OTP Failure,Retry transaction with correct OTP.
+2025-10-07,574.89,Swiggy,ACS Timeout,U,R2,ACS Timeout,Retry after some time.
+2026-01-03,14487.86,Croma,ACS Unavailable,U,R3,ACS Unavailable,Retry later.
+2025-12-05,17971.4,Amazon India,OTP Failure,N,R1,OTP Failure,Retry transaction with correct OTP.
+2026-01-20,8890.8,Amazon Pay,Authentication Abandoned,A,R4,Authentication Abandoned,Complete authentication and retry.
+2025-08-10,1451.93,Swiggy,ACS Timeout,U,R2,ACS Timeout,Retry after some time.
+2025-11-23,17851.28,Amazon India,Authentication Abandoned,A,R4,Authentication Abandoned,Complete authentication and retry.
+2026-06-02,2456.24,Reliance Smart,OTP Failure,N,R1,OTP Failure,Retry transaction with correct OTP.
+2025-11-28,1233.66,IndianOil,OTP Failure,N,R1,OTP Failure,Retry transaction with correct OTP.
+2026-05-15,3189.71,Swiggy Instamart,ACS Timeout,U,R2,ACS Timeout,Retry after some time.
+2025-07-30,1867.67,Blinkit,ACS Timeout,U,R2,ACS Timeout,Retry after some time.
+2025-09-29,2888.46,Blinkit,ACS Unavailable,U,R3,ACS Unavailable,Retry later.
+2025-08-31,1434.9,Blinkit,ACS Timeout,U,R2,ACS Timeout,Retry after some time.
+2026-03-06,1499.0,Disney+ Hotstar,OTP Failure,N,R1,OTP Failure,Retry transaction with correct OTP.
+2025-10-10,2048.7,DMart,ACS Timeout,U,R2,ACS Timeout,Retry after some time.
+2025-08-11,835.67,Zomato,ACS Timeout,U,R2,ACS Timeout,Retry after some time.
+2026-02-06,552.44,Swiggy,ACS Timeout,U,R2,ACS Timeout,Retry after some time.
+2026-05-14,21313.19,Myntra,ACS Timeout,U,R2,ACS Timeout,Retry after some time.
+2025-10-12,730.8,Blinkit,OTP Failure,N,R1,OTP Failure,Retry transaction with correct OTP.
+2026-01-22,30445.05,Amazon India,ACS Timeout,U,R2,ACS Timeout,Retry after some time.
+2026-04-16,3060.17,IndianOil,ACS Unavailable,U,R3,ACS Unavailable,Retry later.
+2026-01-23,8599.44,HDFC ERGO,OTP Failure,N,R1,OTP Failure,Retry transaction with correct OTP.
+2025-12-17,22917.76,BYJU'S,Authentication Abandoned,A,R4,Authentication Abandoned,Complete authentication and retry.
+2026-03-10,26551.43,Yatra,OTP Failure,N,R1,OTP Failure,Retry transaction with correct OTP.
+2025-11-01,199.0,Airtel,ACS Unavailable,U,R3,ACS Unavailable,Retry later.
+2025-07-03,822.52,Swiggy,Authentication Abandoned,A,R4,Authentication Abandoned,Complete authentication and retry.
+2026-04-21,3003.88,IndianOil,OTP Failure,N,R1,OTP Failure,Retry transaction with correct OTP.
+2026-03-02,2780.26,Swiggy Instamart,ACS Timeout,U,R2,ACS Timeout,Retry after some time.
+2026-01-10,966.52,Starbucks,ACS Timeout,U,R2,ACS Timeout,Retry after some time.
+2026-01-07,31785.99,Amazon India,3DS Rejected,R,R5,3DS Rejected,Contact issuer.
+2025-11-03,1499.0,Disney+ Hotstar,ACS Timeout,U,R2,ACS Timeout,Retry after some time.
+2025-11-06,16089.86,Amazon India,ACS Timeout,U,R2,ACS Timeout,Retry after some time.
+2025-07-08,4986.62,Myntra,OTP Failure,N,R1,OTP Failure,Retry transaction with correct OTP.
+2025-12-17,7867.74,Croma,ACS Timeout,U,R2,ACS Timeout,Retry after some time.
+2025-11-27,45854.44,Flipkart,OTP Failure,N,R1,OTP Failure,Retry transaction with correct OTP.
+2025-12-08,35106.25,Flipkart,ACS Unavailable,U,R3,ACS Unavailable,Retry later.
+2025-06-27,11699.36,Amazon India,ACS Timeout,U,R2,ACS Timeout,Retry after some time.
+2025-07-10,1418.41,Zepto,OTP Failure,N,R1,OTP Failure,Retry transaction with correct OTP.
+2025-08-20,6999.0,Coursera,Authentication Abandoned,A,R4,Authentication Abandoned,Complete authentication and retry.
+2025-11-01,1194.46,Zomato,ACS Timeout,U,R2,ACS Timeout,Retry after some time.
+2025-07-02,1283.83,Domino's,ACS Timeout,U,R2,ACS Timeout,Retry after some time.
+2025-12-24,815.61,McDonald's,Authentication Abandoned,A,R4,Authentication Abandoned,Complete authentication and retry.
+2026-05-08,1633.73,Zomato,ACS Unavailable,U,R3,ACS Unavailable,Retry later.
+2025-08-08,26535.52,Tata CLiQ,OTP Failure,N,R1,OTP Failure,Retry transaction with correct OTP.
+2025-10-16,30167.36,Ajio,Authentication Abandoned,A,R4,Authentication Abandoned,Complete authentication and retry.
+2025-10-10,16634.23,Flipkart,Authentication Abandoned,A,R4,Authentication Abandoned,Complete authentication and retry.
+2025-12-23,1104.89,Swiggy,ACS Timeout,U,R2,ACS Timeout,Retry after some time.
+2026-03-18,210.64,Swiggy,ACS Timeout,U,R2,ACS Timeout,Retry after some time.
+2025-10-31,7772.94,Croma,ACS Timeout,U,R2,ACS Timeout,Retry after some time.
+2026-04-15,1633.35,Blinkit,3DS Rejected,R,R5,3DS Rejected,Contact issuer.
+2026-03-27,22276.17,Tata CLiQ,ACS Unavailable,U,R3,ACS Unavailable,Retry later.
+2025-07-14,824.6,Swiggy,Authentication Abandoned,A,R4,Authentication Abandoned,Complete authentication and retry.
+2025-12-02,33566.79,Ajio,Authentication Abandoned,A,R4,Authentication Abandoned,Complete authentication and retry.
+2026-05-04,1757.87,HPCL,ACS Unavailable,U,R3,ACS Unavailable,Retry later.
+2026-03-14,17861.28,Amazon India,Authentication Abandoned,A,R4,Authentication Abandoned,Complete authentication and retry.
+2026-06-18,12840.17,Amazon India,ACS Timeout,U,R2,ACS Timeout,Retry after some time.
+2025-10-02,775.16,Uber,Authentication Abandoned,A,R4,Authentication Abandoned,Complete authentication and retry.
+2026-03-20,39585.05,Amazon India,ACS Timeout,U,R2,ACS Timeout,Retry after some time.
+2026-05-02,544.89,Zomato,OTP Failure,N,R1,OTP Failure,Retry transaction with correct OTP.
+2025-12-27,663.42,Swiggy,ACS Timeout,U,R2,ACS Timeout,Retry after some time.
+2025-11-27,985.16,Uber,Authentication Abandoned,A,R4,Authentication Abandoned,Complete authentication and retry.
+2025-10-20,5083.98,Apollo Pharmacy,ACS Timeout,U,R2,ACS Timeout,Retry after some time.
+2025-10-21,1217.83,Uber,Authentication Abandoned,A,R4,Authentication Abandoned,Complete authentication and retry.
+2026-05-22,997.46,Namma Yatri,ACS Unavailable,U,R3,ACS Unavailable,Retry later.
+2026-02-26,2847.93,Zepto,ACS Unavailable,U,R3,ACS Unavailable,Retry later.
+2026-04-23,29194.05,Amazon India,Authentication Abandoned,A,R4,Authentication Abandoned,Complete authentication and retry.
+2025-12-16,299.0,Jio,OTP Failure,N,R1,OTP Failure,Retry transaction with correct OTP.
+2025-08-23,19688.36,Amazon India,OTP Failure,N,R1,OTP Failure,Retry transaction with correct OTP.
+2026-06-05,649.0,Netflix,ACS Timeout,U,R2,ACS Timeout,Retry after some time.
+2026-01-07,554.17,Uber,OTP Failure,N,R1,OTP Failure,Retry transaction with correct OTP.
+2025-07-09,13792.47,Croma,3DS Rejected,R,R5,3DS Rejected,Contact issuer.
+2025-11-03,499.0,Disney+ Hotstar,OTP Failure,N,R1,OTP Failure,Retry transaction with correct OTP.
+2025-12-18,33303.54,Zara,Authentication Abandoned,A,R4,Authentication Abandoned,Complete authentication and retry.
+2025-10-29,34639.75,MakeMyTrip,OTP Failure,N,R1,OTP Failure,Retry transaction with correct OTP.
+2026-01-30,42698.82,Amazon India,OTP Failure,N,R1,OTP Failure,Retry transaction with correct OTP.
+2025-12-23,12017.45,Tata CLiQ,ACS Timeout,U,R2,ACS Timeout,Retry after some time.
+2026-04-07,1285.92,Zomato,ACS Unavailable,U,R3,ACS Unavailable,Retry later.
+2026-01-23,11482.55,Flipkart,Authentication Abandoned,A,R4,Authentication Abandoned,Complete authentication and retry.
+2025-11-05,11574.01,Paytm,ACS Timeout,U,R2,ACS Timeout,Retry after some time.
+2025-10-01,507.34,Zepto,ACS Unavailable,U,R3,ACS Unavailable,Retry later.
+2025-11-25,4319.8,Swiggy Instamart,ACS Timeout,U,R2,ACS Timeout,Retry after some time.
+2025-10-04,767.33,Zomato,ACS Unavailable,U,R3,ACS Unavailable,Retry later.
+2026-02-15,3026.36,Blinkit,ACS Timeout,U,R2,ACS Timeout,Retry after some time.
+2025-12-19,1071.42,Starbucks,ACS Unavailable,U,R3,ACS Unavailable,Retry later.
+2026-06-08,21586.31,EaseMyTrip,OTP Failure,N,R1,OTP Failure,Retry transaction with correct OTP.
+2026-04-11,817.6,Uber,ACS Unavailable,U,R3,ACS Unavailable,Retry later.
+2025-07-21,173.44,Uber,ACS Unavailable,U,R3,ACS Unavailable,Retry later.
+2025-12-04,199.0,Jio,Authentication Abandoned,A,R4,Authentication Abandoned,Complete authentication and retry.
+2025-11-19,1691.42,Blinkit,ACS Timeout,U,R2,ACS Timeout,Retry after some time.
+2026-01-19,8997.99,MedPlus,ACS Timeout,U,R2,ACS Timeout,Retry after some time.
+2025-09-05,21077.71,Yatra,OTP Failure,N,R1,OTP Failure,Retry transaction with correct OTP.
+2025-12-04,2592.23,Ajio,Authentication Abandoned,A,R4,Authentication Abandoned,Complete authentication and retry.
+2025-07-04,18964.54,Flipkart,OTP Failure,N,R1,OTP Failure,Retry transaction with correct OTP.
+2026-03-22,575.12,Zomato,OTP Failure,N,R1,OTP Failure,Retry transaction with correct OTP.
+2025-10-24,12528.84,Reliance Digital,ACS Timeout,U,R2,ACS Timeout,Retry after some time.
+2025-11-28,19014.36,Paytm,Authentication Abandoned,A,R4,Authentication Abandoned,Complete authentication and retry.
+2026-05-13,15349.93,Myntra,OTP Failure,N,R1,OTP Failure,Retry transaction with correct OTP.
+2025-07-16,204.1,Zomato,ACS Timeout,U,R2,ACS Timeout,Retry after some time.
+2025-12-26,190.99,KFC,ACS Unavailable,U,R3,ACS Unavailable,Retry later.
+2025-10-20,1775.81,Reliance Smart,Authentication Abandoned,A,R4,Authentication Abandoned,Complete authentication and retry.
+2026-01-15,1618.23,Swiggy,Authentication Abandoned,A,R4,Authentication Abandoned,Complete authentication and retry.
+2025-12-25,1294.73,Uber,OTP Failure,N,R1,OTP Failure,Retry transaction with correct OTP.
+2025-10-28,22156.55,Tata CLiQ,ACS Timeout,U,R2,ACS Timeout,Retry after some time.
+2025-11-06,31924.17,EaseMyTrip,OTP Failure,N,R1,OTP Failure,Retry transaction with correct OTP.
+2025-08-03,3285.9,Zepto,OTP Failure,N,R1,OTP Failure,Retry transaction with correct OTP.
+2026-01-10,14125.44,Flipkart,OTP Failure,N,R1,OTP Failure,Retry transaction with correct OTP.
+2025-12-29,3963.5,Swiggy Instamart,Authentication Abandoned,A,R4,Authentication Abandoned,Complete authentication and retry.
+2026-05-05,19572.87,Taj Hotels,Authentication Abandoned,A,R4,Authentication Abandoned,Complete authentication and retry.
+2025-09-06,28367.1,Amazon India,ACS Timeout,U,R2,ACS Timeout,Retry after some time.
+2025-07-16,45405.51,Flipkart,OTP Failure,N,R1,OTP Failure,Retry transaction with correct OTP.
+2025-10-22,624.05,Domino's,3DS Rejected,R,R5,3DS Rejected,Contact issuer.
+2025-12-01,11751.44,Ajio,ACS Unavailable,U,R3,ACS Unavailable,Retry later.
+2026-03-05,32216.08,Taj Hotels,Authentication Abandoned,A,R4,Authentication Abandoned,Complete authentication and retry.
+2025-09-25,25736.96,Air India,ACS Unavailable,U,R3,ACS Unavailable,Retry later.
+2025-09-04,12178.44,Paytm,OTP Failure,N,R1,OTP Failure,Retry transaction with correct OTP.
+2025-12-12,1257.17,Uber,ACS Unavailable,U,R3,ACS Unavailable,Retry later.
+2025-10-04,2807.92,MedPlus,OTP Failure,N,R1,OTP Failure,Retry transaction with correct OTP.
+2026-04-27,5290.35,HDFC ERGO,ACS Unavailable,U,R3,ACS Unavailable,Retry later.
+2025-12-07,1385.49,Swiggy,ACS Unavailable,U,R3,ACS Unavailable,Retry later.
+2025-07-13,3285.34,Apollo Pharmacy,ACS Timeout,U,R2,ACS Timeout,Retry after some time.
+2026-06-21,823.18,Ola,OTP Failure,N,R1,OTP Failure,Retry transaction with correct OTP.
+2025-10-13,11284.17,Reliance Digital,Authentication Abandoned,A,R4,Authentication Abandoned,Complete authentication and retry.
+2025-11-10,891.34,Starbucks,Authentication Abandoned,A,R4,Authentication Abandoned,Complete authentication and retry.
+2025-09-05,1336.79,Uber,Authentication Abandoned,A,R4,Authentication Abandoned,Complete authentication and retry.
+2025-12-07,3456.54,Swiggy Instamart,ACS Timeout,U,R2,ACS Timeout,Retry after some time.
+2026-03-26,34901.77,MakeMyTrip,ACS Unavailable,U,R3,ACS Unavailable,Retry later.
+2026-04-05,943.32,McDonald's,Authentication Abandoned,A,R4,Authentication Abandoned,Complete authentication and retry.
+2025-12-07,920.08,Zomato,3DS Rejected,R,R5,3DS Rejected,Contact issuer.
+2025-09-18,486.3,Zomato,OTP Failure,N,R1,OTP Failure,Retry transaction with correct OTP.
+2025-06-27,299.0,Jio,Authentication Abandoned,A,R4,Authentication Abandoned,Complete authentication and retry.
+2025-12-07,2962.8,Zepto,ACS Timeout,U,R2,ACS Timeout,Retry after some time.
+2025-07-13,34708.52,Ajio,ACS Timeout,U,R2,ACS Timeout,Retry after some time.
+2026-03-31,430.9,Barbeque Nation,ACS Unavailable,U,R3,ACS Unavailable,Retry later.
+2025-10-05,7307.56,Apollo Pharmacy,OTP Failure,N,R1,OTP Failure,Retry transaction with correct OTP.
+2025-11-16,4921.45,MedPlus,ACS Timeout,U,R2,ACS Timeout,Retry after some time.
+2025-07-06,2727.81,Blinkit,ACS Unavailable,U,R3,ACS Unavailable,Retry later.
+2025-12-12,26066.43,Flipkart,Authentication Abandoned,A,R4,Authentication Abandoned,Complete authentication and retry.
+2025-10-18,1524.54,Swiggy,OTP Failure,N,R1,OTP Failure,Retry transaction with correct OTP.
+2025-10-23,29491.73,Flipkart,3DS Rejected,R,R5,3DS Rejected,Contact issuer.
+2025-07-30,7989.43,Amazon Pay,ACS Timeout,U,R2,ACS Timeout,Retry after some time.
+2025-12-01,18357.24,Amazon India,ACS Unavailable,U,R3,ACS Unavailable,Retry later.
+2026-05-24,2487.86,BPCL,ACS Timeout,U,R2,ACS Timeout,Retry after some time.
+2026-03-11,1487.26,Rapido,OTP Failure,N,R1,OTP Failure,Retry transaction with correct OTP.
+2025-09-14,16338.01,Flipkart,OTP Failure,N,R1,OTP Failure,Retry transaction with correct OTP.
+2026-05-12,34336.05,Flipkart,ACS Unavailable,U,R3,ACS Unavailable,Retry later.
+2025-12-21,12150.69,Decathlon,ACS Timeout,U,R2,ACS Timeout,Retry after some time.
+2026-06-02,6637.26,MedPlus,OTP Failure,N,R1,OTP Failure,Retry transaction with correct OTP.
+2025-09-03,399.0,Airtel,ACS Timeout,U,R2,ACS Timeout,Retry after some time.
+2025-09-23,2787.93,Reliance Smart,ACS Timeout,U,R2,ACS Timeout,Retry after some time.
+2026-04-14,1344.46,Uber,OTP Failure,N,R1,OTP Failure,Retry transaction with correct OTP.
+2025-12-24,34980.57,Air India,OTP Failure,N,R1,OTP Failure,Retry transaction with correct OTP.
+2025-07-28,782.69,Zomato,OTP Failure,N,R1,OTP Failure,Retry transaction with correct OTP.
+2025-10-03,25264.58,Amazon India,ACS Timeout,U,R2,ACS Timeout,Retry after some time.
+2025-12-17,1067.26,Zomato,ACS Unavailable,U,R3,ACS Unavailable,Retry later.
+2026-01-15,2019.95,Blinkit,Authentication Abandoned,A,R4,Authentication Abandoned,Complete authentication and retry.
+2026-04-23,27153.33,Myntra,OTP Failure,N,R1,OTP Failure,Retry transaction with correct OTP.
+2026-07-19,3498.85,HPCL,Authentication Abandoned,A,R4,Authentication Abandoned,Complete authentication and retry.
+2026-07-14,29698.83,Croma,ACS Timeout,U,R2,ACS Timeout,Retry after some time.
+2026-07-30,1381.39,Uber,OTP Failure,N,R1,OTP Failure,Retry transaction with correct OTP.
+2026-07-20,15428.47,Nykaa,ACS Timeout,U,R2,ACS Timeout,Retry after some time.
+2026-08-01,499.0,Disney+ Hotstar,OTP Failure,N,R1,OTP Failure,Retry transaction with correct OTP.
+2026-07-14,13714.17,Paytm,ACS Unavailable,U,R3,ACS Unavailable,Retry later.
+2026-07-04,1671.59,BigBasket,ACS Timeout,U,R2,ACS Timeout,Retry after some time.
+2026-07-22,20504.0,Myntra,ACS Timeout,U,R2,ACS Timeout,Retry after some time.
+2026-07-20,734.68,Starbucks,ACS Timeout,U,R2,ACS Timeout,Retry after some time.
+2026-07-11,699.77,Swiggy,ACS Unavailable,U,R3,ACS Unavailable,Retry later.
+2026-07-11,17008.43,Air India,ACS Timeout,U,R2,ACS Timeout,Retry after some time.
+2026-08-01,12116.17,HDFC ERGO,3DS Rejected,R,R5,3DS Rejected,Contact issuer.
+2026-07-22,1412.18,IndianOil,OTP Failure,N,R1,OTP Failure,Retry transaction with correct OTP.
+2026-07-02,2353.62,Blinkit,ACS Unavailable,U,R3,ACS Unavailable,Retry later.
+2026-07-30,9462.81,Tata CLiQ,OTP Failure,N,R1,OTP Failure,Retry transaction with correct OTP.
+2026-07-20,558.45,Zomato,OTP Failure,N,R1,OTP Failure,Retry transaction with correct OTP.
+2026-07-03,22786.89,IndiGo,OTP Failure,N,R1,OTP Failure,Retry transaction with correct OTP.
+2026-07-08,1303.66,Uber,Authentication Abandoned,A,R4,Authentication Abandoned,Complete authentication and retry.
+2026-08-03,30275.19,Amazon India,ACS Unavailable,U,R3,ACS Unavailable,Retry later.
+2026-08-01,9028.59,Amazon Pay,Authentication Abandoned,A,R4,Authentication Abandoned,Complete authentication and retry.
+2026-07-26,690.03,Zomato,ACS Unavailable,U,R3,ACS Unavailable,Retry later.
+2026-07-12,2576.79,Swiggy Instamart,OTP Failure,N,R1,OTP Failure,Retry transaction with correct OTP.
+2026-08-03,8137.89,Amazon India,OTP Failure,N,R1,OTP Failure,Retry transaction with correct OTP.
+2026-07-17,292.9,Zomato,OTP Failure,N,R1,OTP Failure,Retry transaction with correct OTP.
+2026-07-03,1121.27,Domino's,Authentication Abandoned,A,R4,Authentication Abandoned,Complete authentication and retry.
+2026-07-11,599.0,Jio,OTP Failure,N,R1,OTP Failure,Retry transaction with correct OTP.

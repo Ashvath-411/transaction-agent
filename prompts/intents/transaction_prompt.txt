@@ -1,0 +1,61 @@
+==========================================
+TRANSACTION INQUIRY — DOMAIN GUIDANCE
+==========================================
+
+Use this intent for successful (posted) card-transaction history requests:
+viewing past purchases, searching by merchant/category/date/amount/type, and
+overall spend or refund review over a period.
+
+What this intent covers
+-----------------------
+- Successful transactions only.
+- Debit and credit/refund records.
+- Filtered history lookup with one or multiple filters.
+- Summary-style requests that ask for spend/refund behavior over time.
+
+What this intent does NOT cover
+-------------------------------
+- Declined, blocked, rejected, or failed transactions.
+- Fraud or dispute handling for unrecognized charges.
+
+Relevant fields and filter semantics
+------------------------------------
+- Date range: `start_date` and `end_date` are inclusive.
+- Merchant search: `merchant` (single) or `merchants` (multiple) narrows by
+  transaction description text.
+- Category filter: `category` may contain one or more merchant categories.
+- Amount range: `min_amount`/`max_amount` bound the transaction amount.
+- Transaction type: debit (`Dr`) or credit/refund (`Cr`) classification.
+- Sorting controls: `sort_by` and `sort_order` govern returned order.
+- Optional result size: `limit` applies when explicitly requested.
+
+Result shape and edge conditions
+--------------------------------
+- The tool returns `status`, `transactions`, `count`, `total_count`, and
+  `truncated`.
+- `status = success`: normal results, possibly empty.
+- `status = future_date`: requested range is entirely beyond available data;
+  `db_max_date` is provided as reference.
+- `truncated = true`: response is a display subset of a larger match set.
+- `count = 0`: no records matched the applied filters.
+
+Multi-merchant, per-merchant filters (`clauses`)
+-------------------------------------------------
+- If CURRENT TURN DATA's `filters.clauses` is present (non-null), the customer
+  named 2+ merchants with DIFFERENT date/amount scopes for each (e.g. "amazon
+  above 10000 and swiggy from june 2025") — `filters.merchant`/`merchants` will
+  be null in this case, since the request cannot be represented as one shared
+  filter.
+- Call `enrich_transactions` with its `clauses` argument set to that exact
+  list of `{merchant, start_date, end_date, min_amount, max_amount}` objects,
+  and leave `merchant`/`merchants`/`start_date`/`end_date`/`min_amount`/
+  `max_amount` unset — each clause carries its own scope independently.
+- When `filters.clauses` is null, ignore this section entirely and use the
+  flat fields as described above.
+
+Conversation continuity notes
+-----------------------------
+- Follow-up references such as "the second one", "that Amazon charge", or
+  "the ₹1499 transaction" can map to previously shown results.
+- If the customer asks for successful transaction history but wording is
+  informal, prioritize intent and usable filters from their message.
